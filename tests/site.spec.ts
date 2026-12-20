@@ -19,7 +19,8 @@ test("homepage renders without overflow or client errors", async ({ page }, test
   await page.emulateMedia({ reducedMotion: "reduce" });
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Family dental care\s*in Prince George\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Dentistry\s*with Hart\./);
+  await expect(page.locator(".hero-copy p")).toContainText("Family dental care in Prince George");
   await expect(page.locator(".home-hero img")).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
@@ -32,7 +33,7 @@ test("homepage renders without overflow or client errors", async ({ page }, test
     }
     window.scrollTo(0, 0);
   });
-  const images = page.locator("img");
+  const images = page.locator("img:visible");
   for (let index = 0; index < await images.count(); index += 1) {
     const image = images.nth(index);
     await image.scrollIntoViewIfNeeded();
@@ -46,7 +47,7 @@ test("responsive navigation is keyboard-operable", async ({ page }, testInfo) =>
   await page.goto("/");
   if (testInfo.project.name === "desktop-1440") {
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Services", exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Services", exact: true })).toBeVisible();
     return;
   }
   const menu = page.locator("[data-nav-toggle]");
@@ -157,7 +158,7 @@ test("navigation works on narrow, landscape and intermediate screens", async ({ 
     await expect(page.locator("main")).not.toHaveAttribute("inert", "");
     await expect(page.locator("[data-nav-toggle]")).toBeHidden();
     const navBounds = await page.locator("[data-nav]").boundingBox();
-    const logoBounds = await page.locator(".wordmark").boundingBox();
+    const logoBounds = await page.locator(".site-header .wordmark").boundingBox();
     expect(navBounds!.x).toBeGreaterThan(logoBounds!.x + logoBounds!.width);
     expect(navBounds!.x + navBounds!.width).toBeLessThanOrEqual(width);
   }
@@ -165,8 +166,8 @@ test("navigation works on narrow, landscape and intermediate screens", async ({ 
 
 test("mobile navigation remains usable without JavaScript", async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "Run the no-JavaScript fallback once.");
-  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-  await page.goto("http://127.0.0.1:4322/");
+  const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
   await expect(nav).toBeVisible();
   await nav.getByRole("link", { name: "Services", exact: true }).click();

@@ -1,148 +1,24 @@
-# Hart Dental Visual System
+# Hart Dental design
 
-Direction: **Northern Warmth / Clinical Precision**
+The opening pairs “Dentistry with Hart.” with a portrait of a mother and daughter. The address, hours and emergency link come next. The clinic's original orange and grey logo stays in the header and footer. Its tiled pattern shapes the photography and the closing invitation.
 
-## Colour
+## Type and colour
 
-| Token | Value | Use |
-| --- | --- | --- |
-| Forest Ink | `#18332d` | Primary text, header, deep sections |
-| Near Black | `#101916` | Highest-contrast type and overlays |
-| Warm Paper | `#f4efe6` | Primary background |
-| Soft Paper | `#e8e0d3` | Alternating sections and separators |
-| Clean White | `#fffdf8` | Form fields and high-clarity panels |
-| Hart Orange | `#f28a25` | Primary actions, key rules, active states |
-| Orange Dark | `#b95616` | Accessible orange text/hover on light surfaces |
-| Moss | `#8f9b82` | Secondary accent and enamel depth |
-| Muted Ink | `#5d6964` | Supporting copy |
+- Manrope Variable carries headings, links and body text. Newsreader Variable italic sets the emphasised word and patient quotations. Both ship locally.
+- The canvas is warm white `#fffdf9`. Alternate sections use `#f6f3ed`. The primary text is `#252627` and supporting text is `#575855`.
+- Use orange `#ff9e34` with dark text for the main action, and deeper `#a84708` for small text on light backgrounds. Keyboard focus has a separate outline.
+- The gutters and section spacing are fluid. The navigation switches at 1120px. Most two-column layouts stack at 760px.
 
-Orange is an accent, not a background wash. The site uses no decorative gradients; subtle photographic and SVG shading may use controlled tonal transitions.
+## Interaction
 
-## Typography
+- The opening photograph reveals diagonally in tiles. The photo crop remains the same without animation. The heading and appointment button are live HTML throughout.
+- Services and Our practice open from the desktop header. Tab into links, press Escape to return to the opener or click outside to dismiss. Category focus and pointer movement select the corresponding picture. On small screens the menu lists the main destinations directly.
+- Scrolling into the treatment guide fans the three pictures. Native disclosures connect each category to its links. Choosing a category brings its picture to the front. Reviews advance only on request.
+- The closing mark assembles as it enters the screen. A pointer or tap sends a wave through the tiles. The original logo and favicons remain unchanged.
+- The system motion preference is the default. The footer button overrides it for this tab. Choosing the system default again clears that override. Without JavaScript the site keeps its navigation links, service directory, disclosures and first patient quote.
 
-### Display
+## Maintenance
 
-- Family: Newsreader Variable, self-hosted.
-- Use: H1, major H2, editorial pull quotes.
-- Weight range: 400–600.
-- Tracking: slightly tight at display scale.
-- Maximum line length: approximately 13–16 characters per line for the largest hero compositions when practical.
+`src/styles/global.css` owns the shared type, controls and footer. Header, home, inner-page layouts and motion have their own style sheets. The client scripts separate navigation, motion and appointment handling. Photos, generated lifestyle image prompts and team imagery are documented in [asset provenance](ASSET_PROVENANCE.md) and [imagery](IMAGERY.md).
 
-### Utility/body
-
-- Family: Manrope Variable, self-hosted.
-- Use: body, labels, navigation, buttons, tables.
-- Weight range: 400–700.
-- Body: `clamp(1rem, 0.97rem + 0.15vw, 1.125rem)`.
-- Body line height: 1.6.
-- Practical copy max width: 68ch.
-
-## Grid and spacing
-
-- 12-column desktop grid.
-- Content max width: 1480 px.
-- Desktop gutter: `clamp(24px, 4vw, 72px)`.
-- Mobile gutter: 18–22 px.
-- Major section spacing: `clamp(72px, 10vw, 160px)`.
-- Minor section spacing: `clamp(36px, 5vw, 80px)`.
-- Use alignment, negative space, and rules before containers.
-
-## Shape language
-
-- Predominantly square/rectilinear media crops.
-- A single enamel-curve motif introduces organic contrast.
-- Border radius is small (0–14 px) and functional.
-- No pill overload, floating card clusters, or rounded-everything system.
-- Rules are 1 px and low contrast; selected orange rules may be 2 px.
-
-## Logo
-
-- Use a clean text/mark lockup derived from the Hart identity.
-- Maintain generous clear space.
-- Never place the raster source on visually noisy imagery.
-- Request the original vector/source file before production; the current raster file is a temporary reference.
-
-## Buttons and links
-
-### Primary action
-
-- Solid Forest Ink or Hart Orange depending on surface.
-- Minimum 46 px height, 48 px on mobile.
-- Compact rectangular geometry with 2–6 px radius.
-- Clear verb: `Book an Appointment`, `Call 250-962-5351`, `View Services`.
-
-### Secondary action
-
-- Text link with directional arrow and animated underline.
-- Never rely on colour alone.
-- External links expose their destination in accessible names when needed.
-
-### Focus
-
-- 3 px orange outline with 3 px offset on light surfaces.
-- Light outline on dark surfaces, with a secondary orange shadow when needed.
-
-## Navigation
-
-- Header overlays or directly meets the hero; it does not create a boxed pre-hero region.
-- Brand, phone, and appointment action remain obvious.
-- Desktop service navigation is a readable panel with crawlable anchors.
-- Mobile menu is a native-button controlled region with `aria-expanded`, focus management, Escape support, and body-scroll lock only while open.
-
-## Forms
-
-- Visible labels above every field.
-- One column on mobile; two columns only for short paired fields at wide widths.
-- Inputs use white surfaces, dark text, and strong focus states.
-- Error summary plus field-level errors; announce status with `aria-live`.
-- Collect only first name, last name, email, phone, preferred contact, and a short non-medical note.
-- Explicit copy: do not include private medical or dental information.
-- Honeypot hidden from normal navigation.
-
-## Imagery
-
-- Real Hart photography leads every high-value page where suitable.
-- Portrait crops keep eye lines consistent but avoid generic card grids.
-- Use `object-position` per image so faces are never clipped on mobile.
-- Service pages may use typographic linework rather than stock procedure photography.
-- Always include explicit dimensions and meaningful alt text; decorative images use empty alt text.
-
-## Motion
-
-Duration scale:
-
-- Micro: 140–220 ms.
-- Navigation/panels: 260–420 ms.
-- Hero sequence: 600–900 ms total.
-
-Easing:
-
-- Primary: `cubic-bezier(.22,.75,.2,1)`.
-- Exit: `cubic-bezier(.4,0,1,1)`.
-
-Rules:
-
-- Animate opacity, transforms, crop masks, and lines.
-- Never animate layout in a way that moves a user's target unexpectedly.
-- No bounce, scale-pop, forced loader, or scroll hijacking.
-- Under reduced motion, remove scroll coupling and reveal transforms; content is immediately visible.
-
-## Responsive principles
-
-- Design for 320 px through large desktop, with explicit QA at 390 × 844, 768 × 1024, 1440 × 900, and 1920 × 1080.
-- Initial mobile viewport must show Hart Dental, Prince George, and at least one direct action.
-- Avoid text over busy faces; reposition or introduce a solid text plane.
-- Keep long service titles readable without shrinking below practical sizes.
-- Footer stays useful: services, patients, team, reviews, contact, NAP, and legal links.
-
-## Accessibility and content rules
-
-- One H1 per page.
-- Heading order remains semantic despite visual styling.
-- Minimum AA contrast.
-- Touch targets at least 44 × 44 px, targeting 48 px.
-- Links make sense out of context.
-- No text embedded into photographs.
-- No fake ratings, awards, credentials, prices, outcomes, or urgency.
-- Medical copy stays general and always defers diagnosis to an examination.
-
+For the social preview, run a root-path build and then `node scripts/generate-og.mjs`. It renders the site's actual homepage components with Playwright. Rebuild once to copy the resulting JPEG into the static output.

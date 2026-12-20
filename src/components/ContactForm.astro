@@ -1,14 +1,15 @@
 ---
 const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production";
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+import Icon from "./Icon.astro";
 import { sitePath } from "../data/site";
 ---
 
 <form class="appointment-form" action={sitePath("/api/appointment")} method="post" data-appointment-form data-preview={preview ? "true" : "false"}>
   {preview && (
-    <p class="form-notice" role="note"><strong>Preview mode:</strong> this form is validated, but no message is delivered.</p>
+    <p class="form-notice" role="note"><strong>Preview only.</strong> This form checks sample entries without sending them. Please call to arrange a visit.</p>
   )}
-  <div class="form-grid">
+  <fieldset class="form-grid" disabled={preview}>
     <label>
       <span>Name <b aria-hidden="true">*</b></span>
       <input name="name" type="text" autocomplete="name" maxlength="100" required />
@@ -18,7 +19,7 @@ import { sitePath } from "../data/site";
       <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required />
     </label>
     <label>
-      <span>Email</span>
+      <span>Email <b aria-hidden="true" data-email-required hidden>*</b></span>
       <input name="email" type="email" autocomplete="email" maxlength="160" />
     </label>
     <label>
@@ -43,16 +44,17 @@ import { sitePath } from "../data/site";
       <span>Scheduling note <small>(optional)</small></span>
       <textarea name="message" rows="4" maxlength="700" placeholder="For example: weekday mornings work best."></textarea>
     </label>
-  </div>
+  </fieldset>
+  <p class="form-help">Please leave out medical and dental details.</p>
   <label class="honeypot" aria-hidden="true" tabindex="-1">
     Leave this field empty
     <input name="website" type="text" autocomplete="off" tabindex="-1" />
   </label>
-  {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
+  {!preview && turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
   <div class="form-submit-row">
-    <button class="button" type="submit">Send request <span aria-hidden="true">→</span></button>
+    <button class="button" type="submit" disabled={preview}>Send request <Icon /></button>
     <p class="form-status" role="status" aria-live="polite" data-form-status></p>
   </div>
 </form>
 
-{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+{!preview && turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}

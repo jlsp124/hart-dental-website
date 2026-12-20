@@ -36,10 +36,10 @@ export const HOURS = [
 
 export const PRIMARY_NAV = [
   { href: "/services", label: "Services" },
-  { href: "/become-patient", label: "Become a Patient" },
-  { href: "/about-us", label: "About Us" },
-  { href: "/our-team", label: "Our Team" },
-  { href: "/hart-dental-reviews", label: "Reviews" },
+  { href: "/become-patient", label: "New patients" },
+  { href: "/about-us", label: "About Hart Dental" },
+  { href: "/our-team", label: "Meet the team" },
+  { href: "/hart-dental-reviews", label: "Patient reviews" },
   { href: "/contact-us", label: "Contact" }
 ] as const;
 

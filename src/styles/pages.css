@@ -1,0 +1,163 @@
+.breadcrumbs { padding-top: 1.4rem; font-size: .875rem; color: var(--muted); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; }
+.breadcrumbs li + li::before { content: "/"; margin-right: .5rem; color: #aca9a3; }
+.breadcrumbs a:hover, .contact-details a:hover, .sitemap-grid a:hover, .service-aside a:hover { color: var(--burnt); }
+.page-hero, .intro-hero {
+  display: grid; grid-template-columns: 55% 39%; justify-content: space-between; align-items: center;
+  padding-block: clamp(3rem, 5vw, 6rem) clamp(4rem, 6.2vw, 7rem);
+}
+.page-hero p { color: var(--muted); font-size: clamp(1.05rem, 1.29vw, 1.35rem); max-width: 43ch; }
+.page-hero .text-link, .page-hero .actions { margin-top: 1rem; }
+.page-hero .actions .text-link { margin-top: 0; }
+.intro-hero { grid-template-columns: 49% 45%; }
+.intro-hero .intro .actions { gap: .65rem 1.65rem; }
+.service-hero h1 { font-size: clamp(2.85rem, 4.8vw, 5.3rem); line-height: 1.11; }
+.service-hero h1 em { display: block; font-size: .83em; line-height: 1.13; margin: .14em 0 0; }
+.service-hero .intro > p { font-size: clamp(1rem, 1.225vw, 1.32rem); max-width: 54ch; }
+.service-hero .intro .emergency { font-size: 1rem; color: #812f11; }
+.wide-photo img { width: 100%; aspect-ratio: 3.2; object-fit: cover; object-position: 50% 26%; border-radius: var(--radius); }
+.steps, .related { display: grid; grid-template-columns: repeat(3,1fr); gap: 4%; margin-top: clamp(2rem, 4vw, 5rem); }
+.steps > div, .related > a { border-top: 1px solid #cec9bd; padding-top: 1.5rem; }
+.steps span { display: block; margin-bottom: 1rem; color: var(--burnt); }
+.steps p { color: var(--muted); margin-top: 1rem; font-size: clamp(1rem, 1.22vw, 1.32rem); max-width: 40ch; }
+.questions { display: grid; grid-template-columns: 38% 1fr; gap: 8%; }
+.questions .text-link, .service-content .source { margin-top: 1.25rem; }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { padding-block: 1.5rem; font-size: clamp(1.1rem, 1.45vw, 1.65rem); letter-spacing: -.03em; }
+.faq-list details p, .dentists details p { padding-bottom: 1.5rem; color: var(--muted); max-width: 60ch; font-size: clamp(1.05rem,1.22vw,1.375rem); }
+.reviews { padding-bottom: var(--space); }
+.reviews blockquote {
+  display: grid; grid-template-columns: 1fr 4fr; border-top: 1px solid var(--line);
+  font: italic 420 clamp(1.8rem,3.2vw,3.7rem)/1.16 var(--serif); letter-spacing: -.03em;
+  padding: clamp(2rem,4vw,4.8rem) 3vw;
+}
+.reviews blockquote span { font-size: 4em; line-height: .98; color: var(--orange); }
+
+/* People */
+.dentists { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; max-width: 950px; padding-bottom: var(--space); }
+.dentists .portrait img { aspect-ratio: 1/1.07; object-position: top; }
+.dentists h2, .team-category h2 { font-size: clamp(1.8rem, 2.75vw, 3rem); letter-spacing: -.045em; }
+.dentists h2 { margin-top: 1.5rem; }
+.dentists article > p { color: var(--muted); margin-top: .35rem; }
+.dentists summary { width: fit-content; padding-block: 1rem; }
+.team-category + .team-category { margin-top: clamp(3rem, 5vw, 6rem); }
+.team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem clamp(1rem, 2vw, 2.3rem); margin-top: 2.1rem; }
+.team-grid figcaption { font-size: clamp(1.1rem,1.55vw,1.65rem); font-weight: 630; margin-top: .8rem; letter-spacing: -.035em; }
+.team-grid small { display: block; font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: -.015em; }
+
+/* Directory and service pages */
+.directory, .service-body {
+  display: grid; grid-template-columns: 33% 1fr; gap: 9%; border-top: 1px solid var(--line);
+  padding-block: clamp(2.8rem,5vw,6rem); align-items: start;
+}
+.directory h2 { font-size: clamp(2rem, 2.95vw, 3.25rem); margin-bottom: 2rem; }
+.directory .picture img { aspect-ratio: 1.17; }
+.directory a, .related a {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  font-size: clamp(1.25rem,1.75vw,2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.28;
+  transition: color .2s, padding .35s var(--ease);
+}
+.directory a { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
+.directory a:hover, .related a:hover { color: var(--burnt); padding-left: .5rem; }
+.directory small { display: block; font-size: clamp(.95rem,1.125vw,1.22rem); letter-spacing: -.01em; color: var(--muted); font-weight: 500; margin-top: .45rem; line-height: 1.5; }
+.service-body { grid-template-columns: 28% 1fr; padding-bottom: var(--space); }
+.service-aside h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.035em; margin-bottom: 1rem; }
+.service-aside li a { display: block; padding-block: .6rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+.service-aside .text-link { margin-top: 1.25rem; }
+@media (min-width:761px) and (min-height:650px) {
+  .service-aside, .directory > div { position: sticky; top: calc(var(--header) + 2rem); }
+}
+.service-content { max-width: 50rem; }
+.content-section + .content-section { margin-top: clamp(2.75rem,4.25vw,5.25rem); }
+.content-section h2, .prose h2 { font-size: clamp(1.9rem,2.85vw,3.15rem); letter-spacing: -.047em; }
+.content-section > p, .content-section ul, .prose p { margin-top: 1.25rem; font-size: clamp(1.05rem,1.24vw,1.35rem); line-height: 1.7; color: var(--muted); }
+.content-section ul { list-style: disc; padding-left: 1.1rem; }
+.content-section li::marker { color: var(--burnt); }
+.content-section li { padding-left: .4rem; margin-top: .35rem; }
+.content-section .faq-list { margin-top: 1rem; }
+.service-content .source { font-size: .95rem; }
+
+/* Appointment requests */
+.contact-grid { display: grid; grid-template-columns: 31% 1fr; gap: 11%; align-items: start; padding-bottom: var(--space); }
+.contact-grid h2 { font-size: clamp(1.85rem, 2.72vw, 3rem); letter-spacing: -.05em; }
+.contact-details { padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.contact-list { margin-top: 1.25rem; font-size: clamp(1.15rem,1.55vw,1.6rem); }
+.contact-list li { margin-top: .3rem; }
+.contact-list li a { display: inline-flex; gap: .75rem; align-items: center; min-height: 44px; }
+.contact-list li:first-child a { font-weight: 620; }
+.contact-list address { margin-top: 1.1rem; font-size: .87em; }
+.contact-details #hours { margin-top: 2.8rem; }
+.contact-details .hours-list { margin: 1.6rem 0; gap: .65rem; }
+.contact-details > .text-link { display: none; }
+.appointment-panel { background: var(--soft); padding: clamp(2rem,3.75vw,4.75rem); border-radius: var(--radius); }
+.appointment-panel > p { color: var(--muted); margin-top: 1rem; max-width: 54ch; }
+.appointment-panel p a, .prose a { text-decoration: underline; text-underline-offset: .2em; }
+.appointment-form { margin-top: 1.5rem; }
+.form-notice { padding: 1rem; margin-bottom: 1.5rem; background: #ffe6c3; border-radius: .7rem; font-size: .92rem; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; padding: 0; margin: 0; border: 0; min-width: 0; }
+.form-wide { grid-column: 1/-1; }
+.form-grid label > span { display: block; margin-bottom: .4rem; font-size: .94rem; font-weight: 650; }
+.form-grid b { color: var(--burnt); }
+.form-grid :is(input,select,textarea) { display: block; width: 100%; padding: .75rem; border: 1px solid #999890; border-radius: .6rem; background: white; }
+.form-grid textarea { min-height: 6rem; resize: vertical; }
+.form-grid textarea::placeholder { color: var(--muted); }
+.form-help { font-size: .875rem; color: var(--muted); margin-block: .5rem 1.35rem; }
+.honeypot { display: none; }
+.form-status:not(:empty) { margin-top: 1rem; font-weight: 600; }
+.form-status.is-error { color: #983115; }
+
+/* Utility pages */
+.sitemap-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 3vw; }
+.sitemap-grid h2 { font-size: 1.5rem; margin-bottom: 1.15rem; }
+.sitemap-grid a { display: inline-block; padding-block: .5rem; }
+.prose { max-width: 47rem; overflow-wrap: anywhere; }
+.prose h2:not(:first-child) { margin-top: 3rem; }
+.prose > p:first-child { margin-top: 0; }
+.error-page { text-align: center; }
+.error-page :is(h2,p) { margin-top: 1.5rem; }
+.error-page .actions { justify-content: center; }
+
+@media (max-width:1060px) {
+  .sitemap-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-grid { grid-template-columns: 34% 1fr; gap: 5%; }
+  .contact-details .hours-list { font-size: .93rem; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+  .service-hero h1 { font-size: 4.85vw; }
+}
+@media (max-width:760px) {
+  .page-hero, .intro-hero, .steps, .questions, .directory, .service-body, .contact-grid, .related {
+    grid-template-columns: minmax(0,1fr); gap: 1.65rem;
+  }
+  .page-hero, .intro-hero { padding-block: 2rem 2.6rem; }
+  .intro-hero { gap: 2.65rem; }
+  .breadcrumbs { padding-top: .95rem; font-size: .79rem; }
+  .page-hero p { max-width: 48ch; }
+  .wide-photo img { aspect-ratio: 1.83; }
+  .reviews blockquote { display: block; padding: 2rem 0; }
+  .reviews blockquote span { display: block; height: 3.25rem; font-size: 3.7em; }
+  .steps p { max-width: none; }
+  .dentists { gap: 2rem; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid small { line-height: 1.4; }
+  .service-hero h1 { font-size: clamp(2.25rem,9.4vw,4rem); }
+  .service-hero .actions { gap: 1rem; }
+  .service-aside { display: none; }
+  .directory { padding-block: 2.3rem; gap: .5rem; }
+  .directory .picture img { aspect-ratio: 1.85; object-position: center 43%; }
+  .related > a { padding-top: 1rem; }
+  .faq-list summary { padding-block: 1.25rem; }
+  .contact-grid { gap: 2.6rem; }
+  .contact-details > .text-link { display: inline-flex; }
+  .contact-details .hours-list { font-size: 1rem; }
+  .appointment-panel { padding: 1.55rem; }
+  .appointment-panel .button { width: 100%; }
+}
+@media (max-width:560px) {
+  .sitemap-grid, .form-grid, .dentists { grid-template-columns: 1fr; }
+  .appointment-panel { margin-inline: -.65rem; padding-inline: 1.25rem; }
+  .dentists article { width: 90%; margin-inline: auto; }
+}
+@media (max-width:375px) {
+  .contact-details .hours-list { font-size: .94rem; }
+  .intro-hero h1 { overflow-wrap: anywhere; }
+}

@@ -1,33 +1,76 @@
 ---
+import { Image } from "astro:assets";
 import { PRIMARY_NAV, SITE, sitePath } from "../data/site";
+import { serviceGroups, servicePath } from "../data/services";
+import { categories } from "../data/practice";
+import team from "../assets/hart-team-hero.webp";
+import Icon from "./Icon.astro";
+import Wordmark from "./Wordmark.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pathname = (base && Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname).replace(/\/$/, "") || "/";
-const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+const current = (href: string) => pathname === href ? "page" : undefined;
+const panels = [
+  { label: "Services", id: "services", href: "/services" },
+  { label: "Our practice", id: "practice", href: "/about-us" }
+];
 ---
-
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header" data-header>
-  <div class="header-shell">
-    <a class="wordmark" href={sitePath("/")} aria-label="Hart Dental home">
-      <img src={sitePath("/hart-dental-logo.png")} alt="" width="1152" height="267" />
-    </a>
-
+  <div class="header-shell shell">
+    <Wordmark />
+    <a class="mobile-call" aria-label={`Call ${SITE.phoneDisplay}`} href={SITE.phoneHref}><Icon name="phone" /></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
-      <span>Menu</span>
-      <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+      <span>Menu</span><span class="hamburger" aria-hidden="true"></span>
     </button>
-
-    <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation" data-nav>
-      <ul>
-        {PRIMARY_NAV.map((item) => (
-          <li><a href={sitePath(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a></li>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-nav>
+      <div class="nav-links">
+        {panels.map(({ label, id, href }) => (
+          <div class="nav-item">
+            <a class="nav-direct" href={sitePath(href)} aria-current={current(href)}>{label}</a>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls={`panel-${id}`}>
+              <span data-roll>{label}</span><Icon name="plus" size={16} />
+            </button>
+            <div class="nav-panel" id={`panel-${id}`} hidden>
+              {id === "services" ? (
+                <div class="shell services-menu">
+                  <div class="menu-images" aria-hidden="true">
+                    {serviceGroups.map(({category}) => (
+                      <Image src={categories[category].image} alt="" width={480} height={416} quality={79} loading="lazy" />
+                    ))}
+                  </div>
+                  {serviceGroups.map(({ category, services }, i) => (
+                    <div class="menu-group" data-photo={i} style={`--delay:${i * 45}ms`}>
+                      <strong>{categories[category].title}</strong>
+                      {services.map((service) => <a href={sitePath(servicePath(service))} aria-current={current(servicePath(service))}>{service.navTitle}</a>)}
+                    </div>
+                  ))}
+                  <a class="text-link" href={sitePath("/services")}>All dental services <Icon name="arrow" /></a>
+                </div>
+              ) : (
+                <div class="shell practice-menu">
+                  <Image src={team} width={920} height={410} alt="Hart Dental team at reception" loading="lazy" />
+                  <div class="menu-group">
+                    {PRIMARY_NAV.slice(2, 5).map((item) => (
+                      <a href={sitePath(item.href)} aria-current={current(item.href)}>{item.label}<Icon name="arrow" size={25} /></a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         ))}
-      </ul>
+        <div class="compact-links">
+          {PRIMARY_NAV.slice(3, 5).map(({ label, href }) => <a href={sitePath(href)} aria-current={current(href)}>{label}</a>)}
+        </div>
+        <a href={sitePath("/become-patient")} aria-current={current("/become-patient")}><span data-roll>New patients</span></a>
+        <a href={sitePath("/contact-us")} aria-current={current("/contact-us")}><span data-roll>Contact</span></a>
+      </div>
       <div class="nav-actions">
-        <a class="nav-phone" href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
-        <a class="button button-small" href={sitePath("/contact-us#request")}>Request an appointment</a>
+        <a class="nav-phone" href={SITE.phoneHref}><Icon name="phone" size={17} />{SITE.phoneDisplay}</a>
+        <a class="button button-small" href={sitePath("/contact-us#request")}><span data-roll>Book a visit</span><span class="mobile-book">Request an appointment</span> <Icon size={17} /></a>
       </div>
     </nav>
   </div>
 </header>
+<div class="menu-shade" aria-hidden="true"></div>

@@ -8,8 +8,8 @@ export const GET: APIRoute = () => {
     description: "Family dental care in Prince George, British Columbia.",
     start_url: base,
     display: "standalone",
-    background_color: "#f4efe6",
-    theme_color: "#18332d",
+    background_color: "#fffdf9",
+    theme_color: "#fffdf9",
     icons: [
       {
         src: `${base}icon-192.png`,

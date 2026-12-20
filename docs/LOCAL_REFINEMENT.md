@@ -1,5 +1,7 @@
 # Local design and SEO refinement
 
+This file records the September iteration. See the [current visual system](VISUAL_SYSTEM.md) and [README](../README.md) for the redesigned preview and its checks.
+
 Reviewed September 30, 2026. These refinements are for the isolated GitHub Pages preview. No production-domain cutover or DNS change is included.
 
 ## Patient experience

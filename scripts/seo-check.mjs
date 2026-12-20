@@ -49,6 +49,12 @@ for (const route of routes) {
   const canonical = attr(canonicalTag, "href");
   const robotsTag = html.match(/<meta\s+[^>]*name=["']robots["'][^>]*>/i)?.[0] || "";
   const robots = attr(robotsTag, "content");
+  const cardHost = previewBase === "/hart-dental-website" && process.env.EXPECT_INDEXABLE !== "1"
+    ? `https://jlsp124.github.io${previewBase}` : origin;
+  for (const key of ["og:image", "twitter:image"]) {
+    if (!html.includes(`"${key}" content="${cardHost}/og-hart-dental.jpg"`)) fail(`${route}: incorrect ${key} URL`);
+  }
+  if (!html.includes(`"og:url" content="${cardHost}${route}"`)) fail(`${route}: incorrect sharing URL`);
   const expectedCanonical = route === "/" ? `${origin}/` : `${origin}${route}`;
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
 
@@ -64,21 +70,61 @@ for (const route of routes) {
   if (descriptions.has(description)) fail(`${route}: duplicate description also used by ${descriptions.get(description)}`); else descriptions.set(description, route);
 
   for (const image of html.matchAll(/<img\b[^>]*>/gi)) {
-    if (!/\salt=["'][^"']*["']/i.test(image[0])) fail(`${route}: image missing alt attribute`);
+    // Astro serializes an empty alt="" on decorative images as a bare alt attribute.
+    if (!/\salt(?:="[^"]*"|='[^']*')?(?=\s|\/?>)/i.test(image[0])) fail(`${route}: image missing alt attribute`);
   }
 
+  const graph = [];
   for (const script of html.matchAll(/<script\s+[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const data = JSON.parse(script[1]);
+      graph.push(...data["@graph"]);
       const serialized = JSON.stringify(data);
       if (/"aggregateRating"|"review"|"priceCurrency"/.test(serialized)) fail(`${route}: unsupported review or pricing schema found`);
       if (!serialized.includes('"@context":"https://schema.org"')) fail(`${route}: schema context is missing or incorrect`);
     } catch { fail(`${route}: invalid JSON-LD`); }
   }
 
+  const business = graph.find(item => item["@id"] === `${origin}/#dentist`);
+  const page = graph.find(item => item["@id"] === `${expectedCanonical}#webpage`);
+  if (!business || business.openingHoursSpecification?.length !== 6 || business.address?.addressLocality !== "Prince George") {
+    fail(`${route}: incomplete office information`);
+  }
+  if (!page || page.url !== canonical || page.about?.["@id"] !== business?.["@id"]) fail(`${route}: missing page or clinic reference`);
+  if (route === "/our-team") {
+    const people = graph.filter(item => item["@type"] === "Person");
+    if (people.length !== 2 || business?.employee?.length !== people.length) fail("team: check the dentist roster");
+    for (const person of people) {
+      if (!business?.employee?.some(ref => ref["@id"] === person["@id"]) || !html.includes(`id="${new URL(person.url).hash.slice(1)}"`)) {
+        fail(`team: missing dentist link for ${person.name}`);
+      }
+      if (!await exists(path.join(dist, new URL(person.image).pathname))) fail(`team: missing portrait for ${person.name}`);
+    }
+  }
+  if (route === "/services") {
+    const list = graph.find(item => item["@type"] === "ItemList");
+    const listed = list?.itemListElement?.map(item => item.url) || [];
+    if (serviceSlugs.some(slug => !listed.includes(`${origin}/services/${slug}`))) fail("directory: missing service in structured data");
+  }
+  if (route.startsWith("/services/")) {
+    const service = graph.find(item => item["@type"] === "Service");
+    if (!service || service.provider?.["@id"] !== business?.["@id"] || page?.mainEntity?.["@id"] !== service["@id"]) {
+      fail(`${route}: service, page and clinic must be linked`);
+    }
+  }
+  if (route === "/become-patient" || route.startsWith("/services/")) {
+    const questions = graph.find(item => item["@type"] === "FAQPage")?.mainEntity || [];
+    const content = decode(html.split("<main ")[1]?.split("</main>")[0].replace(/<[^>]*>/g, "") || "");
+    if (!questions.length || questions.some(q => !content.includes(q.name) || !content.includes(q.acceptedAnswer.text))) {
+      fail(`${route}: check the visible questions and answers against the structured data`);
+    }
+  }
+
   const links = [...html.matchAll(/<(?:a|link)\b[^>]*\shref=["']([^"']+)["']/gi), ...html.matchAll(/<(?:img|script)\b[^>]*\ssrc=["']([^"']+)["']/gi)];
   for (const match of links) {
-    const reference = decode(match[1]).split("#")[0].split("?")[0];
+    const [raw, fragment] = decode(match[1]).split("#");
+    if (!raw && fragment && !html.includes(`id="${fragment}"`)) fail(`${route}: missing fragment #${fragment}`);
+    const reference = raw.split("?")[0];
     if (!reference || reference.startsWith("http") || reference.startsWith("mailto:") || reference.startsWith("tel:") || reference.startsWith("data:")) continue;
     let normalized = reference.startsWith("/") ? reference : new URL(reference, `${origin}${route.endsWith("/") ? route : `${route}/`}`).pathname;
     if (previewBase && normalized === previewBase) normalized = "/";
@@ -88,6 +134,7 @@ for (const route of routes) {
       ? path.join(dist, normalized.slice(1))
       : normalized === "/" ? path.join(dist, "index.html") : path.join(dist, normalized.slice(1), "index.html");
     if (!(await exists(target))) fail(`${route}: broken internal reference ${reference}`);
+    else if (fragment && !(await readFile(target, "utf8")).includes(`id="${fragment}"`)) fail(`${route}: missing destination ${reference}#${fragment}`);
   }
 
   if (/href=["']\/(?:node\/1|dental-videos)/i.test(html)) fail(`${route}: internal link points at a redirecting URL`);
@@ -108,6 +155,7 @@ for (const icon of manifest.icons || []) {
   if (!(await exists(path.join(dist, iconPath.replace(/^\//, ""))))) fail(`manifest: missing icon ${icon.src}`);
 }
 const homepage = await readFile(routeFile("/"), "utf8");
+if (!await exists(path.join(dist, "og-hart-dental.jpg"))) fail("missing social image");
 if (tagText(homepage, "title") !== "Prince George Dentist | Hart Dental") fail("homepage: legacy search title changed");
 if (!homepage.includes(`${previewBase}/favicon.png`)) fail("homepage: official favicon is missing");
 for (const legacy of ["/node/1", "/dental-videos"]) {

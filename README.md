@@ -1,6 +1,10 @@
 # Hart Dental website
 
-A new website concept for Hart Dental in Prince George, BC. I built it as a faster, cleaner replacement for the current site while keeping the existing service pages and search URLs in mind.
+[Open the Hart Dental preview](https://jlsp124.github.io/hart-dental-website/)
+
+A family dental practice in Prince George, BC. The site uses Astro and keeps the clinic’s existing service URLs.
+
+![Dentistry with Hart](public/og-hart-dental.jpg)
 
 The GitHub Pages version is only a preview. It is set to `noindex`, does not replace the live Hart Dental website, and does not send appointment requests.
 
@@ -8,24 +12,25 @@ The GitHub Pages version is only a preview. It is set to `noindex`, does not rep
 
 - 23 content routes, including the existing service URLs
 - responsive desktop and mobile layouts
-- Hart Dental team and office photography
-- accessible navigation and reduced-motion support
+- real Hart Dental team portraits and reception photo, plus [illustrative lifestyle imagery](docs/IMAGERY.md)
+- keyboard navigation, a service guide and a motion switch in the footer
 - page metadata, sitemaps, breadcrumbs, and structured data
 - appointment-request form code for a future Cloudflare Pages deployment
 - automated route, SEO, responsive, accessibility, and form tests
 
 ## Run locally
 
-Requires Node.js 24+ and npm.
+Use Node.js 24 and npm.
 
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
-Run the full local checks with:
+Install the Playwright Chromium shell once, then run the full checks. The tests start a dedicated Wrangler server on port 4368.
 
 ```powershell
+npx playwright install chromium --only-shell
 npm run qa
 ```
 
@@ -47,6 +52,10 @@ Before any real launch, see:
 - [URL migration map](docs/URL_MIGRATION_MAP.md)
 - [Contact form setup](docs/CONTACT_FORM_SETUP.md)
 - [SEO regression checklist](docs/SEO_REGRESSION_CHECKLIST.md)
+
+## Design and search
+
+The [visual system](docs/VISUAL_SYSTEM.md) explains the photo tiles, menu animation and motion preference. The [search checks](scripts/seo-check.mjs) validate the page titles, links, canonicals, office details, dentist profiles, treatment list and visible FAQ answers. Search previews remain separate from the production domain.
 
 ## Notes
 

@@ -13,7 +13,6 @@ export type Service = {
   slug: string;
   navTitle: string;
   title: string;
-  h1: string;
   category: "Prevent" | "Restore" | "Comfort";
   description: string;
   short: string;
@@ -29,7 +28,6 @@ export const services: Service[] = [
     slug: "childrens-dentistry-prince-george",
     navTitle: "Children’s Dentistry",
     title: "Children’s Dentistry in Prince George | Hart Dental",
-    h1: "Prince George Children’s Dentistry",
     category: "Prevent",
     description:
       "Children’s dental care at Hart Dental in Prince George, with a focus on early visits, prevention, education and a calm introduction to the dental office.",
@@ -81,13 +79,12 @@ export const services: Service[] = [
     slug: "cosmetic-dentistry-prince-george",
     navTitle: "Cosmetic Dentistry",
     title: "Cosmetic Dentistry in Prince George | Hart Dental",
-    h1: "Prince George Cosmetic Dentistry",
     category: "Restore",
     description:
       "Explore cosmetic dentistry at Hart Dental in Prince George, including veneers, bonding, contouring and tooth-coloured restorative options.",
-    short: "Thoughtful options for shape, colour and balance—planned around your smile.",
+    short: "Bonding, veneers and other ways to change the shape or colour of teeth.",
     intro:
-      "Cosmetic dentistry begins with a conversation about what you would like to change and what is realistic for your teeth. Hart Dental’s current service offering includes options that can address colour, shape, proportion and small areas of damage.",
+      "Cosmetic dentistry begins with a conversation about what you would like to change and what is realistic for your teeth. We offer options that can address colour, shape, proportion and small areas of damage.",
     sections: [
       {
         title: "Plan first",
@@ -105,7 +102,7 @@ export const services: Service[] = [
       {
         title: "A result that still feels like you",
         paragraphs: [
-          "Treatment planning should consider your facial features, existing teeth and long-term care—not a one-size-fits-all smile. No outcome can be guaranteed before an examination."
+          "Your dentist considers your features, existing teeth and long-term care when planning treatment. No outcome can be guaranteed before an examination."
         ]
       }
     ],
@@ -129,13 +126,12 @@ export const services: Service[] = [
     slug: "dental-emergencies-prince-george",
     navTitle: "Dental Emergencies",
     title: "Dental Emergencies in Prince George | Hart Dental",
-    h1: "Prince George Dental Emergencies",
     category: "Comfort",
     description:
       "Call Hart Dental for urgent dental concerns in Prince George, including tooth pain, dental injuries, swelling and broken teeth or restorations.",
     short: "Pain, swelling or a dental injury? Call first so the team can guide you.",
     intro:
-      "Dental pain and injuries are easier to navigate when you can speak with a person. Call Hart Dental as soon as possible. The team will ask what happened, explain the next step and advise on appointment availability.",
+      "Call us as soon as possible for tooth pain or an injury. We’ll check for a same-day opening. If the office is closed, listen to the recorded instructions for emergency contacts.",
     sections: [
       {
         title: "When to call",
@@ -160,7 +156,7 @@ export const services: Service[] = [
     faqs: [
       {
         question: "Can Hart Dental see me the same day?",
-        answer: "Hart Dental’s current site describes same-day emergency care. Availability varies, so call as early as possible and the team will explain what can be arranged."
+        answer: "We try to see urgent cases the same day, subject to availability. Call as early as you can. After hours, listen to the recorded instructions for emergency contacts."
       },
       {
         question: "What should I do with a knocked-out permanent tooth?",
@@ -178,7 +174,6 @@ export const services: Service[] = [
     slug: "dental-implants-prince-george",
     navTitle: "Dental Implants",
     title: "Dental Implants in Prince George | Hart Dental",
-    h1: "Prince George Dental Implants",
     category: "Restore",
     description:
       "Learn about dental implant assessment and treatment at Hart Dental in Prince George for replacing one or more missing teeth.",
@@ -227,13 +222,12 @@ export const services: Service[] = [
     slug: "dental-restoration-prince-george",
     navTitle: "Dental Restoration",
     title: "Dental Restoration in Prince George | Hart Dental",
-    h1: "Prince George Dental Restoration",
     category: "Restore",
     description:
       "Dental restorations at Hart Dental in Prince George include fillings, crowns, inlays, onlays and bridges selected for each tooth and bite.",
     short: "Repair damaged teeth and rebuild comfortable everyday function.",
     intro:
-      "A restoration repairs or replaces damaged tooth structure. Hart Dental’s current service offering includes fillings, crowns, inlays, onlays and bridges, with the choice guided by how much tooth remains and how the tooth functions.",
+      "A restoration repairs or replaces damaged tooth structure. We offer fillings, crowns, inlays, onlays and bridges, with the choice guided by how much tooth remains and how the tooth functions.",
     sections: [
       {
         title: "Choose the least complicated sound option",
@@ -244,7 +238,7 @@ export const services: Service[] = [
       {
         title: "What the appointment involves",
         paragraphs: [
-          "The dentist examines the tooth, may take an X-ray and explains the recommended material and steps. Some restorations are completed in one visit; others require a laboratory stage and a temporary restoration."
+          "The dentist examines the tooth, may take an X-ray and explains the recommended material and steps. Some restorations are completed in one visit. Others require a laboratory stage and a temporary restoration."
         ],
         bullets: ["Assessment and imaging where needed", "Removal of damaged or decayed material", "Protection and shaping of the tooth", "Bite and comfort check"]
       },
@@ -266,7 +260,6 @@ export const services: Service[] = [
     slug: "endodontics-prince-george",
     navTitle: "Endodontics",
     title: "Endodontics in Prince George | Hart Dental",
-    h1: "Prince George Endodontics",
     category: "Restore",
     description:
       "Root canal treatment at Hart Dental in Prince George may help retain a tooth when the tissue inside it is inflamed, injured or infected.",
@@ -306,7 +299,6 @@ export const services: Service[] = [
     slug: "oral-hygienecleaning-prince-george",
     navTitle: "Oral Hygiene & Cleaning",
     title: "Oral Hygiene/Cleaning in Prince George | Hart Dental",
-    h1: "Prince George Oral Hygiene/Cleaning",
     category: "Prevent",
     description:
       "Preventive dental examinations, hygiene care, cleaning and oral-health guidance at Hart Dental in Prince George.",
@@ -330,7 +322,7 @@ export const services: Service[] = [
       {
         title: "Intervals are personal",
         paragraphs: [
-          "Some people benefit from six-month visits; others need a different schedule. Your dentist and hygienist will recommend timing based on current findings rather than insurance limits alone."
+          "Some people benefit from six-month visits. Others need a different schedule. Your dentist and hygienist will recommend timing based on current findings rather than insurance limits alone."
         ]
       }
     ],
@@ -345,13 +337,12 @@ export const services: Service[] = [
     slug: "orthodontics-invisalign-prince-george",
     navTitle: "Orthodontics & Invisalign®",
     title: "Orthodontics & Invisalign® in Prince George | Hart Dental",
-    h1: "Prince George Orthodontics & Invisalign®",
     category: "Restore",
     description:
       "Orthodontic assessment, braces and Invisalign clear aligners at Hart Dental in Prince George for selected children, teens and adults.",
     short: "Braces and clear aligners planned for alignment, bite and long-term care.",
     intro:
-      "Orthodontic treatment uses controlled force to move teeth over time. Hart Dental’s current services include metal braces and Invisalign® clear aligners; an assessment determines whether either approach fits your needs.",
+      "Orthodontic treatment uses controlled force to move teeth over time. We offer metal braces and Invisalign® clear aligners. An assessment determines whether either approach fits your needs.",
     sections: [
       {
         title: "Start with the bite",
@@ -384,7 +375,6 @@ export const services: Service[] = [
     slug: "periodontics-prince-george",
     navTitle: "Periodontics",
     title: "Periodontics in Prince George | Hart Dental",
-    h1: "Prince George Periodontics",
     category: "Prevent",
     description:
       "Gum-health assessment and periodontal care at Hart Dental in Prince George, including non-surgical treatment and ongoing maintenance where appropriate.",
@@ -423,13 +413,12 @@ export const services: Service[] = [
     slug: "sedation-dentistry-prince-george",
     navTitle: "Sedation Dentistry",
     title: "Sedation Dentistry in Prince George | Hart Dental",
-    h1: "Prince George Sedation Dentistry",
     category: "Comfort",
     description:
       "Discuss oral sedation and nitrous oxide options at Hart Dental in Prince George if dental anxiety or treatment needs make appointments difficult.",
     short: "Options that may help an anxious visit feel more manageable.",
     intro:
-      "Dental anxiety is common and worth discussing. Hart Dental’s current service offering includes oral sedation and nitrous oxide. The appropriate option depends on your health, medications, treatment and level of anxiety.",
+      "Dental anxiety is common and worth discussing. We offer oral sedation and nitrous oxide. The appropriate option depends on your health, medications, treatment and level of anxiety.",
     sections: [
       {
         title: "Tell us what makes care difficult",
@@ -440,7 +429,7 @@ export const services: Service[] = [
       {
         title: "Assessment comes first",
         paragraphs: [
-          "Sedation is not selected from a website. The dentist reviews your health history, medications, the planned procedure and practical needs such as transportation. You will receive specific preparation and after-care instructions."
+          "The dentist reviews your health history, medications, the planned procedure and practical needs such as transportation. You will receive specific preparation and after-care instructions."
         ],
         bullets: ["Oral sedation discussion", "Nitrous oxide discussion", "Plain-language preparation instructions", "Monitoring and recovery guidance"]
       },
@@ -462,11 +451,10 @@ export const services: Service[] = [
     slug: "sports-guards-prince-george",
     navTitle: "Sports Guards & Bite Appliances",
     title: "Guards, Bite Appliances in Prince George | Hart Dental",
-    h1: "Prince George Sports Guards",
     category: "Prevent",
     description:
       "Custom sports guards and night bite appliances at Hart Dental in Prince George can help protect teeth from impact or selected effects of grinding.",
-    short: "Custom protection for sport—and for selected nighttime wear concerns.",
+    short: "Custom mouthguards for sports and bite appliances for nighttime wear.",
     intro:
       "A custom appliance is made from an impression or scan of your teeth. Compared with a generic guard, it can be shaped for a more secure fit, comfortable breathing and the protection your dentist recommends.",
     sections: [
@@ -492,7 +480,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { question: "Why choose a custom sports guard?", answer: "A custom guard is shaped to your mouth, which can improve fit, retention and comfort. No guard prevents every injury." },
-      { question: "Does a night guard stop grinding?", answer: "A guard is mainly intended to protect teeth and manage selected effects; it may not stop the underlying habit. Assessment is important." },
+      { question: "Does a night guard stop grinding?", answer: "A guard is mainly intended to protect teeth and manage selected effects. It may not stop the underlying habit. Assessment is important." },
       { question: "How do I clean an appliance?", answer: "Rinse after use, clean it as directed, allow it to dry and store it in a ventilated case. Avoid heat that could distort it." }
     ],
     related: ["tmj-prince-george", "oral-hygienecleaning-prince-george", "childrens-dentistry-prince-george"]
@@ -501,11 +489,10 @@ export const services: Service[] = [
     slug: "teeth-whitening-prince-george",
     navTitle: "Teeth Whitening",
     title: "Teeth Whitening in Prince George | Hart Dental",
-    h1: "Prince George Teeth Whitening",
     category: "Restore",
     description:
       "Professional at-home and in-office teeth whitening options at Hart Dental in Prince George, selected after an oral-health assessment.",
-    short: "Professional whitening options with an examination and realistic plan first.",
+    short: "Compare in-office whitening with take-home options.",
     intro:
       "Teeth can darken from food, drinks, tobacco, age, injury or medication. Professional whitening can lighten many natural teeth, but fillings, crowns and veneers do not whiten in the same way.",
     sections: [
@@ -518,7 +505,7 @@ export const services: Service[] = [
       {
         title: "At-home and in-office options",
         paragraphs: [
-          "Hart Dental’s current service page lists both take-home and in-office whitening. The dentist can explain the process, expected pace, sensitivity considerations and how each option fits your goals."
+          "We offer both take-home and in-office whitening. The dentist can explain the process, expected pace, sensitivity considerations and how each option fits your goals."
         ],
         bullets: ["Oral-health check", "Shade and restoration review", "Instructions for the selected system", "Plan for sensitivity and maintenance"]
       },
@@ -540,7 +527,6 @@ export const services: Service[] = [
     slug: "tmj-prince-george",
     navTitle: "TMJ Care",
     title: "TMJ in Prince George | Hart Dental",
-    h1: "Prince George TMJ",
     category: "Comfort",
     description:
       "Assessment for jaw-joint and muscle symptoms at Hart Dental in Prince George, with conservative treatment or referral based on the findings.",
@@ -579,13 +565,12 @@ export const services: Service[] = [
     slug: "wisdom-teeth-removal-prince-george",
     navTitle: "Wisdom Teeth Removal",
     title: "Wisdom Teeth Removal in Prince George | Hart Dental",
-    h1: "Prince George Wisdom Teeth Removal",
     category: "Comfort",
     description:
       "Wisdom tooth assessment and extraction services at Hart Dental in Prince George, with referral when a case needs specialist care.",
     short: "Assessment, clear options and a plan for wisdom teeth that need attention.",
     intro:
-      "Wisdom teeth are the last molars to develop. Some come in without difficulty; others remain partly or fully impacted, are hard to clean, or affect nearby tissues. Imaging and an examination guide the recommendation.",
+      "Wisdom teeth are the last molars to develop. Some come in without difficulty. Others remain partly or fully impacted, are hard to clean, or affect nearby tissues. Imaging and an examination guide the recommendation.",
     sections: [
       {
         title: "Removal is not automatic",
@@ -618,7 +603,7 @@ export const services: Service[] = [
 
 export const servicesBySlug = new Map(services.map((service) => [service.slug, service]));
 
-export const serviceGroups = ["Prevent", "Restore", "Comfort"].map((category) => ({
+export const serviceGroups = (["Prevent", "Restore", "Comfort"] as const).map((category) => ({
   category,
   services: services.filter((service) => service.category === category)
 }));

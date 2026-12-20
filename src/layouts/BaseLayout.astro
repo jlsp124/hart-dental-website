@@ -1,16 +1,18 @@
 ---
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/standard-italic.css";
+import { dentists, personId } from "../data/team";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { HOURS, SITE, absoluteUrl, addressInline, sitePath } from "../data/site";
+import { HOURS, SITE, absoluteUrl, sitePath } from "../data/site";
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
   image?: string;
+  mainEntity?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
 }
@@ -19,6 +21,7 @@ const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
+  mainEntity,
   image = "/og-hart-dental.jpg",
   schema,
   bodyClass = ""
@@ -27,7 +30,13 @@ const {
 const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production";
 const canonical = absoluteUrl(canonicalPath);
 const imageUrl = absoluteUrl(image);
+// Shared preview links and the card should open on Pages. Search canonicals stay on hartdental.ca.
+const pagesPreview = preview && import.meta.env.BASE_URL.replace(/\/$/, "") === "/hart-dental-website";
+const shareUrl = (path: string) => pagesPreview
+  ? new URL(sitePath(path), "https://jlsp124.github.io").href
+  : absoluteUrl(path);
 const pageId = `${canonical}#webpage`;
+const cardAlt = "A mother and daughter laughing together. Hart Dental, family dental care in Prince George, BC.";
 
 const baseGraph: Record<string, unknown>[] = [
   {
@@ -40,7 +49,10 @@ const baseGraph: Record<string, unknown>[] = [
     email: SITE.email,
     image: imageUrl,
     logo: absoluteUrl("/hart-dental-logo.png"),
-    priceRange: "$$",
+    areaServed: { "@type": "City", name: "Prince George, BC" },
+    knowsLanguage: ["English", "Punjabi"],
+    employee: dentists.map((person) => ({ "@id": personId(person) })),
+    hasOfferCatalog: { "@type": "OfferCatalog", name: "Dental services", url: absoluteUrl("/services") },
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street,
@@ -68,7 +80,8 @@ const baseGraph: Record<string, unknown>[] = [
     inLanguage: "en-CA"
   },
   {
-    "@type": "WebPage",
+    "@type": canonicalPath === "/contact-us" ? "ContactPage" : canonicalPath === "/about-us" ? "AboutPage" : canonicalPath === "/services" ? "CollectionPage" : "WebPage",
+    mainEntity: { "@id": mainEntity || `${SITE.origin}/#dentist` },
     "@id": pageId,
     url: canonical,
     name: title,
@@ -87,10 +100,20 @@ const jsonLd = { "@context": "https://schema.org", "@graph": [...baseGraph, ...a
 <html lang="en-CA" class="no-js">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Match the first paint to this tab. Restore ordinary links if the module fails.
+      const classes = document.documentElement.classList;
+      classes.replace("no-js", "preparing");
+      document.addEventListener("DOMContentLoaded", () => classes.replace("preparing", "no-js"), { once: true });
+      let motion;
+      try { motion = sessionStorage.getItem("hart-dental:motion"); } catch {}
+      const enabled = motion === "motion-on" || (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+      classes.add(enabled ? "motion-on" : "motion-off");
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="robots" content={preview ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large"} />
-    <meta name="theme-color" content="#18332d" />
+    <meta name="theme-color" content="#fffdf9" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={sitePath("/favicon.png")} type="image/png" sizes="96x96" />
@@ -100,18 +123,21 @@ const jsonLd = { "@context": "https://schema.org", "@graph": [...baseGraph, ...a
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={shareUrl(canonicalPath)} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:alt" content={`Hart Dental at ${addressInline()}`} />
+    <meta property="og:image" content={shareUrl(image)} />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image" content={shareUrl(image)} />
+    <meta name="twitter:image:alt" content={cardAlt} />
     <title>{title}</title>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
   </head>
-  <body class={bodyClass}>
+  <body class={bodyClass} id="top">
     <Header />
     <main id="main-content"><slot /></main>
     <Footer />

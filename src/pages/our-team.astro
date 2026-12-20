@@ -1,83 +1,66 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClosingCta from "../components/ClosingCta.astro";
-import { dentists, team } from "../data/team";
-import { absoluteUrl } from "../data/site";
+import Icon from "../components/Icon.astro";
+import { anchorFor, dentists, team, personId } from "../data/team";
+import { absoluteUrl, SITE } from "../data/site";
 
-const title = "Our Team | Hart Dental";
-const description = "Meet Dr. Jas Pahal, Dr. Edward Walker and the hygienists, dental assistants and patient coordinators at Hart Dental in Prince George.";
-const anchorFor = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-const roleGroups = [
+const groups = [
   { title: "Hygienists", people: team.filter((person) => person.role === "Hygienist") },
-  { title: "Certified Dental Assistants", people: team.filter((person) => person.role === "Certified Dental Assistant") },
-  { title: "Patient Coordination", people: team.filter((person) => person.role.includes("Patient Coordinator")) }
+  { title: "Certified dental assistants", people: team.filter((person) => person.role === "Certified Dental Assistant") },
+  { title: "Patient coordinators", people: team.filter((person) => person.role.includes("Patient Coordinator")) }
 ];
-const schema = dentists.map((person) => ({
-  "@type": "Person",
-  "@id": `${absoluteUrl("/our-team")}#${anchorFor(person.name)}`,
-  name: person.name,
-  jobTitle: person.role,
-  worksFor: { "@id": "https://www.hartdental.ca/#dentist" },
-  url: `${absoluteUrl("/our-team")}#${anchorFor(person.name)}`,
-  image: absoluteUrl(person.image.src)
+const schema = await Promise.all(dentists.map(async (person) => {
+  const image = await getImage({ src: person.image, width: 384, quality: 90 });
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return {
+    "@type": "Person",
+    "@id": personId(person),
+    name: person.name,
+    jobTitle: person.role,
+    worksFor: { "@id": `${SITE.origin}/#dentist` },
+    url: personId(person),
+    image: absoluteUrl(image.src.slice(base.length))
+  };
 }));
 ---
-
-<BaseLayout title={title} description={description} canonicalPath="/our-team" schema={schema}>
-  <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Our Team" }]} />
-  <section class="page-hero paper-section">
-    <div class="page-hero-grid shell">
-      <div data-reveal>
-        <p class="eyebrow">Our team</p>
-        <h1>Meet your dental team.</h1>
-      </div>
-      <div class="page-hero-copy" data-reveal>
-        <p>Get to know the dentists, hygienists, assistants and patient coordinators who look after your visit.</p>
-      </div>
-    </div>
+<BaseLayout title="Our Team | Hart Dental" description="Meet Dr. Jas Pahal, Dr. Edward Walker and the hygienists, dental assistants and patient coordinators at Hart Dental in Prince George." canonicalPath="/our-team" schema={schema}>
+  <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Our team" }]} />
+  <section class="page-hero shell">
+    <h1>Meet the <em>team.</em></h1>
+    <p>From the front desk to the dental chair, here are the people you’ll see at our Prince George office.</p>
   </section>
-
-  <section class="section-pad white-section">
-    <div class="shell">
-      {dentists.map((person) => (
-        <article class="dentist-profile" id={anchorFor(person.name)}>
-          <Image src={person.image} alt={person.alt} widths={[480, 720, 960]} sizes="(max-width: 620px) 100vw, 40vw" quality={85} data-reveal />
-          <div data-reveal>
-            <h2>{person.name}</h2>
-            <p class="role">{person.role}</p>
-            {person.bio?.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
-        </article>
-      ))}
-    </div>
+  <section class="dentists shell" aria-label="Our dentists">
+    {dentists.map((person) => (
+      <article id={anchorFor(person.name)} class="portrait">
+        <div><Image src={person.image} alt={person.alt} width={384} quality={90} loading="eager" /></div>
+        <h2>{person.name}</h2>
+        <p>{person.role}</p>
+        {person.bio && <details>
+          <summary>About Dr. Pahal <Icon name="plus" /></summary>
+          <div>{person.bio.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </details>}
+      </article>
+    ))}
   </section>
-
-  <section class="section-pad paper-section">
+  <div class="soft section-pad">
     <div class="shell">
-      <header class="section-intro" data-reveal>
-        <p class="eyebrow">The wider team</p>
-        <h2>The people behind your visit.</h2>
-      </header>
-      {roleGroups.map((group) => (
-        <section class="team-category" aria-labelledby={`group-${anchorFor(group.title)}`}>
-          <h3 class="team-category-heading" id={`group-${anchorFor(group.title)}`}>{group.title}</h3>
+      {groups.map(({ title, people }) => (
+        <section class="team-category" aria-labelledby={anchorFor(title)}>
+          <h2 id={anchorFor(title)}>{title}</h2>
           <div class="team-grid">
-            {group.people.map((person) => (
-              <article class="person-card" data-reveal>
-                <figure>
-                  <Image src={person.image} alt={person.alt} widths={[280, 440, 600]} sizes="(max-width: 620px) 50vw, 25vw" loading="lazy" quality={83} />
-                  <figcaption><strong>{person.name}</strong><small>{person.role}</small></figcaption>
-                </figure>
-              </article>
+            {people.map((person) => (
+              <figure class="portrait" data-reveal>
+                <div><Image src={person.image} alt={person.alt} widths={[208, 320, 384]} sizes="(max-width: 760px) 42vw, 18vw" loading="lazy" quality={85} /></div>
+                <figcaption>{person.name}{person.role.includes("/") && <small>Also a chairside assistant</small>}</figcaption>
+              </figure>
             ))}
           </div>
         </section>
       ))}
     </div>
-  </section>
-
-  <ClosingCta title="Come meet the team in person." />
+  </div>
+  <ClosingCta title="Come say hello." />
 </BaseLayout>
-

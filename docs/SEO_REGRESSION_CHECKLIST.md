@@ -10,21 +10,24 @@ npm run test:static
 npm run test:e2e
 ```
 
-`test:static` currently fails on:
+The static check reports these problems.
 
-- any missing preserved route;
-- missing, duplicate or unreasonable title/description;
-- wrong production canonical;
-- missing or multiple H1s;
-- wrong preview/production robots state;
-- invalid JSON-LD or unsupported review/pricing markup;
-- missing image `alt` attributes;
-- broken internal page/asset references;
-- internal links to redirecting URLs;
-- missing XML sitemap URLs; or
-- missing redirect rules.
+- any missing preserved route
+- missing, duplicate or unreasonable title/description
+- wrong production canonical
+- missing or multiple H1s
+- wrong preview/production robots state
+- invalid JSON-LD or unsupported review/pricing markup
+- missing image `alt` attributes
+- broken internal page, section or asset links
+- missing clinic, service or dentist relationships in structured data
+- missing dentist portraits or service entries
+- differences between visible FAQ answers and the answers in JSON-LD
+- internal links to redirecting URLs
+- missing XML sitemap URLs
+- missing redirect rules
 
-`test:e2e` exercises three viewports, keyboard navigation, overflow, console errors, representative accessibility scans, reduced-motion behaviour, all 23 routes, one-hop redirects and the non-delivering preview form.
+`test:e2e` exercises three viewports, keyboard navigation, overflow, console errors, representative accessibility scans, the header photo panels, service and review controls, reduced-motion behaviour, all 23 routes, one-hop redirects and the non-delivering preview form.
 
 ## Production-mode build check
 

@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import { absoluteUrl } from "./site";
 
 import jasPahal from "../assets/team/jas-pahal.webp";
 import edwardWalker from "../assets/team/edward-walker.webp";
@@ -24,6 +25,9 @@ export type TeamMember = {
   alt: string;
   bio?: string[];
 };
+
+export const anchorFor = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+export const personId = (person: TeamMember) => `${absoluteUrl("/our-team")}#${anchorFor(person.name)}`;
 
 export const dentists: TeamMember[] = [
   {

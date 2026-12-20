@@ -1,30 +1,31 @@
 ---
-import { serviceGroups } from "../data/services";
+import { Image } from "astro:assets";
+import { serviceGroups, servicePath } from "../data/services";
 import { sitePath } from "../data/site";
-
-interface Props { compact?: boolean; headingLevel?: "h2" | "h3" }
-const { compact = false, headingLevel = "h3" } = Astro.props;
-const GroupHeading = headingLevel;
+import { categories } from "../data/practice";
+import Icon from "./Icon.astro";
 ---
-
-<div class:list={["service-index", compact && "service-index-compact"]}>
-  {serviceGroups.map((group, groupIndex) => (
-    <section class="service-group" aria-labelledby={`service-group-${groupIndex}`} data-reveal>
-      <div class="service-group-heading">
-        <span aria-hidden="true">0{groupIndex + 1}</span>
-        <GroupHeading id={`service-group-${groupIndex}`}>{group.category}</GroupHeading>
+<div class="care-guide shell section-pad" data-guide>
+  <div class="care-stack" aria-hidden="true">
+    {serviceGroups.map(({category}, i) => (
+      <div class="care-card" data-position={i}>
+        <Image src={categories[category].image} alt="" widths={[440, 720, 960]} sizes="(max-width: 760px) 70vw, 32vw" loading="lazy" quality={83}/>
       </div>
-      <ul>
-        {group.services.map((service) => (
-          <li>
-            <a href={sitePath(`/services/${service.slug}`)}>
-              <span>{service.navTitle}</span>
-              {!compact && <small>{service.short}</small>}
-              <i aria-hidden="true">↗</i>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+    ))}
+  </div>
+  <div class="care-directory" data-reveal>
+    <p class="eyebrow">Dental services</p>
+    <h2>How can we <em>help?</em></h2>
+    {serviceGroups.map(({category, services}, i) => (
+      <details class="care-group" name="services" open={i===0}>
+        <summary>{categories[category].title}<Icon name="plus" size={24} /></summary>
+        <ul>
+          {services.map((service) => (
+            <li><a href={sitePath(servicePath(service))}>{service.navTitle}<Icon size={16}/></a></li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <a class="text-link" href={sitePath("/services")}><span data-roll>View all services</span> <Icon name="arrow" /></a>
+  </div>
 </div>

@@ -2,58 +2,24 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClosingCta from "../components/ClosingCta.astro";
+import Icon from "../components/Icon.astro";
 import { SITE } from "../data/site";
-
-const title = "Hart Dental Reviews | Hart Dental";
-const description = "Read patient review excerpts and visit Hart Dental’s established Google and Facebook profiles to see more or share your experience.";
-const reviews = [
-  "Dr. Jas Pahal is such a kind and compassionate dentist. He really cares about patient care. He will do his absolute best, as he has with me. Also I love the staff at Hart Dental, everyone is so warm and welcoming. I felt 100% taken care of.",
-  "The dentist is very kind, patient, and considerate. She frequently asked how I was feeling and ensured to remind me that if I had any problems or felt uncomfortable at all to raise my hand and she will stop. The hygienist and all assistants are also very friendly and helpful!",
-  "Dr. Jas Pahal is very professional and explains everything clearly and he made sure I was calm and comfortable. The staff is accommodating, respectful, and kind. The office has a pleasant atmosphere."
-];
+import { reviews } from "../data/practice";
 ---
-
-<BaseLayout title={title} description={description} canonicalPath="/hart-dental-reviews">
-  <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Reviews" }]} />
-  <section class="page-hero page-hero-ink">
-    <div class="page-hero-grid shell">
-      <div data-reveal>
-        <p class="eyebrow eyebrow-light">Patient words</p>
-        <h1>Experiences shared by Hart Dental patients.</h1>
-      </div>
-      <div class="page-hero-copy" data-reveal>
-        <p>Read what patients have shared about their visits, or explore more reviews on Google and Facebook.</p>
+<BaseLayout title="Hart Dental Reviews | Hart Dental" description="Read patient reviews of Hart Dental in Prince George. Find us on Google and Facebook to read more or share your experience." canonicalPath="/hart-dental-reviews">
+  <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Patient reviews" }]} />
+  <section class="page-hero shell">
+    <h1>Patient <em>reviews.</em></h1>
+    <div>
+      <p>Read a few words from our patients, or tell us how your visit went.</p>
+      <div class="actions">
+        <a class="text-link" href={SITE.googleReviewUrl} rel="external">Google reviews <Icon /></a>
+        <a class="text-link" href={SITE.facebookUrl} rel="external">Facebook <Icon /></a>
       </div>
     </div>
   </section>
-
-  <section class="section-pad paper-section">
-    <div class="shell">
-      <div class="review-grid">
-        {reviews.map((review) => (
-          <article class="review-card" data-reveal>
-            <p>“{review}”</p>
-          </article>
-        ))}
-      </div>
-    </div>
+  <section class="shell reviews" aria-label="Anonymous patient review excerpts">
+    {reviews.map((review) => <blockquote data-reveal><span aria-hidden="true">“</span>{review}</blockquote>)}
   </section>
-
-  <section class="section-pad white-section">
-    <div class="split-section shell">
-      <div class="split-copy" data-reveal>
-        <p class="eyebrow">Read more</p>
-        <h2>Visit the established profiles.</h2>
-      </div>
-      <div class="split-copy" data-reveal>
-        <p>Review platforms can change over time. Use Hart Dental’s established Google and Facebook destinations to read the current public feedback or share your own experience.</p>
-        <div class="hero-actions">
-          <a class="button" href={SITE.googleReviewUrl} rel="external">Reviews on Google</a>
-          <a class="button button-outline" href={SITE.facebookUrl} rel="external">Hart Dental on Facebook</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ClosingCta title="Ready to form your own impression?" />
+  <ClosingCta />
 </BaseLayout>

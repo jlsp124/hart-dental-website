@@ -10,16 +10,13 @@ const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production"
 
 <BaseLayout title={title} description={description} canonicalPath="/privacy-policy">
   <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Privacy Policy" }]} />
-  <section class="page-hero paper-section">
-    <div class="shell">
-      <p class="eyebrow">Website information</p>
-      <h1>Privacy policy.</h1>
-    </div>
+  <section class="page-hero shell">
+    <h1>Privacy <em>policy.</em></h1>
   </section>
 
-  <section class="section-pad white-section">
+  <section class="section-pad soft">
     <div class="shell prose">
-      {preview && <p>This website is currently a preview. Appointment requests are not delivered; please call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> to contact the clinic.</p>}
+      {preview && <p>This website is currently a preview. Appointment requests are not delivered. Please call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> to contact the clinic.</p>}
 
       <h2>Information you choose to send</h2>
       <p>The appointment-request form asks for your name, contact details, preferred contact method, a reason for the request and an optional scheduling note.</p>
@@ -28,6 +25,9 @@ const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production"
       <h2>How information is intended to be used</h2>
       <p>Contact details are intended to let Hart Dental respond to appointment and scheduling requests.</p>
       {preview && <p>During this preview, the form checks your entries in your browser and does not send them to the clinic.</p>}
+
+      <h2>Motion preference</h2>
+      <p>If you change the motion setting, your browser remembers the choice for this tab. Choosing the system default again clears that choice. No personal details are stored with the setting.</p>
 
       <h2>Website providers</h2>
       {preview ? <p>The public preview uses GitHub Pages. Fonts and practice images are served with the website. The preview does not use analytics or advertising cookies.</p> : <p>The website is designed to use Cloudflare for hosting and form protection, and Resend for appointment-request email delivery. Fonts and practice images are served with the website.</p>}
@@ -43,4 +43,3 @@ const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production"
     </div>
   </section>
 </BaseLayout>
-

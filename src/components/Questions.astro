@@ -1,0 +1,14 @@
+---
+import type { ServiceFaq } from "../data/services";
+import Icon from "./Icon.astro";
+interface Props { questions: ServiceFaq[] }
+const { questions } = Astro.props;
+---
+<div class="faq-list">
+  {questions.map((faq) => (
+    <details>
+      <summary>{faq.question}<Icon name="plus" size={22} /></summary>
+      <p>{faq.answer}</p>
+    </details>
+  ))}
+</div>
