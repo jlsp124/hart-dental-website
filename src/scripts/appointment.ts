@@ -6,13 +6,17 @@ if (appointmentForm) {
   const submit = appointmentForm.querySelector<HTMLButtonElement>("button[type='submit']");
   const preview = appointmentForm.dataset.preview === "true";
   const email = appointmentForm.querySelector<HTMLInputElement>("[name=email]")!;
+  const emailField = appointmentForm.querySelector<HTMLElement>("[data-email-field]")!;
   const method = appointmentForm.elements.namedItem("contactPreference");
   if (!(method instanceof HTMLSelectElement)) throw new Error("Missing contact preference");
   const setRequired = () => {
     email.required = method.value === "email";
+    email.disabled = !email.required;
+    emailField.hidden = !email.required;
     appointmentForm.querySelector<HTMLElement>("[data-email-required]")!.hidden = !email.required;
   };
   method.addEventListener("change", setRequired);
+  window.addEventListener("pageshow", setRequired);
   setRequired();
 
   appointmentForm.addEventListener("submit", async (event) => {

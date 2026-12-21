@@ -9,13 +9,14 @@
 .page-hero p { color: var(--muted); font-size: clamp(1.05rem, 1.29vw, 1.35rem); max-width: 43ch; }
 .page-hero .text-link, .page-hero .actions { margin-top: 1rem; }
 .page-hero .actions .text-link { margin-top: 0; }
-.intro-hero { grid-template-columns: 49% 45%; }
+.intro-hero { grid-template-columns: 42% 52%; }
+.intro-hero .feature-photo { grid-column: 1; grid-row: 1; }
 .intro-hero .intro .actions { gap: .65rem 1.65rem; }
 .service-hero h1 { font-size: clamp(2.85rem, 4.8vw, 5.3rem); line-height: 1.11; }
-.service-hero h1 em { display: block; font-size: .83em; line-height: 1.13; margin: .14em 0 0; }
+.service-hero h1 .locality { display: block; font-size: .83em; line-height: 1.13; margin: .14em 0 0; }
 .service-hero .intro > p { font-size: clamp(1rem, 1.225vw, 1.32rem); max-width: 54ch; }
 .service-hero .intro .emergency { font-size: 1rem; color: #812f11; }
-.wide-photo img { width: 100%; aspect-ratio: 3.2; object-fit: cover; object-position: 50% 26%; border-radius: var(--radius); }
+.wide-photo { position: relative; aspect-ratio: 3; overflow: hidden; border-radius: var(--radius); }
 .steps, .related { display: grid; grid-template-columns: repeat(3,1fr); gap: 4%; margin-top: clamp(2rem, 4vw, 5rem); }
 .steps > div, .related > a { border-top: 1px solid #cec9bd; padding-top: 1.5rem; }
 .steps span { display: block; margin-bottom: 1rem; color: var(--burnt); }
@@ -28,15 +29,20 @@
 .reviews { padding-bottom: var(--space); }
 .reviews blockquote {
   display: grid; grid-template-columns: 1fr 4fr; border-top: 1px solid var(--line);
-  font: italic 420 clamp(1.8rem,3.2vw,3.7rem)/1.16 var(--serif); letter-spacing: -.03em;
+  font-size: clamp(1.8rem,3vw,3.4rem); line-height: 1.2; letter-spacing: -.045em;
   padding: clamp(2rem,4vw,4.8rem) 3vw;
 }
 .reviews blockquote span { font-size: 4em; line-height: .98; color: var(--orange); }
 
 /* People */
-.dentists { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; max-width: 950px; padding-bottom: var(--space); }
-.dentists .portrait img { aspect-ratio: 1/1.07; object-position: top; }
-.dentists h2, .team-category h2 { font-size: clamp(1.8rem, 2.75vw, 3rem); letter-spacing: -.045em; }
+.dentists { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3vw; max-width: 1190px; padding-bottom: var(--space); }
+.dentists .portrait img, .dentists .monogram { aspect-ratio: 1/1.07; object-position: top; }
+.dentists .monogram {
+  display: grid; place-items: center; background: #ffe6c6; color: #88440c;
+  font-size: clamp(3.5rem,7vw,7rem); letter-spacing: -.065em; line-height: 1;
+}
+.dentists article:nth-child(3) .monogram { color: #53544f; background: #ebe9e3; }
+.dentists h2, .team-category h2 { font-size: clamp(1.38rem, 2.4vw, 2.6rem); letter-spacing: -.045em; }
 .dentists h2 { margin-top: 1.5rem; }
 .dentists article > p { color: var(--muted); margin-top: .35rem; }
 .dentists summary { width: fit-content; padding-block: 1rem; }
@@ -55,10 +61,10 @@
 .directory a, .related a {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   font-size: clamp(1.25rem,1.75vw,2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.28;
-  transition: color .2s, padding .35s var(--ease);
+  transition: color .2s;
 }
 .directory a { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
-.directory a:hover, .related a:hover { color: var(--burnt); padding-left: .5rem; }
+.directory a:hover, .related a:hover { color: var(--burnt); }
 .directory small { display: block; font-size: clamp(.95rem,1.125vw,1.22rem); letter-spacing: -.01em; color: var(--muted); font-weight: 500; margin-top: .45rem; line-height: 1.5; }
 .service-body { grid-template-columns: 28% 1fr; padding-bottom: var(--space); }
 .service-aside h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.035em; margin-bottom: 1rem; }
@@ -78,7 +84,7 @@
 .service-content .source { font-size: .95rem; }
 
 /* Appointment requests */
-.contact-grid { display: grid; grid-template-columns: 31% 1fr; gap: 11%; align-items: start; padding-bottom: var(--space); }
+.contact-grid { display: grid; grid-template-columns: 32% 1fr; gap: 9%; align-items: start; padding-bottom: var(--space); }
 .contact-grid h2 { font-size: clamp(1.85rem, 2.72vw, 3rem); letter-spacing: -.05em; }
 .contact-details { padding-top: 2.5rem; border-top: 1px solid var(--line); }
 .contact-list { margin-top: 1.25rem; font-size: clamp(1.15rem,1.55vw,1.6rem); }
@@ -89,17 +95,23 @@
 .contact-details #hours { margin-top: 2.8rem; }
 .contact-details .hours-list { margin: 1.6rem 0; gap: .65rem; }
 .contact-details > .text-link { display: none; }
-.appointment-panel { background: var(--soft); padding: clamp(2rem,3.75vw,4.75rem); border-radius: var(--radius); }
+.appointment-panel { background: var(--soft); padding: clamp(1.7rem,3.15vw,3.7rem); border-radius: var(--radius); }
 .appointment-panel > p { color: var(--muted); margin-top: 1rem; max-width: 54ch; }
 .appointment-panel p a, .prose a { text-decoration: underline; text-underline-offset: .2em; }
 .appointment-form { margin-top: 1.5rem; }
-.form-notice { padding: 1rem; margin-bottom: 1.5rem; background: #ffe6c3; border-radius: .7rem; font-size: .92rem; }
+.form-notice { margin-bottom: 1.6rem; color: var(--muted); font-size: .96rem; }
+.form-notice strong { color: var(--ink); }
+.note-field { font-size: .95rem; margin-bottom: 1.3rem; }
+.note-field summary { justify-content: start; gap: .4rem; min-height: 44px; }
+.note-field label { display: block; margin-top: .85rem; }
+.note-field .form-help { margin-bottom: .5rem; }
+.form-grid label { min-width: 0; }
 .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; padding: 0; margin: 0; border: 0; min-width: 0; }
 .form-wide { grid-column: 1/-1; }
 .form-grid label > span { display: block; margin-bottom: .4rem; font-size: .94rem; font-weight: 650; }
 .form-grid b { color: var(--burnt); }
 .form-grid :is(input,select,textarea) { display: block; width: 100%; padding: .75rem; border: 1px solid #999890; border-radius: .6rem; background: white; }
-.form-grid textarea { min-height: 6rem; resize: vertical; }
+.form-grid textarea { min-height: 4.75rem; resize: vertical; }
 .form-grid textarea::placeholder { color: var(--muted); }
 .form-help { font-size: .875rem; color: var(--muted); margin-block: .5rem 1.35rem; }
 .honeypot { display: none; }
@@ -130,13 +142,15 @@
   }
   .page-hero, .intro-hero { padding-block: 2rem 2.6rem; }
   .intro-hero { gap: 2.65rem; }
+  .intro-hero .feature-photo { grid-row: auto; }
   .breadcrumbs { padding-top: .95rem; font-size: .79rem; }
   .page-hero p { max-width: 48ch; }
-  .wide-photo img { aspect-ratio: 1.83; }
+  .wide-photo { aspect-ratio: 2.06; }
   .reviews blockquote { display: block; padding: 2rem 0; }
   .reviews blockquote span { display: block; height: 3.25rem; font-size: 3.7em; }
   .steps p { max-width: none; }
-  .dentists { gap: 2rem; }
+  .dentists { gap: 2rem; grid-template-columns: 1fr 1fr; }
+  .dentists article:first-child { grid-column: 1/-1; max-width: 21rem; justify-self: center; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
   .team-grid small { line-height: 1.4; }
   .service-hero h1 { font-size: clamp(2.25rem,9.4vw,4rem); }
@@ -151,6 +165,7 @@
   .contact-details .hours-list { font-size: 1rem; }
   .appointment-panel { padding: 1.55rem; }
   .appointment-panel .button { width: 100%; }
+  .form-grid { gap: 1rem; }
 }
 @media (max-width:560px) {
   .sitemap-grid, .form-grid, .dentists { grid-template-columns: 1fr; }

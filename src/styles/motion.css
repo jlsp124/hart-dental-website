@@ -2,39 +2,24 @@
 .motion-on { scroll-behavior: smooth; }
 .motion-on [data-reveal] { transition: opacity .66s, transform .88s var(--ease); }
 .motion-on [data-reveal].waiting:not(:focus-within, :target) { opacity: 0; transform: translateY(2rem); }
-.motion-on .hero-copy h1 > span { overflow: clip; overflow-clip-margin: .18em; }
-.motion-on .hero-copy h1 > span > span { animation: rise .94s var(--ease) both; }
-.motion-on .hero-copy h1 > span + span > span { animation-delay: .105s; }
+.motion-on .hero-copy h1 > span { animation: rise .84s var(--ease) both; }
+.motion-on .hero-copy h1 > span + span { animation-delay: .105s; }
+.motion-on .full-stop { display: inline-block; animation: dot .76s .44s var(--ease) both; }
 .motion-on .hero-copy p, .motion-on .hero-copy .actions, .motion-on .page-hero h1, .motion-on .intro-hero h1 {
   animation: arrive .88s var(--ease) both;
 }
-.motion-on .hero-copy p { animation-delay: .19s; }
-.motion-on .hero-copy .actions { animation-delay: .25s; }
-@keyframes rise { from { transform: translateY(120%) rotate(3deg); } }
+.motion-on .hero-copy p { animation-delay: .16s; }
+.motion-on .hero-copy .actions { animation-delay: .23s; }
+.motion-on .panorama { animation: arrive 1s .23s var(--ease) backwards; }
+.motion-on .panorama img { animation: settle 1.36s .16s var(--ease) backwards; }
+@keyframes rise { from { transform: translateY(.5em) rotate(2deg); opacity: 0; } }
 @keyframes arrive { from { opacity: .12; transform: translateY(1.6rem); } }
-.shutters { display: none; }
-.motion-on .shutters {
-  display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(7,1fr);
-  position: absolute; inset: 0; pointer-events: none;
-  animation: clear 1ms 1.35s both;
+@keyframes dot {
+  0% { opacity: 0; transform: translateY(-.62em); }
+  45% { opacity: 1; transform: translateY(0); }
+  68% { transform: translateY(-.12em); }
 }
-.motion-on .shutters i {
-  transform-origin: 100% 100%; margin: -1px; background: var(--paper);
-  animation: fold .6s calc(35ms * var(--beat)) var(--ease) both;
-}
-.motion-on .shutters i:nth-child(7n+1) { background: #ffcf92; }
-.motion-on .shutters i:nth-child(9n+2) { background: var(--orange); }
-.motion-on .shutters i:nth-child(4n) { transform-origin: 0 100%; }
-@keyframes fold { 30% { border-radius: 45% 0; } to { transform: scale(0); border-radius: 75% 0; } }
-@keyframes clear { to { visibility: hidden; } }
-.motion-on .photo-crop img { transform: scale(calc(1 + var(--lift,0) * .11)); animation: settle 1.4s var(--ease); }
-@keyframes settle { from { transform: scale(1.085); } }
-.motion-on .tile-corner i { animation: tile-arrive 1.05s var(--ease) both; transition: translate .6s var(--ease); }
-.motion-on .tile-corner i:nth-child(2) { animation-delay: .14s; }
-.motion-on .tile-corner i:nth-child(3) { animation-delay: .23s; }
-@keyframes tile-arrive { from { opacity: 0; transform: translate(-55%,55%) rotate(-45deg) scale(.1); } }
-.motion-on .opening-photo:hover i:first-child { translate: 0 -12%; }
-.motion-on .opening-photo:hover i:nth-child(2) { translate: 12% 0; }
+@keyframes settle { from { transform: scale(1.05); } }
 .motion-on .kinetic-mark i {
   transform: translate3d(calc((var(--col) - 2.5) * var(--gather,0) * 58%),
     calc((var(--row) - 2.5) * var(--gather,0) * 58%), calc(var(--gather,0) * var(--col) * 24px))
@@ -59,16 +44,16 @@
 .motion-on details[open]::details-content { block-size: auto; }
 .motion-on details[open] > :not(summary) { animation: arrive .45s var(--ease); }
 
-.letter-roll { display: none; }
+[data-roll] { display: inline-block; overflow: clip; vertical-align: middle; }
+.roll-line { display: block; line-height: 1.45; }
 @media (hover:hover) and (pointer:fine) {
-  .motion-on [data-roll] { position: relative; display: inline-block; white-space: nowrap; }
-  .motion-on :is(a,button):hover [data-roll] { -webkit-text-fill-color: transparent; }
-  .motion-on :is(a,button):hover .letter-roll {
-    display: block; position: absolute; inset: 0 -.35em 0 0; text-align: left;
-    white-space: pre; overflow: hidden; -webkit-text-fill-color: currentColor;
+  .motion-on :is(a,button):is(:hover,:focus-visible) .roll-line {
+    animation: roll .5s var(--ease);
   }
-  .letter-roll span { display: inline-block; animation: roll .4s var(--ease) var(--lag) both; text-shadow: 0 1.5em currentColor; }
-  @keyframes roll { to { transform: translateY(-1.5em); } }
+  @keyframes roll {
+    from { transform: translateY(0); text-shadow: 0 1.48em currentColor; }
+    to { transform: translateY(-1.48em); text-shadow: 0 1.48em currentColor; }
+  }
   .motion-on a:hover .icon-link { animation: diagonal .52s var(--ease); }
   .motion-on a:hover .icon-down { animation: nudge .5s var(--ease); }
   .motion-on a:hover .icon-arrow { transform: translateX(.24rem); transition: transform .4s var(--ease); }

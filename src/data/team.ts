@@ -2,7 +2,6 @@ import type { ImageMetadata } from "astro";
 import { absoluteUrl } from "./site";
 
 import jasPahal from "../assets/team/jas-pahal.webp";
-import edwardWalker from "../assets/team/edward-walker.webp";
 import kerry from "../assets/team/kerry.webp";
 import mandy from "../assets/team/mandy.webp";
 import lindsay from "../assets/team/lindsay.webp";
@@ -27,11 +26,19 @@ export type TeamMember = {
 };
 
 export const anchorFor = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-export const personId = (person: TeamMember) => `${absoluteUrl("/our-team")}#${anchorFor(person.name)}`;
+export const personId = (person: { name: string }) => `${absoluteUrl("/our-team")}#${anchorFor(person.name)}`;
 
-export const dentists: TeamMember[] = [
+type Dentist = Omit<TeamMember, "image" | "alt"> & {
+  image?: ImageMetadata;
+  alt?: string;
+  initials: string;
+  partialName?: boolean;
+};
+
+export const dentists: Dentist[] = [
   {
     name: "Dr. Jas Pahal",
+    initials: "JP",
     role: "Dentist",
     image: jasPahal,
     alt: "Portrait of Dr. Jas Pahal",
@@ -40,13 +47,12 @@ export const dentists: TeamMember[] = [
       "After practising in Winnipeg and Australia, he returned to Prince George with his family in 2013. He values long-term relationships with patients and is committed to serving his community."
     ]
   },
-  {
-    name: "Dr. Edward Walker",
-    role: "Dentist",
-    image: edwardWalker,
-    alt: "Portrait of Dr. Edward Walker"
-  }
+  { name: "Dr. Logan Ozcan", role: "Dentist", initials: "LO" },
+  { name: "Dr. Mandy", role: "Dentist", initials: "M", partialName: true }
 ];
+
+// Do not advertise an incomplete professional name in search profiles.
+export const dentistProfiles = dentists.filter(person => !person.partialName);
 
 export const team: TeamMember[] = [
   { name: "Kerry", role: "Hygienist", image: kerry, alt: "Portrait of Kerry, hygienist" },

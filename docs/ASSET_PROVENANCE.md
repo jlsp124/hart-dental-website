@@ -6,11 +6,11 @@ The following were retrieved from Hart Dental’s current public website and app
 
 - Hart Dental logo and mark source.
 - Tab, Apple and manifest icons use the original Hart Dental mark from the old site's `favicon_7.png`, including its rounded orange/grey tile pattern. The source is `src/assets/hart-dental-mark.png`; run `node scripts/generate-icons.mjs` to recreate the PNG sizes.
-- Current team group photograph.
-- Current dentist and staff portraits.
+- Original Hart Dental reception group photograph, shown unchanged. This photograph predates the latest roster update.
+- Dr. Jas Pahal and staff portraits. The hygienist Mandy is distinct from the dentist listed provisionally as Dr. Mandy. Initials stand in for Dr. Logan Ozcan and Dr. Mandy until their headshots are available. Confirm Dr. Mandy’s full name before creating a professional search profile.
 - The team photograph shows the reception desk. The exterior photograph with outdated signage remains excluded from the published pages.
 
-Illustrative lifestyle images are original generated assets. See [image sources and prompts](IMAGERY.md). No generated people appear in the staff directory or as the authors of reviews. The social card uses the family illustration, the official logo and the page typography.
+Illustrative lifestyle images are original generated assets. See [image sources and prompts](IMAGERY.md). No generated people appear in the staff directory or as the authors of reviews. The opening and social card use the original Hart Dental team photograph. The family illustration appears on the children’s dentistry page.
 
 The clinic-specific assets appear in the public replacement preview. This is not proof of production reuse rights. Before launch, Hart Dental must confirm ownership/licensing, consent for current staff portraits and permission to publish each image. Request the original files and a vector/source logo; replace compressed web copies where available.
 

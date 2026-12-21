@@ -27,7 +27,7 @@ The static check reports these problems.
 - missing XML sitemap URLs
 - missing redirect rules
 
-`test:e2e` exercises three viewports, keyboard navigation, overflow, console errors, representative accessibility scans, the header photo panels, service and review controls, reduced-motion behaviour, all 23 routes, one-hop redirects and the non-delivering preview form.
+`test:e2e` exercises three viewports, keyboard navigation, overflow, console errors, representative accessibility scans, the header photo panels, short windows, stable hover layouts, the opening animation and original logo geometry, service and review controls, reduced-motion behaviour, all 23 routes, one-hop redirects and the non-delivering preview form.
 
 ## Production-mode build check
 

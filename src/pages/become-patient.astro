@@ -11,15 +11,15 @@ import { SITE, sitePath, absoluteUrl } from "../data/site";
 import { faqSchema } from "../data/schema";
 
 const title = "Become a Patient | Hart Dental";
-const description = "Hart Dental welcomes new patients in Prince George. Learn what to bring, what to expect and how to request a first appointment.";
+const description = "Planning your first visit to Hart Dental in Prince George? Learn what to bring, what to expect and how to request a first appointment.";
 const schema = faqSchema(absoluteUrl("/become-patient"), firstVisit);
 ---
 <BaseLayout title={title} description={description} canonicalPath="/become-patient" schema={schema}>
   <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "New patients" }]} />
   <section class="intro-hero shell">
     <div class="intro">
-      <h1>Your first <em>visit.</em></h1>
-      <p>We’re welcoming new patients at Hart Dental in Prince George. Tell us what you’d like help with and what would make your visit more comfortable.</p>
+      <h1>Your first visit.</h1>
+      <p>Tell us what you’d like help with and what would make your visit more comfortable.</p>
       <div class="actions">
         <a class="button button-orange" href={sitePath("/contact-us#request")}><span data-roll>Request a visit</span><Icon /></a>
         <a class="text-link" href={SITE.phoneHref}><Icon name="phone" size={18}/>{SITE.phoneDisplay}</a>
@@ -30,7 +30,7 @@ const schema = faqSchema(absoluteUrl("/become-patient"), firstVisit);
   <section class="soft section-pad">
     <div class="shell">
       <p class="eyebrow">At the office</p>
-      <h2>What to <em>expect.</em></h2>
+      <h2>What to expect.</h2>
       <div class="steps">
         <div data-reveal><span>01</span><h3>Check in</h3><p>Our front desk team will go over your contact and insurance details. Let us know ahead of time if you need help getting around the office.</p></div>
         <div data-reveal><span>02</span><h3>Meet your dentist</h3><p>Tell us about any concerns or past experiences. Your dentist will explain the exam and let you know if they recommend X-rays.</p></div>
@@ -41,7 +41,7 @@ const schema = faqSchema(absoluteUrl("/become-patient"), firstVisit);
   <section class="shell section-pad questions" id="questions">
     <div>
       <p class="eyebrow">Before you arrive</p>
-      <h2>Common <em>questions.</em></h2>
+      <h2>Common questions.</h2>
       <a class="text-link" href={sitePath("/services/dental-emergencies-prince-george")}>Need urgent care? <Icon name="arrow" /></a>
     </div>
     <Questions questions={firstVisit} />

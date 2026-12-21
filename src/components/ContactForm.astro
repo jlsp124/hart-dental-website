@@ -2,12 +2,12 @@
 const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production";
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 import Icon from "./Icon.astro";
-import { sitePath } from "../data/site";
+import { SITE, sitePath } from "../data/site";
 ---
 
 <form class="appointment-form" action={sitePath("/api/appointment")} method="post" data-appointment-form data-preview={preview ? "true" : "false"}>
   {preview && (
-    <p class="form-notice" role="note"><strong>Preview only.</strong> This form checks sample entries without sending them. Please call to arrange a visit.</p>
+    <p class="form-notice" role="note"><strong>Preview only.</strong> Nothing is sent. To book, call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.</p>
   )}
   <fieldset class="form-grid" disabled={preview}>
     <label>
@@ -19,17 +19,6 @@ import { sitePath } from "../data/site";
       <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required />
     </label>
     <label>
-      <span>Email <b aria-hidden="true" data-email-required hidden>*</b></span>
-      <input name="email" type="email" autocomplete="email" maxlength="160" />
-    </label>
-    <label>
-      <span>Preferred contact</span>
-      <select name="contactPreference">
-        <option value="phone">Phone</option>
-        <option value="email">Email</option>
-      </select>
-    </label>
-    <label class="form-wide">
       <span>How can we help? <b aria-hidden="true">*</b></span>
       <select name="reason" required>
         <option value="">Choose one</option>
@@ -40,19 +29,33 @@ import { sitePath } from "../data/site";
         <option>Ask the team to call me</option>
       </select>
     </label>
-    <label class="form-wide">
-      <span>Scheduling note <small>(optional)</small></span>
-      <textarea name="message" rows="4" maxlength="700" placeholder="For example: weekday mornings work best."></textarea>
+    <label>
+      <span>Preferred contact</span>
+      <select name="contactPreference">
+        <option value="phone">Phone</option>
+        <option value="email">Email</option>
+      </select>
     </label>
+    <label class="form-wide" data-email-field>
+      <span>Email for replies <b aria-hidden="true" data-email-required hidden>*</b></span>
+      <input name="email" type="email" autocomplete="email" maxlength="160" />
+    </label>
+    <details class="form-wide note-field">
+      <summary><Icon name="plus" size={18} /> Add a scheduling note (optional)</summary>
+      <label>
+        <span>Preferred days or times</span>
+        <textarea name="message" rows="2" maxlength="700" placeholder="Weekday mornings work best." aria-describedby="note-help"></textarea>
+      </label>
+      <p class="form-help" id="note-help">Please leave out medical and dental details.</p>
+    </details>
   </fieldset>
-  <p class="form-help">Please leave out medical and dental details.</p>
   <label class="honeypot" aria-hidden="true" tabindex="-1">
     Leave this field empty
     <input name="website" type="text" autocomplete="off" tabindex="-1" />
   </label>
   {!preview && turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
   <div class="form-submit-row">
-    <button class="button" type="submit" disabled={preview}>Send request <Icon /></button>
+    <button class="button" type="submit" disabled={preview}>{preview ? "Check request" : "Send request"} <Icon /></button>
     <p class="form-status" role="status" aria-live="polite" data-form-status></p>
   </div>
 </form>

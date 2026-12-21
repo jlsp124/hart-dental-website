@@ -93,10 +93,15 @@ test("appointment request is safe and non-delivering in preview", async ({ page 
   const form = page.locator("[data-appointment-form]");
   await form.locator("input[name=name]").fill("Preview Test");
   await form.locator("input[name=phone]").fill("250-555-0100");
+  await expect(form.locator("input[name=email]")).toBeHidden();
+  await form.locator("select[name=contactPreference]").selectOption("email");
   await form.locator("input[name=email]").fill("preview@example.com");
+  await expect(form.locator("textarea")).toBeHidden();
+  await form.locator("summary").click();
+  await form.locator("textarea").fill("Weekday mornings.");
   await form.locator("select[name=reason]").selectOption({ label: "New patient visit" });
   await expect(form.locator("input[type=checkbox]")).toHaveCount(0);
-  await form.getByRole("button", { name: /send request/i }).click();
+  await form.getByRole("button", { name: /check request/i }).click();
   await expect(form.locator("[data-form-status]")).toContainText(/no message was sent/i);
   expect(appointmentRequests).toBe(0);
 });

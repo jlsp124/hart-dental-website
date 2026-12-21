@@ -48,7 +48,7 @@ const schema = [
   <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: service.navTitle }]} />
   <section id="service" class="intro-hero service-hero shell">
     <div class="intro">
-      <h1>{service.navTitle} <em>in Prince George</em></h1>
+      <h1>{service.navTitle} <span class="locality">in Prince George</span></h1>
       <p>{service.intro}</p>
       <div class="actions">
         {urgent
@@ -78,7 +78,7 @@ const schema = [
         </section>
       ))}
       <section class="content-section" id="questions">
-        <h2>Common <em>questions.</em></h2>
+        <h2>Common questions.</h2>
         <Questions questions={service.faqs} />
         {service.sourceUrl && <a class="text-link source" href={service.sourceUrl} rel="external">{urgent ? "HealthLink BC" : "Canadian Dental Association"} <Icon size={16} /></a>}
       </section>
@@ -86,7 +86,7 @@ const schema = [
   </div>
   <section class="soft section-pad">
     <div class="shell">
-      <h2>Related <em>services.</em></h2>
+      <h2>Related services.</h2>
       <div class="related">
         {related.map((item) => (
           <a href={sitePath(servicePath(item))}>{item.navTitle} <Icon /></a>

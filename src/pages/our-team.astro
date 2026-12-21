@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import Icon from "../components/Icon.astro";
-import { anchorFor, dentists, team, personId } from "../data/team";
+import { anchorFor, dentists, dentistProfiles, team, personId } from "../data/team";
 import { absoluteUrl, SITE } from "../data/site";
 
 const groups = [
@@ -12,8 +12,8 @@ const groups = [
   { title: "Certified dental assistants", people: team.filter((person) => person.role === "Certified Dental Assistant") },
   { title: "Patient coordinators", people: team.filter((person) => person.role.includes("Patient Coordinator")) }
 ];
-const schema = await Promise.all(dentists.map(async (person) => {
-  const image = await getImage({ src: person.image, width: 384, quality: 90 });
+const schema = await Promise.all(dentistProfiles.map(async (person) => {
+  const image = person.image && await getImage({ src: person.image, width: 384, quality: 90 });
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return {
     "@type": "Person",
@@ -22,24 +22,28 @@ const schema = await Promise.all(dentists.map(async (person) => {
     jobTitle: person.role,
     worksFor: { "@id": `${SITE.origin}/#dentist` },
     url: personId(person),
-    image: absoluteUrl(image.src.slice(base.length))
+    image: image && absoluteUrl(image.src.slice(base.length))
   };
 }));
 ---
-<BaseLayout title="Our Team | Hart Dental" description="Meet Dr. Jas Pahal, Dr. Edward Walker and the hygienists, dental assistants and patient coordinators at Hart Dental in Prince George." canonicalPath="/our-team" schema={schema}>
+<BaseLayout title="Our Team | Hart Dental" description="Meet Dr. Jas Pahal, Dr. Logan Ozcan and the dental team at Hart Dental in Prince George, including our hygienists, assistants and patient coordinators." canonicalPath="/our-team" schema={schema}>
   <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Our team" }]} />
   <section class="page-hero shell">
-    <h1>Meet the <em>team.</em></h1>
+    <h1>Meet the team.</h1>
     <p>From the front desk to the dental chair, here are the people you’ll see at our Prince George office.</p>
   </section>
   <section class="dentists shell" aria-label="Our dentists">
     {dentists.map((person) => (
       <article id={anchorFor(person.name)} class="portrait">
-        <div><Image src={person.image} alt={person.alt} width={384} quality={90} loading="eager" /></div>
+        {person.image ? (
+          <div><Image src={person.image} alt={person.alt ?? person.name} width={384} quality={90} loading="eager" /></div>
+        ) : (
+          <div class="monogram" aria-hidden="true">{person.initials}</div>
+        )}
         <h2>{person.name}</h2>
         <p>{person.role}</p>
         {person.bio && <details>
-          <summary>About Dr. Pahal <Icon name="plus" /></summary>
+          <summary>About {person.name} <Icon name="plus" /></summary>
           <div>{person.bio.map((paragraph) => <p>{paragraph}</p>)}</div>
         </details>}
       </article>

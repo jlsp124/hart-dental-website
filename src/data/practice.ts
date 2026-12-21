@@ -16,8 +16,8 @@ export function serviceImage(service: Service) {
 
 export const firstVisit = [
   {
-    question: "Is Hart Dental accepting new patients?",
-    answer: "Yes. We welcome new patients of all ages at our Prince George office. Call 250-962-5351 to arrange your first visit."
+    question: "How do I arrange a first visit?",
+    answer: "Call 250-962-5351 to ask about availability. Our front desk will help you find a time and explain what to bring."
   },
   {
     question: "What should I bring?",

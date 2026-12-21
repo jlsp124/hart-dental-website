@@ -15,7 +15,7 @@ import Icon from "./Icon.astro";
   </div>
   <div class="care-directory" data-reveal>
     <p class="eyebrow">Dental services</p>
-    <h2>How can we <em>help?</em></h2>
+    <h2>How can we help?</h2>
     {serviceGroups.map(({category, services}, i) => (
       <details class="care-group" name="services" open={i===0}>
         <summary>{categories[category].title}<Icon name="plus" size={24} /></summary>

@@ -1,5 +1,7 @@
 # Current Hart Dental Site Audit
 
+This file records the original public site. Use `src/data/team.ts` for the corrected preview roster.
+
 Audit date: 2026-09-01  
 Production site: <https://www.hartdental.ca/>  
 Scope: read-only research. No production property, DNS record, analytics property, local listing, or vendor account was changed.
@@ -155,11 +157,10 @@ These may be used in the private preview as factual/Hart-specific material, but 
 1. Confirm the exact clinic name formatting and whether `Hart Dental Centre` remains a desired alternate name.
 2. Confirm all hours, including holidays and whether Saturday availability is every week.
 3. Confirm the current roster, roles, biographies, and image permissions.
-4. Confirm Dr. Edward Walker's desired biography; none is invented from the current blank entry.
+4. Confirm the remaining dentist’s full name and obtain both missing portraits before the production handover.
 5. Confirm `info@hartdental.ca` as the public contact and select the private form-delivery mailbox.
 6. Confirm accepting-new-patients and same-day-emergency wording.
 7. Confirm English and Punjabi availability before publishing that claim.
 8. Confirm each advanced periodontal, sedation, orthodontic, implant, and surgical service remains offered.
 9. Obtain logo source/vector files and original-resolution Hart photography.
 10. Review the new privacy policy with the clinic's legal/privacy adviser.
-

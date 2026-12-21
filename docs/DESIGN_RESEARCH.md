@@ -1,5 +1,7 @@
 # Design Research and Chosen Direction
 
+This research predates the current layout. See [the current visual system](VISUAL_SYSTEM.md) for the implemented design and `src/data/team.ts` for the current preview roster.
+
 Research date: 2026-09-01
 
 ## Visual thesis
@@ -210,4 +212,3 @@ Instead, a layered SVG/CSS enamel form provides subtle three-dimensional depth a
 - Full-screen video and long page transitions.
 - Clinical sterility with anonymous stock photography.
 - Copy-led abstract portfolio with unclear location/services.
-

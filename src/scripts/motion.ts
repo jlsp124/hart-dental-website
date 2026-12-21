@@ -1,9 +1,12 @@
+import { teamStory } from "./story";
+
 const root = document.documentElement;
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
 const control = document.querySelector<HTMLButtonElement>("[data-motion]");
-const hero = document.querySelector<HTMLElement>(".opening-photo");
+const track = document.querySelector<HTMLElement>("[data-story]");
+const story = track && teamStory(track);
 const guide = document.querySelector<HTMLElement>("[data-guide]");
-const mark = document.querySelector<HTMLElement>("[data-mark]");
+const mark = document.querySelector<HTMLElement>(".kinetic-mark");
 const header = document.querySelector<HTMLElement>("[data-header]");
 const cards = [...document.querySelectorAll<HTMLElement>(".care-card")];
 const groups = [...document.querySelectorAll<HTMLDetailsElement>(".care-group")];
@@ -18,12 +21,7 @@ function draw() {
   header?.classList.toggle("is-scrolled", scrollY > 6);
   if (!running) return;
   const height = window.innerHeight;
-  if (hero) {
-    const box = hero.getBoundingClientRect();
-    if (box.bottom >= 0 && box.top <= height) {
-      hero.style.setProperty("--lift", String(clamp(-box.top / box.height)));
-    }
-  }
+  story?.paint();
   if (guide) {
     const box = guide.getBoundingClientRect();
     if (box.bottom >= 0 && box.top <= height) {
@@ -53,7 +51,12 @@ function schedule() {
   requestAnimationFrame(draw);
 }
 window.addEventListener("scroll", schedule, { passive: true });
-window.addEventListener("resize", schedule);
+function resize() {
+  story?.layout(running);
+  schedule();
+}
+window.addEventListener("resize", resize);
+document.fonts.ready.then(resize);
 
 function applyMotion(enabled: boolean) {
   running = enabled;
@@ -61,8 +64,9 @@ function applyMotion(enabled: boolean) {
   root.classList.toggle("motion-off", !enabled);
   if (control) control.querySelector("span")!.textContent = enabled ? "Motion off" : "Motion on";
   if (!enabled) {
-    document.querySelectorAll(".care-card, .kinetic-mark i").forEach((el) => el.getAnimations().forEach(a => a.cancel()));
+    document.querySelectorAll(".care-card, .hart-mark i").forEach((el) => el.getAnimations().forEach(a => a.cancel()));
   }
+  story?.layout(enabled);
   draw();
 }
 
@@ -87,19 +91,12 @@ window.addEventListener("pageshow", (event) => {
   if (event.persisted) syncMotion();
 });
 
-// Leave the source text in place, including its accessible name and kerning.
+// Scroll a single typeset line so letters keep their original spacing.
 document.querySelectorAll<HTMLElement>("[data-roll]").forEach((label) => {
-  const letters = Array.from(label.textContent || "");
-  const roll = document.createElement("span");
-  roll.className = "letter-roll";
-  roll.setAttribute("aria-hidden", "true");
-  letters.forEach((value, index) => {
-    const span = document.createElement("span");
-    span.textContent = value;
-    span.style.setProperty("--lag", `${index * 12}ms`);
-    roll.appendChild(span);
-  });
-  label.appendChild(roll);
+  const line = document.createElement("span");
+  line.className = "roll-line";
+  line.textContent = label.textContent;
+  label.replaceChildren(line);
 });
 
 if ("IntersectionObserver" in window && running) {
@@ -144,15 +141,17 @@ groups.forEach((group, index) => {
   });
 });
 
-if (mark) {
-  const tiles = [...mark.children];
+document.querySelectorAll<HTMLElement>("[data-mark]").forEach((mark) => {
+  const tiles = [...mark.querySelectorAll("i")];
   const ripple = (event: PointerEvent) => {
-    if (!running) return;
+    if (!running || (mark.closest(".playing") && !mark.closest(".arrived"))) return;
     const rect = mark.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width * 6;
     const y = (event.clientY - rect.top) / rect.height * 6;
-    tiles.forEach((tile, i) => {
-      const distance = Math.hypot(i % 6 + .5 - x, Math.floor(i / 6) + .5 - y);
+    tiles.forEach((tile) => {
+      const col = +tile.style.getPropertyValue("--col");
+      const row = +tile.style.getPropertyValue("--row");
+      const distance = Math.hypot(col + .5 - x, row + .5 - y);
       tile.getAnimations().forEach(a => a.cancel());
       tile.animate([{ transform: getComputedStyle(tile).transform }, { transform: "translateZ(56px) rotateX(-30deg)" }, { transform: getComputedStyle(tile).transform }],
         { duration: 620, delay: distance * 55, easing: "ease-in-out" });
@@ -160,7 +159,7 @@ if (mark) {
   };
   mark.addEventListener("pointerenter", ripple);
   mark.addEventListener("pointerdown", ripple);
-}
+});
 
 const quotes = [...document.querySelectorAll<HTMLElement>("[data-notes] blockquote")];
 let current = 0;

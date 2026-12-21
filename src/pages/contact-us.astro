@@ -8,7 +8,7 @@ import { HOURS, SITE, sitePath } from "../data/site";
 <BaseLayout title="Contact Us | Hart Dental" description="Contact Hart Dental at 3644 Austin Road W in Prince George, BC. Call 250-962-5351, get directions or request an appointment." canonicalPath="/contact-us">
   <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Contact" }]} />
   <section class="page-hero shell">
-    <h1>Get in <em>touch.</em></h1>
+    <h1>Get in touch.</h1>
     <div>
       <p>Have a question or need to change a visit? Call our front desk. For urgent dental concerns, please call right away.</p>
       <a class="text-link" href={sitePath("/services/dental-emergencies-prince-george")}>Dental emergencies <Icon name="arrow" /></a>
@@ -30,8 +30,8 @@ import { HOURS, SITE, sitePath } from "../data/site";
       <a class="text-link" href="#request">Request a visit <Icon name="down"/></a>
     </section>
     <section class="appointment-panel" id="request">
-      <h2>Request an appointment</h2>
-      <p>We’ll contact you to confirm a date and time. For urgent concerns, call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.</p>
+      <h2>Request a visit</h2>
+      {(import.meta.env.PUBLIC_SITE_MODE === "production") && <p>Our team will contact you to confirm a date and time.</p>}
       <ContactForm />
     </section>
   </div>

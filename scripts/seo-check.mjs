@@ -41,7 +41,7 @@ for (const route of routes) {
   const file = routeFile(route);
   if (!(await exists(file))) { fail(`${route}: missing built HTML`); continue; }
   const html = await readFile(file, "utf8");
-  if (/Gary\s*(?:\+|&nbsp;)?\s*Sidhu|gary-sidhu/i.test(html)) fail(`${route}: departed dentist remains in page content or structured data`);
+  if (/Edward\s*Walker|edward-walker|Gary\s*(?:\+|&nbsp;)?\s*Sidhu|gary-sidhu/i.test(html)) fail(`${route}: departed dentist remains in page content or structured data`);
   const title = tagText(html, "title");
   const descriptionTag = html.match(/<meta\s+[^>]*name=["']description["'][^>]*>/i)?.[0] || "";
   const description = attr(descriptionTag, "content");
@@ -93,12 +93,18 @@ for (const route of routes) {
   if (!page || page.url !== canonical || page.about?.["@id"] !== business?.["@id"]) fail(`${route}: missing page or clinic reference`);
   if (route === "/our-team") {
     const people = graph.filter(item => item["@type"] === "Person");
-    if (people.length !== 2 || business?.employee?.length !== people.length) fail("team: check the dentist roster");
+    const verified = ["Dr. Jas Pahal", "Dr. Logan Ozcan"];
+    if (people.length !== verified.length || business?.employee?.length !== people.length ||
+        !verified.every(name => people.some(person => person.name === name)) ||
+        !html.includes('id="dr-mandy"') || !html.includes("Portrait of Mandy, hygienist")) {
+      fail("team: check the dentist roster and distinct Mandy profiles");
+    }
     for (const person of people) {
       if (!business?.employee?.some(ref => ref["@id"] === person["@id"]) || !html.includes(`id="${new URL(person.url).hash.slice(1)}"`)) {
         fail(`team: missing dentist link for ${person.name}`);
       }
-      if (!await exists(path.join(dist, new URL(person.image).pathname))) fail(`team: missing portrait for ${person.name}`);
+      if (person.name === "Dr. Jas Pahal" && !person.image) fail("team: missing Dr. Pahal’s photo");
+      if (person.image && !await exists(path.join(dist, new URL(person.image).pathname))) fail(`team: missing portrait for ${person.name}`);
     }
   }
   if (route === "/services") {

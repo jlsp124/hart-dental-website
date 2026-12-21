@@ -12,7 +12,7 @@ The GitHub Pages version is only a preview. It is set to `noindex`, does not rep
 
 - 23 content routes, including the existing service URLs
 - responsive desktop and mobile layouts
-- real Hart Dental team portraits and reception photo, plus [illustrative lifestyle imagery](docs/IMAGERY.md)
+- Hart Dental’s team photo on the homepage and social card, plus [illustrative lifestyle imagery](docs/IMAGERY.md)
 - keyboard navigation, a service guide and a motion switch in the footer
 - page metadata, sitemaps, breadcrumbs, and structured data
 - appointment-request form code for a future Cloudflare Pages deployment
@@ -55,7 +55,7 @@ Before any real launch, see:
 
 ## Design and search
 
-The [visual system](docs/VISUAL_SYSTEM.md) explains the photo tiles, menu animation and motion preference. The [search checks](scripts/seo-check.mjs) validate the page titles, links, canonicals, office details, dentist profiles, treatment list and visible FAQ answers. Search previews remain separate from the production domain.
+The [visual system](docs/VISUAL_SYSTEM.md) explains the tile animation, responsive menus and motion preference. The [search checks](scripts/seo-check.mjs) validate the page titles, links, canonicals, office details, dentist profiles, treatment list and visible FAQ answers. Search previews remain separate from the production domain.
 
 ## Notes
 

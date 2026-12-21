@@ -1,19 +1,59 @@
-.home-hero {
-  display: grid; grid-template-columns: 46% 53%; align-items: center; justify-content: space-between;
-  padding-top: clamp(1.5rem, 2.65vw, 3rem); padding-bottom: clamp(2rem, 3.95vw, 4.8rem);
+.home-hero { overflow: clip; }
+.hero-copy {
+  text-align: center; padding-block: clamp(2rem,4.5svh,4rem) clamp(2.5rem,5.5svh,5rem);
 }
-.hero-copy { padding: 1.6vw 0; }
-.hero-copy .welcome { margin-bottom: clamp(1.6rem,2.25vw,2.6rem); }
-.welcome i { width: .61rem; height: .61rem; border-radius: 50%; background: #f38b14; box-shadow: 0 0 0 5px #ffecd1; margin-left: 5px; }
-.welcome:hover { color: var(--burnt); }
 .hero-copy h1 {
-  font-size: min(8.25vw, 8.75rem); font-weight: 520; line-height: .994;
-  letter-spacing: -.063em; margin-left: -.049em; text-wrap: nowrap;
+  font-weight: 550; font-size: clamp(4.5rem,min(8.1vw,12.5svh),9rem);
+  line-height: 1.1; letter-spacing: -.062em; word-spacing: .062em;
 }
-.hero-copy h1 > span, .hero-copy h1 > span > span { display: block; }
-.hero-copy h1 em { color: #c95d0a; font-size: 1.11em; letter-spacing: -.047em; margin-left: .06em; padding-right: .06em; }
-.hero-copy p { font-size: clamp(1.1rem,1.44vw,1.55rem); max-width: 36ch; color: var(--muted); line-height: 1.55; margin-top: 1.6rem; letter-spacing: -.022em; }
-.hero-copy .actions { margin-top: clamp(1.8rem, 2.7vw, 3rem); }
+.hero-copy h1 > span { display: inline-block; }
+.full-stop { color: #f38b14; }
+.hero-copy p {
+  font-size: clamp(1.07rem,1.41vw,1.45rem); color: var(--muted); text-wrap: balance;
+  letter-spacing: -.022em; margin-top: clamp(.85rem,1.8svh,1.3rem);
+}
+@media (min-width:375px) and (max-width:760px) {
+  .hero-copy p span { display: block; }
+}
+.hero-copy .actions { margin-top: clamp(1.5rem,3.2svh,2.3rem); justify-content: center; }
+.story-scenes { position: relative; isolation: isolate; }
+.panorama {
+  margin-inline: auto; position: relative; width: min(100%,1800px);
+  aspect-ratio: 2.94; overflow: hidden; background: var(--soft);
+  clip-path: inset(0 5.65% round var(--radius));
+}
+.panorama img, .wide-photo img {
+  position: absolute; width: 122%; max-width: none; left: -11%; top: 0; height: 100%;
+  object-fit: cover; object-position: 50% 31%;
+}
+.team-intro {
+  display: flex; gap: clamp(3rem,9vw,12rem); justify-content: center; align-items: center;
+  padding-block: clamp(3.25rem,6vw,6.5rem);
+}
+.team-intro .intro { max-width: 34rem; }
+.story-mark { flex: none; width: clamp(10rem,20vw,22.5rem); }
+.story-mark i { backface-visibility: hidden; }
+.story-stage { position: relative; }
+.first-visit { padding-top: 0; }
+/* Only pin when the fully laid-out picture, intro and shortcuts fit. */
+.team-story.playing::after { content: ""; display: block; height: clamp(32rem,89svh,67rem); }
+.team-story.playing .story-stage { position: sticky; top: var(--stage-top); }
+.playing .story-scenes { display: grid; align-items: center; }
+.playing .panorama, .playing .team-intro { grid-area: 1/1; }
+.playing .team-intro { padding-block: 2.25rem; position: relative; }
+.playing .team-intro .intro { opacity: var(--copy-in,0); transform: translateY(calc(2.1rem * (1 - var(--copy-in,0)))); }
+.playing .team-intro:not(.arrived) .intro { visibility: hidden; }
+.playing .panorama { opacity: var(--photo-opacity,1); }
+.playing .story-mark { opacity: var(--mark-opacity,0); }
+.story-mark i:not(.amber) {
+  background: color-mix(in srgb, #f89521 var(--warm,0%), #828383);
+}
+.playing .team-intro:not(.arrived) .story-mark { pointer-events: none; }
+.playing .shortcuts { margin-top: clamp(1rem,2.6vw,3rem); }
+@media (min-aspect-ratio: 17/10) {
+  .playing .shortcuts { margin-block: 1rem 0; padding-block: 1.4rem; }
+  .playing .panorama { aspect-ratio: 3.24; }
+}
 .shortcuts {
   border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr;
   padding-block: clamp(1.8rem, 2.7vw, 3.35rem); margin-bottom: 1.3rem;
@@ -45,18 +85,14 @@
 .care-group ul { padding-bottom: 1.25rem; }
 .care-group a {
   min-height: 44px; display: flex; align-items: center; gap: 1rem; justify-content: space-between;
-  color: var(--muted); font-size: 1.03rem; transition: color .2s, padding .4s var(--ease);
+  color: var(--muted); font-size: 1.03rem; transition: color .2s;
 }
-.care-group a:hover { color: var(--burnt); padding-left: .5rem; }
+.care-group a:hover { color: var(--burnt); }
 .care-directory .text-link { margin-top: 1.6rem; }
-.team-feature { grid-template-columns: .8fr 1.25fr; }
-.portrait-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vw; }
-.portrait-pair .portrait:nth-child(2) { margin-top: 3.5rem; }
 .portrait > div { border-radius: var(--radius); overflow: hidden; background: var(--soft); }
 .portrait img { width: 100%; object-fit: cover; aspect-ratio: 4/5; }
-.portrait h3 { font-size: clamp(1.1rem,1.5vw,1.75rem); display: flex; gap: .3rem; justify-content: space-between; margin-top: 1.2rem; font-weight: 600; align-items: center; }
 .patient-notes { text-align: center; }
-.quotes { max-width: 24ch; margin-inline: auto; font: italic 420 clamp(2.25rem,4.25vw,5rem)/1.12 var(--serif); letter-spacing: -.04em; }
+.quotes { max-width: 29ch; margin-inline: auto; font-size: clamp(2.25rem,4.1vw,4.65rem); line-height: 1.16; letter-spacing: -.055em; }
 .quotes blockquote { text-wrap: balance; }
 .quote-controls { margin-top: 2.25rem; display: flex; justify-content: center; align-items: center; gap: 2rem; }
 .quote-controls button { border: 1px solid #b8b6b2; width: 48px; height: 48px; border-radius: 50%; transition: background .24s; }
@@ -65,31 +101,15 @@
 .no-js .quote-controls button { display: none; }
 
 @media (min-width:761px) and (max-width:1120px) {
-  .hero-copy .button { padding: 1rem 1.15rem; gap: .65rem; }
-  .hero-copy .actions { gap: 1.15rem; }
-  .hero-copy .button, .hero-copy .text-link { font-size: .92rem; }
-  .hero-copy p { max-width: 30ch; text-wrap: balance; }
   .shortcuts a:not(:last-child) { padding-right: 2vw; }
   .shortcuts a + a { padding-left: 2vw; }
-  .team-feature { grid-template-columns: .9fr 1.1fr; gap: 4%; }
   .care-guide { gap: 5%; grid-template-columns: .94fr 1.06fr; }
 }
 @media (min-width:761px) and (max-width:905px) {
-  .hero-copy .actions { gap: 1rem; }
-  .hero-copy .button { padding-inline: .9rem; }
-  .hero-copy .text-link { gap: .3rem; }
-  .hero-copy .text-link, .hero-copy .button { font-size: .85rem; }
   .shortcuts .icon:first-child { width: 23px; }
   .shortcuts a { font-size: .98rem; gap: .55rem; }
 }
 @media (max-width:760px) {
-  .home-hero { display: flex; align-items: center; flex-direction: column; gap: clamp(2rem,7vw,3rem); padding-block: 2rem; }
-  .hero-copy { text-align: center; padding: 0; }
-  .hero-copy .welcome { margin-bottom: 1.4rem; font-size: .86rem; }
-  .hero-copy h1 { font-size: min(17.5vw, 6rem); }
-  .hero-copy p { font-size: clamp(1.03rem,3vw,1.2rem); margin: 1.25rem auto 0; max-width: 34ch; }
-  .hero-copy .actions { justify-content: center; margin-top: 1.45rem; gap: 1.2rem; }
-  .opening-photo { max-width: 32rem; }
   .shortcuts { grid-template-columns: 1fr; padding-block: 0; }
   .shortcuts a:not(:last-child), .shortcuts a + a, .shortcuts a { padding: 1.15rem .2rem; border-left: 0; gap: 1.2rem; }
   .shortcuts a + a { border-top: 1px solid var(--line); }
@@ -97,10 +117,26 @@
   .care-stack { width: 69%; aspect-ratio: 1.23; }
   .care-group summary { padding-block: 1.1rem; }
   .care-directory > h2 { margin-bottom: 1.5rem; }
-  .portrait-pair { gap: .8rem; }
-  .portrait h3 { font-size: clamp(.95rem,3.5vw,1.25rem); margin-top: .875rem; }
-  .portrait h3 .icon { width: 16px; }
   .quotes { font-size: clamp(2rem,7.8vw,3rem); }
+}
+
+@media (max-width: 980px) {
+  .hero-copy h1 { font-size: 8.8vw; }
+  .panorama { aspect-ratio: 2.6; }
+  .team-intro { gap: 6%; }
+  .team-intro .intro { max-width: 27rem; }
+}
+@media (max-width: 760px) {
+  .hero-copy { padding-block: clamp(1.7rem,5vh,3.5rem) 2.2rem; }
+  .hero-copy h1 { font-size: min(16.9vw,6.4rem); line-height: 1; }
+  .hero-copy h1 > span { display: block; }
+  .hero-copy p { font-size: clamp(1rem,3vw,1.22rem); margin: 1.35rem auto 0; max-width: 35ch; }
+  .hero-copy .actions { margin-top: 1.4rem; gap: 1.2rem; }
+  .panorama { aspect-ratio: 2.09; clip-path: inset(0 2% round 1rem); }
+  .team-intro { flex-direction: column; text-align: center; gap: 1.8rem; }
+  .story-mark { width: clamp(6.5rem,26vw,9.5rem); }
+  .team-intro .intro p { margin-inline: auto; text-wrap: balance; }
+  .shortcuts { margin-bottom: 2rem; }
 }
 @media (max-width:470px) {
   .hero-copy .actions { gap: .95rem; }
@@ -108,6 +144,6 @@
   .hero-copy .text-link { font-size: .875rem; gap: .4rem; }
 }
 @media (max-width:360px) {
-  .hero-copy .actions { gap: .25rem; flex-direction: column; }
-  .portrait h3 .icon { display: none; }
+  .hero-copy .actions { gap: .65rem; }
+  .hero-copy .button { padding-inline: .85rem; }
 }

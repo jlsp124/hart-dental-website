@@ -17,15 +17,16 @@ try {
   });
   await page.goto("https://hart.test/");
   await page.addStyleTag({ content: `
-    body > :not(main), main > :not(.home-hero), .hero-copy .actions, .welcome { display: none; }
-    .home-hero { width: 1100px; height: 630px; padding: 0; }
-    .hero-copy .wordmark { width: 240px; margin-bottom: 55px; }
-    .hero-copy p { font-size: 28px; max-width: 13em; text-wrap: balance; margin-top: 38px; }
+    body > :not(main), main > :not(.home-hero), .hero-copy .actions,
+    .team-intro, .shortcuts, .hero-copy p { display: none; }
+    .hero-copy { width: 100%; padding: 32px 0 36px; }
+    .hero-copy .wordmark { width: 200px; margin-bottom: 18px; }
+    .hero-copy h1 { font-size: 84px; }
+    .panorama { aspect-ratio: auto; height: 410px; clip-path: none; }
   ` });
   await page.evaluate(async () => {
     const intro = document.querySelector(".hero-copy");
     intro.prepend(document.querySelector(".wordmark"));
-    intro.querySelector("p").textContent = "Family dental care in Prince George, BC";
     await document.fonts.ready;
     await Promise.all([...intro.closest("section").querySelectorAll("img")].map(image => image.decode()));
   });

@@ -1,3 +1,19 @@
+// Size both menu types from the rendered header and the visible viewport,
+// including when the browser toolbar or on-screen keyboard takes up space.
+const header = document.querySelector<HTMLElement>("[data-header]")!;
+function fitMenu() {
+  const viewport = window.visualViewport;
+  const height = Math.min(innerHeight, viewport?.height ?? innerHeight);
+  header.style.setProperty("--visible-height", Math.floor(height) + "px");
+  header.style.setProperty("--bar-height", Math.ceil(header.getBoundingClientRect().height) + "px");
+  const focused = header.querySelector<HTMLElement>(".nav-panel.expanded a:focus, .primary-nav.is-open a:focus");
+  if (focused) focused.scrollIntoView({ block: "nearest", behavior: "instant" });
+}
+fitMenu();
+new ResizeObserver(fitMenu).observe(header);
+window.visualViewport?.addEventListener("resize", fitMenu);
+window.addEventListener("resize", fitMenu);
+
 const triggers = [...document.querySelectorAll<HTMLButtonElement>(".nav-trigger")];
 const panels = triggers.map((button) => document.getElementById(button.getAttribute("aria-controls")!)!);
 let active = -1;
@@ -22,7 +38,9 @@ triggers.forEach((button, index) => {
     const panel = panels[index];
     active = index;
     button.setAttribute("aria-expanded", "true");
+    fitMenu();
     panel.hidden = false;
+    panel.scrollTop = 0;
     panel.inert = false;
     // Establish the folded state in the same frame, including rapid reversals.
     void panel.offsetWidth;

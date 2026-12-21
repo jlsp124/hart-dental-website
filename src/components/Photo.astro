@@ -2,23 +2,9 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-interface Props { src: ImageMetadata; alt?: string; opening?: boolean; }
-const { src, alt = "", opening = false } = Astro.props;
+interface Props { src: ImageMetadata; alt?: string }
+const { src, alt = "" } = Astro.props;
 ---
-<div class:list={["tile-photo", opening && "opening-photo"]} data-photo-frame>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" class="mask-def">
-    <clipPath id="hart-crop" clipPathUnits="objectBoundingBox">
-      <path d="M.048 0 H.685 Q.75 0 .75 .074 V.143 H.81 Q.875 .143 .875 .217 V.286 H.935 Q1 .286 1 .36 V.945 Q1 1 .952 1 H.315 Q.25 1 .25 .926 V.857 H.19 Q.125 .857 .125 .783 V.714 H.065 Q0 .714 0 .64 V.055 Q0 0 .048 0 Z"/>
-    </clipPath>
-  </svg>
-  <div class="photo-crop">
-    <Image src={src} alt={alt} widths={[390, 640, 828, 1080, 1254]} sizes="(max-width: 760px) 94vw, (max-width: 1650px) 47vw, 780px" loading="eager" fetchpriority="high" quality={86} />
-    <div class="shutters" aria-hidden="true">
-      {Array.from({ length: 56 }, (_, i) => (
-        <i style={`--beat:${i % 8 + Math.floor(i / 8) + (i % 3)}`}></i>
-      ))}
-    </div>
-  </div>
-  <div class="tile-corner north" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="tile-corner south" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="feature-photo" data-reveal>
+  <Image src={src} alt={alt} widths={[390, 640, 828, 1080, 1254]} sizes="(max-width: 760px) 94vw, (max-width: 1650px) 43vw, 680px" loading="eager" fetchpriority="high" quality={86} />
 </div>
