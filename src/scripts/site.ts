@@ -5,7 +5,7 @@ root.classList.add("js");
 const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
 const nav = document.querySelector<HTMLElement>("[data-nav]");
 const mobileNav = window.matchMedia("(max-width: 1120px)");
-const pageContent = [...document.querySelectorAll<HTMLElement>("main, .site-footer, .office-strip")];
+const pageContent = [...document.querySelectorAll<HTMLElement>("main, .site-footer")];
 let navScrollY = 0;
 
 const closeNav = (restoreFocus = false) => {
@@ -65,4 +65,3 @@ window.addEventListener("pagehide", () => closeNav());
 import "./appointment";
 import { fitMenu } from "./navigation";
 import "./motion";
-import "./service-petals";

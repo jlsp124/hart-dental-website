@@ -23,19 +23,16 @@ function restingPose(progress: number) {
 export function teamStory(track: HTMLElement) {
   const stage = track.querySelector<HTMLElement>(".story-stage")!;
   const scene = track.querySelector<HTMLElement>(".story-scenes")!;
-  const cue = track.querySelector<HTMLElement>('[data-petals="cue"]')!;
   const team = track.querySelector<HTMLElement>(".team-intro")!;
   const photo = track.querySelector<HTMLElement>(".panorama")!;
   const mark = track.querySelector<HTMLElement>(".story-mark")!;
   const headline = document.querySelector<HTMLElement>(".hero-copy")!;
-  const strip = document.querySelector<HTMLElement>(".office-strip");
   const header = document.querySelector<HTMLElement>("[data-header]")!;
   const tiles = [...mark.querySelectorAll("i")].map(tile => ({
     tile, x: +tile.style.getPropertyValue("--col"), y: +tile.style.getPropertyValue("--row"),
     dx: 0, dy: 0
   }));
   let lite = false;
-  let gap = 0;
   let distance = 1;
   let top = 0;
   let size = 0;
@@ -60,7 +57,7 @@ export function teamStory(track: HTMLElement) {
     top = header.offsetHeight;
     const height = Math.max(1, innerHeight - top);
     // Size against the small viewport so hiding a mobile toolbar doesn't re-crop the photo.
-    const above = top + headline.offsetHeight + (strip?.offsetHeight ?? 0);
+    const above = top + headline.offsetHeight;
     photo.style.setProperty("--photo-room", `max(80px, 100svh - ${above}px - min(40px, 3.5svh))`);
     if (!enabled || lite) {
       mark.style.removeProperty("--warm");
@@ -78,10 +75,6 @@ export function teamStory(track: HTMLElement) {
     track.style.setProperty("--frame-top", `min(${limit}px, 50svh + ${(top - photo.offsetHeight) / 2}px)`);
     gutter = innerWidth <= 760 ? 2 : 5.65;
     const frame = scene.getBoundingClientRect();
-    // Lead into the heart when the first screen has space below the team.
-    gap = height - photo.offsetHeight - (track.getBoundingClientRect().top + scrollY - top);
-    cue.classList.toggle("show", gap >= 108 && !lite);
-    cue.style.top = photo.offsetHeight + Math.min(124, gap * .48) + "px";
     step = Math.min(height * .096, frame.width * .077, 110);
     if (lite) {
       stage.style.setProperty("--heart-width", step * 8 + "px");
@@ -102,9 +95,6 @@ export function teamStory(track: HTMLElement) {
     const opening = phase(scrollY, 0, Math.max(1, scrollY + trackBox.top - top));
     if (opening !== lastOpening) {
       lastOpening = opening;
-      if (!lite && gap >= 108) {
-        cue.style.opacity = String(1 - phase(opening, .06, .82));
-      }
       if (!lite) photo.style.clipPath = `inset(0 ${gutter * (1 - opening)}% round ${(1 - opening) * 2.2}vw)`;
     }
     const next = clamp((top - trackBox.top) / distance);

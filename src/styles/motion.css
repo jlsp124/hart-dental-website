@@ -69,6 +69,25 @@
   }
   @keyframes nudge { 45% { transform: translateY(.35rem); } }
 }
+/* Menu links are usable immediately. Only the labels and photos enter. */
+.motion-on:not(.motion-lite) :is(.expanded .menu-group, .is-open .nav-links) :is(strong, a) > span,
+.motion-on:not(.motion-lite) :is(.page-hero, .intro-hero) h1,
+.motion-on:not(.motion-lite) .directory:first-child :is(h2, a > span) {
+  display: block;
+  animation: unfold .19s var(--ease) calc(var(--delay, 0ms) + var(--row-delay, 0ms) + 24ms) backwards;
+}
+.motion-on:not(.motion-lite) .expanded :is(.menu-images, .practice-menu img),
+.motion-on:not(.motion-lite) .directory:first-child .picture {
+  animation: open-photo .25s var(--ease) backwards;
+}
+@keyframes unfold {
+  from { opacity: .25; transform: translateY(-.55rem); }
+}
+@keyframes open-photo {
+  from { opacity: .4; clip-path: inset(0 24% 30% 0 round 6rem 0); }
+  to { opacity: 1; clip-path: inset(0 round 0); }
+}
+
 .motion-off *, .motion-off *::before, .motion-off *::after { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { transition: none !important; animation: none !important; }

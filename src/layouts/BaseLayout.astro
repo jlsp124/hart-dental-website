@@ -2,7 +2,6 @@
 import "@fontsource-variable/manrope";
 import { dentistProfiles, personId } from "../data/team";
 import "../styles/global.css";
-import Petals from "../components/Petals.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { HOURS, SITE, absoluteUrl, sitePath } from "../data/site";
@@ -147,7 +146,6 @@ const jsonLd = { "@context": "https://schema.org", "@graph": [...baseGraph, ...a
     <Header />
     <main id="main-content"><slot /></main>
     <Footer />
-    <Petals mode="flight" />
     <script src="../scripts/site.ts"></script>
   </body>
 </html>

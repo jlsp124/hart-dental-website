@@ -56,7 +56,7 @@ test("responsive navigation is keyboard-operable", async ({ page }, testInfo) =>
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(nav).toBeVisible();
-  // The regular-hours strip may still be visible above the sticky header.
+  // The drawer should use all remaining space below the sticky header.
   const bounds = (await nav.boundingBox())!;
   const header = (await page.locator("header").boundingBox())!;
   expect(Math.abs(bounds.y - (header.y + header.height))).toBeLessThanOrEqual(1);

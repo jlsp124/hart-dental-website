@@ -1,5 +1,4 @@
 ---
-import Petals from "../components/Petals.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClosingCta from "../components/ClosingCta.astro";
@@ -30,7 +29,7 @@ const schema = faqSchema(absoluteUrl("/become-patient"), firstVisit);
   </section>
   <section class="soft section-pad">
     <div class="shell">
-      <p class="eyebrow"><Petals />At the office</p>
+      <p class="eyebrow">At the office</p>
       <h2>What to expect.</h2>
       <div class="steps">
         <div data-reveal><span>01</span><h3>Check in</h3><p>Our front desk team will go over your contact and insurance details. Let us know ahead of time if you need help getting around the office.</p></div>
@@ -41,7 +40,7 @@ const schema = faqSchema(absoluteUrl("/become-patient"), firstVisit);
   </section>
   <section class="shell section-pad questions" id="questions">
     <div>
-      <p class="eyebrow"><Petals />Before you arrive</p>
+      <p class="eyebrow">Before you arrive</p>
       <h2>Common questions.</h2>
       <a class="text-link" href={sitePath("/services/dental-emergencies-prince-george")}>Need urgent care? <Icon name="arrow" /></a>
     </div>

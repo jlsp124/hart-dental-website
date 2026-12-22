@@ -197,6 +197,11 @@ main #services {
   .team-intro .intro p { margin-inline: auto; text-wrap: balance; }
   .visit-block .shortcuts { padding-bottom: .65rem; }
 }
+@media (max-width:540px) and (min-height:735px) {
+  .hero-copy {
+    padding-block: clamp(2.5rem, 45svh - 70vw, 8rem) clamp(2.25rem, 17svh - 21vw, 5rem);
+  }
+}
 @media (max-width:470px) {
   .hero-copy .actions { gap: .95rem; }
   .hero-copy .button { font-size: .875rem; padding-inline: 1.08rem; gap: .6rem; }

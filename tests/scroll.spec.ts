@@ -101,3 +101,21 @@ test("the phone and menu controls highlight without changing their hit areas", a
   await expect(menu).toBeFocused();
   await expect(menu).toHaveCSS("background-color", highlight);
 });
+
+for (const cores of [8, 2]) {
+  test(`continuous trackpad input stays damped with ${cores} cores`, async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop-1440", "Fine pointer input only.");
+    await page.addInitScript(value => Object.defineProperty(navigator, "hardwareConcurrency", { value }), cores);
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    if (cores === 2) await expect(page.locator("html")).toHaveClass(/motion-lite/);
+    // One continuous 400px gesture, small enough to stay below the coasting limit.
+    const consumed = await page.evaluate(() => [20, 50, 80, 100, 80, 50, 20].every(deltaY =>
+      !window.dispatchEvent(new WheelEvent("wheel", { deltaY, cancelable: true }))
+    ));
+    expect(consumed).toBe(true);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(170);
+    await page.waitForTimeout(180);
+    expect(await page.evaluate(() => scrollY)).toBeLessThan(181);
+  });
+}

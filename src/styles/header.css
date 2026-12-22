@@ -3,28 +3,6 @@
   background: white; padding: .75rem 1rem; border: 2px solid;
 }
 .skip-link:focus { top: .5rem; }
-.office-strip {
-  display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-  background: #ffe4bf; color: #48290e; font-size: .875rem; line-height: 1.35; font-weight: 600;
-}
-.office-strip a { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; }
-.office-strip a:hover, .office-strip a:focus-visible { color: #833400; text-decoration: underline; text-underline-offset: .23em; }
-.office-strip a + a::before { content: ""; width: 1px; height: 1.25em; background: #ba885b; margin: 0 1rem 0 1.5rem; }
-.office-strip .regular-hours { display: none; }
-@media (min-width:600px) {
-  .office-strip [data-hours]:not([data-hours=""]) .regular-hours { display: inline; font-weight: 750; }
-}
-@media (max-width:599px) {
-  .office-strip { font-size: clamp(.78rem, 3.4vw, .875rem); }
-  .office-strip a { min-height: 42px; gap: .3rem; }
-  .office-strip a + a::before { margin-inline: .6rem .3rem; }
-}
-@media (max-width:365px) {
-  .office-strip .icon-clock { display: none; }
-}
-@media (max-height:540px) {
-  .office-strip a { min-height: 32px; }
-}
 .site-header {
   position: sticky; top: 0; z-index: 20; background: var(--paper);
   transition: box-shadow .3s;

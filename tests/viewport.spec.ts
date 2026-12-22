@@ -49,18 +49,26 @@ test("key sections fit below the header with the longest service list open", asy
   }
 });
 
-test("the strip uses the clinic's weekday and links to hours and emergency care", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2025-04-14T01:00:00Z")); // Sunday evening in Prince George
-  await page.goto("/");
-  const hours = page.locator(".office-strip [data-hours]");
-  await expect(hours).toContainText("Sun · Closed");
-  await expect(hours).toHaveAttribute("href", /contact-us\/?#hours$/);
-  await page.clock.setFixedTime(new Date("2025-04-14T16:00:00Z"));
-  await page.reload();
-  await expect(hours).toContainText("Mon · 9 am–5 pm");
-  await expect(page.locator(".office-strip").getByRole("link", { name: "Dental emergencies" }))
-    .toHaveAttribute("href", /services\/dental-emergencies-prince-george\/?$/);
-  await page.evaluate(() => window.scrollTo({ top: 200, behavior: "instant" }));
-  await expect(hours).not.toBeInViewport();
-  await expect(page.locator("header")).toBeInViewport({ ratio: 1 });
+test("booking has its own screen and keeps the office directory accessible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/contact-us");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator(".contact-details .hours-list dt")).toHaveCount(7);
+  await expect(page.locator(".contact-details a[href^='tel:']")).toBeVisible();
+  await page.locator(".contact-details a[href='#request']").click();
+  await expect(page.locator("#request h2")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#request button[type=submit]")).toBeInViewport({ ratio: 1 });
+  // DOM visibility also includes pixels behind the sticky header.
+  const bounds = await page.evaluate(() => {
+    const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    return {
+      overlap: rect(".contact-details").bottom - rect("header").bottom,
+      footer: innerHeight - rect(".site-footer").top
+    };
+  });
+  expect(bounds.overlap).toBeLessThanOrEqual(1);
+  expect(bounds.footer).toBeLessThanOrEqual(1);
+  await page.goto("/contact-us#hours");
+  await expect(page.locator("#hours")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".office-hours dd").last()).toBeInViewport({ ratio: 1 });
 });

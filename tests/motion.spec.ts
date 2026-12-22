@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-test("the Services menu is usable during the petal animation", async ({ page }) => {
+test("the Services menu is usable while the labels appear", async ({ page }) => {
   await page.goto("/");
   const nav = page.locator("[data-nav]");
   const desktop = page.viewportSize()!.width > 1120;
@@ -18,19 +18,19 @@ test("the Services menu is usable during the petal animation", async ({ page }) 
     const anchor = menu.querySelector<HTMLAnchorElement>(desktop ? ".text-link" : ".nav-direct")!;
     const rect = anchor.getBoundingClientRect();
     const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
-    const drops = menu.getAnimations({subtree: true}).filter(a => a instanceof CSSAnimation && a.animationName === "petal-drop");
+    const labels = menu.getAnimations({subtree: true}).filter(a => a instanceof CSSAnimation && a.animationName === "unfold");
     return {
       ready: !menu.inert && anchor.contains(hit),
-      count: drops.length,
-      duration: Math.max(...drops.map(a => Number(a.effect!.getComputedTiming().endTime)))
+      count: labels.length,
+      duration: Math.max(...labels.map(a => Number(a.effect!.getComputedTiming().endTime)))
     };
   }, desktop);
   expect(firstFrame.ready).toBe(true);
-  expect(firstFrame.count).toBeGreaterThanOrEqual(9);
+  expect(firstFrame.count).toBeGreaterThan(0);
   expect(firstFrame.duration).toBeLessThan(300);
   await link.click();
   await expect(page).toHaveURL(/\/services\/?$/);
-  await expect(page.locator(".directory > .petals")).toHaveCount(3);
+  await expect(page.locator("[data-petals], .office-strip")).toHaveCount(0);
   await expect(page.locator(".directory a")).toHaveCount(14);
   await page.emulateMedia({reducedMotion: "reduce"});
   await opener.click();
@@ -102,69 +102,23 @@ test("low power uses one heart and keeps the page usable if the photo fails", as
   await expect(page.locator(".care-card").nth(1)).toHaveAttribute("data-position", "0");
 });
 
-test("the petal trail lands beside the heading and can be reversed", async ({ page }) => {
-  await page.goto("/");
-  const petals = page.locator(".patient-notes .petals");
-  const position = (fraction: number) => petals.evaluate((el, fraction) => {
-    scrollTo({top: el.getBoundingClientRect().top + scrollY - innerHeight * fraction, behavior: "instant"});
-  }, fraction);
-  await position(.5);
-  await expect(petals.locator("i[style*=transform]")).toHaveCount(0);
-  await position(.9);
-  await expect(petals.locator("i[style*=transform]")).toHaveCount(3);
-  await page.emulateMedia({reducedMotion: "reduce"});
-  await expect(page.locator(".petals i[style*=transform]")).toHaveCount(0);
-});
-
-test("a treatment continues the departing petals without blocking the new page", async ({ page }) => {
-  // Capture both sides of the real document swap, even on a fast local load.
-  await page.addInitScript(() => {
-    const selector = '[data-petals="flight"] i';
-    window.addEventListener("pagehide", () => {
-      const poses = [...document.querySelectorAll(selector)].map(el => getComputedStyle(el).transform);
-      sessionStorage.setItem("last-poses", JSON.stringify(poses));
-    });
-    document.addEventListener("DOMContentLoaded", () => {
-      if (!document.querySelector(".service-hero")) return;
-      const frames = [...document.querySelectorAll(selector)].map(piece => {
-        const effect = piece.getAnimations()[0]?.effect as KeyframeEffect | undefined;
-        return [effect?.getKeyframes()[0].transform, effect?.getComputedTiming().endTime];
-      });
-      sessionStorage.setItem("first-poses", JSON.stringify(frames));
-    });
-  });
+test("treatment links open directly from the menu, directory and home page", async ({ page }) => {
   const desktop = page.viewportSize()!.width > 1120;
   await page.goto(desktop ? "/" : "/services");
   if (desktop) await page.locator("[aria-controls=panel-services]").click();
-  const link = page.locator(desktop ? "#panel-services a[data-treatment]" : ".directory a[data-treatment]").first();
+  const link = page.locator(desktop ? "#panel-services .menu-group a" : ".directory a").first();
+  const href = await link.getAttribute("href");
   await link.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".service-hero")).toBeVisible();
-  // The static heading can paint before the DOMContentLoaded capture above.
-  await page.waitForFunction(() => sessionStorage.getItem("first-poses") !== null);
-  const data = await page.evaluate(() => ({
-    before: JSON.parse(sessionStorage.getItem("last-poses")!) as string[],
-    after: JSON.parse(sessionStorage.getItem("first-poses")!) as [string, number][],
-    consumed: sessionStorage.getItem("hart-dental:petals") === null
-  }));
-  expect(data.consumed).toBe(true);
-  expect(data.before).toHaveLength(3);
-  expect(data.before.every(pose => pose.startsWith("matrix"))).toBe(true);
-  expect(data.after.map(([pose]) => pose)).toEqual(data.before);
-  expect(data.after.every(([, ms]) => ms > 0 && ms < 300)).toBe(true);
-  await expect(page.locator('[data-petals="flight"]')).toBeHidden();
+  expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe(href?.replace(/\/$/, ""));
+  await expect(page.locator("[data-petals], .office-strip")).toHaveCount(0);
   await expect(page.locator("#service .button")).toHaveAttribute("href", /contact-us.*#request/);
-  await page.reload();
-  await expect(page.locator("html")).not.toHaveClass(/service-entry/);
-});
-
-test("motion preferences keep treatment navigation immediate", async ({ page }) => {
-  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.locator(".care-directory a[data-treatment]").first().click();
+  await page.locator(".care-group a").first().click();
   await expect(page.locator(".service-hero")).toBeVisible();
-  await expect(page.locator("html")).not.toHaveClass(/service-entry/);
-  await expect(page.locator('[data-petals="flight"]')).toBeHidden();
+  expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe(href?.replace(/\/$/, ""));
 });
 
 test("the homepage photo has room below the bottom edge on the opening screen", async ({ page }, testInfo) => {

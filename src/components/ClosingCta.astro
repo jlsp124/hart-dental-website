@@ -1,6 +1,5 @@
 ---
 import { SITE, sitePath } from "../data/site";
-import Petals from "./Petals.astro";
 import HartMark from "./HartMark.astro";
 import Icon from "./Icon.astro";
 
@@ -10,7 +9,6 @@ const { title = "Ready for a visit?" } = Astro.props;
 <section class="closing-cta">
   <div class="shell">
     <div class="closing-copy">
-      <Petals />
       <h2>{title}</h2>
       <div class="actions" data-reveal>
         <a class="button" href={sitePath("/contact-us#request")}><span data-roll>Request an appointment</span><Icon /></a>

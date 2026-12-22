@@ -1,12 +1,10 @@
 ---
-import Petals from "./Petals.astro";
 import { Image } from "astro:assets";
 import { PRIMARY_NAV, SITE, sitePath } from "../data/site";
 import { serviceGroups, servicePath } from "../data/services";
 import { categories } from "../data/practice";
 import team from "../assets/hart-team-hero.webp";
 import Icon from "./Icon.astro";
-import OfficeStrip from "./OfficeStrip.astro";
 import Wordmark from "./Wordmark.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -18,7 +16,6 @@ const panels = [
 ];
 ---
 <a class="skip-link" href="#main-content">Skip to content</a>
-<OfficeStrip />
 <header class="site-header" data-header>
   <div class="header-shell shell">
     <Wordmark />
@@ -30,7 +27,7 @@ const panels = [
       <div class="nav-links">
         {panels.map(({ label, id, href }) => (
           <div class="nav-item">
-            <a class="nav-direct" href={sitePath(href)} aria-current={current(href)}><Petals mode="menu" /><span data-roll>{label}</span></a>
+            <a class="nav-direct" href={sitePath(href)} aria-current={current(href)}><span data-roll>{label}</span></a>
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls={`panel-${id}`}>
               <span data-roll>{label}</span><Icon name="plus" size={16} />
             </button>
@@ -44,9 +41,9 @@ const panels = [
                   </div>
                   {serviceGroups.map(({ category, services }, i) => (
                     <div class="menu-group" data-photo={i} style={`--delay:${i * 18}ms`}>
-                      <strong><Petals mode="menu" /><span>{categories[category].title}</span></strong>
+                      <strong><span>{categories[category].title}</span></strong>
                       {services.map((service, row) => (
-                        <a data-treatment href={sitePath(servicePath(service))} aria-current={current(servicePath(service))}>
+                        <a href={sitePath(servicePath(service))} aria-current={current(servicePath(service))}>
                           <span style={`--row-delay:${row * 6}ms`}>{service.navTitle}</span>
                         </a>
                       ))}
@@ -59,7 +56,7 @@ const panels = [
                   <Image src={team} width={920} height={410} alt="Hart Dental team at reception" loading="lazy" />
                   <div class="menu-group">
                     {PRIMARY_NAV.slice(2, 5).map((item, i) => (
-                      <a href={sitePath(item.href)} aria-current={current(item.href)} style={`--delay:${i * 18}ms`}><Petals mode="menu" /><span data-roll>{item.label}</span><Icon name="arrow" size={25} /></a>
+                      <a href={sitePath(item.href)} aria-current={current(item.href)} style={`--delay:${i * 18}ms`}><span data-roll>{item.label}</span><Icon name="arrow" size={25} /></a>
                     ))}
                   </div>
                 </div>
@@ -68,10 +65,10 @@ const panels = [
           </div>
         ))}
         <div class="compact-links">
-          {PRIMARY_NAV.slice(3, 5).map(({ label, href }) => <a href={sitePath(href)} aria-current={current(href)}><Petals mode="menu" /><span data-roll>{label}</span></a>)}
+          {PRIMARY_NAV.slice(3, 5).map(({ label, href }) => <a href={sitePath(href)} aria-current={current(href)}><span data-roll>{label}</span></a>)}
         </div>
-        <a href={sitePath("/become-patient")} aria-current={current("/become-patient")}><Petals mode="menu" /><span data-roll>New patients</span></a>
-        <a href={sitePath("/contact-us")} aria-current={current("/contact-us")}><Petals mode="menu" /><span data-roll>Contact</span></a>
+        <a href={sitePath("/become-patient")} aria-current={current("/become-patient")}><span data-roll>New patients</span></a>
+        <a href={sitePath("/contact-us")} aria-current={current("/contact-us")}><span data-roll>Contact</span></a>
       </div>
       <div class="nav-actions">
         <a class="nav-phone" href={SITE.phoneHref}><Icon name="phone" size={17} /><span data-roll>{SITE.phoneDisplay}</span></a>

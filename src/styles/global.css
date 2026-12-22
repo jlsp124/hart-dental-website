@@ -1,8 +1,8 @@
 @import "./header.css";
 @import "./home.css";
 @import "./pages.css";
+@import "./contact.css";
 @import "./motion.css";
-@import "./petals.css";
 
 :root {
   --paper: #fffdf9;
@@ -163,7 +163,7 @@ summary:hover { color: var(--burnt); }
 }
 @media (max-width: 760px) and (max-height: 760px) {
   :root { --space: clamp(1.25rem, 3.8svh, 2rem); }
-  main .questions[id], main .appointment-panel[id] { scroll-margin-top: var(--header); }
+  main .questions[id] { scroll-margin-top: var(--header); }
 }
 @media (max-width: 540px) {
   .footer-grid { grid-template-columns: 1fr 1.25fr; gap: 1.25rem .8rem; font-size: .885rem; padding-block: 1.5rem; }

@@ -1,5 +1,4 @@
 ---
-import Petals from "./Petals.astro";
 type Crumb = { name: string; href?: string };
 import { sitePath } from "../data/site";
 interface Props { items: Crumb[] }
@@ -7,7 +6,6 @@ const { items } = Astro.props;
 ---
 
 <nav class="breadcrumbs shell" aria-label="Breadcrumb">
-  <Petals mode="menu" />
   <ol>
     {items.map((item, index) => (
       <li>

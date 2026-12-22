@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ClosingCta from "../../components/ClosingCta.astro";
-import Petals from "../../components/Petals.astro";
 import Icon from "../../components/Icon.astro";
 import { absoluteUrl, sitePath, SITE } from "../../data/site";
 import { serviceGroups, servicePath } from "../../data/services";
@@ -34,7 +33,6 @@ const schema = {
   <div id="treatments" class="shell">
     {serviceGroups.map(({category, services}, i) => (
       <section class="directory">
-        <Petals mode={i ? "guide" : "menu"} />
         <div>
           <h2>{categories[category].title}</h2>
           <div class="picture">
@@ -43,7 +41,7 @@ const schema = {
         </div>
         <ul>
           {services.map((service) => (
-            <li><a data-treatment href={sitePath(servicePath(service))}>
+            <li><a href={sitePath(servicePath(service))}>
               <span>{service.navTitle}<small>{service.short}</small></span><Icon />
             </a></li>
           ))}
