@@ -2,6 +2,7 @@
 import "@fontsource-variable/manrope";
 import { dentistProfiles, personId } from "../data/team";
 import "../styles/global.css";
+import Petals from "../components/Petals.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { HOURS, SITE, absoluteUrl, sitePath } from "../data/site";
@@ -30,9 +31,10 @@ const preview = (import.meta.env.PUBLIC_SITE_MODE || "preview") !== "production"
 const canonical = absoluteUrl(canonicalPath);
 const imageUrl = absoluteUrl(image);
 // Shared preview links and the card should open on Pages. Search canonicals stay on hartdental.ca.
-const pagesPreview = preview && import.meta.env.BASE_URL.replace(/\/$/, "") === "/hart-dental-website";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const pagesPreview = preview && base === "/hart-dental-website";
 const shareUrl = (path: string) => pagesPreview
-  ? new URL(sitePath(path), "https://jlsp124.github.io").href
+  ? new URL(base + path, "https://jlsp124.github.io").href
   : absoluteUrl(path);
 const pageId = `${canonical}#webpage`;
 const cardAlt = "The Hart Dental team at reception in Prince George, BC.";
@@ -145,6 +147,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": [...baseGraph, ...a
     <Header />
     <main id="main-content"><slot /></main>
     <Footer />
+    <Petals mode="flight" />
     <script src="../scripts/site.ts"></script>
   </body>
 </html>

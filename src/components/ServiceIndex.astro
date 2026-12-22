@@ -22,7 +22,7 @@ import Icon from "./Icon.astro";
         <summary>{categories[category].title}<Icon name="plus" size={24} /></summary>
         <ul>
           {services.map((service) => (
-            <li><a href={sitePath(servicePath(service))}>{service.navTitle}<Icon size={16}/></a></li>
+            <li><a data-treatment href={sitePath(servicePath(service))}>{service.navTitle}<Icon size={16}/></a></li>
           ))}
         </ul>
       </details>

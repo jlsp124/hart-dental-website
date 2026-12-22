@@ -91,3 +91,37 @@
   from { opacity: .4; clip-path: inset(0 24% 30% 0 round 6rem 0); }
   to { opacity: 1; clip-path: inset(0 round 0); }
 }
+
+/* A fixed, non-interactive layer lets the category petals leave a scrolling
+   menu without being clipped. Each face is centred on its transform. */
+[data-petals="flight"] { display: none; }
+.motion-on:not(.motion-lite) [data-petals="flight"].in-flight {
+  display: block; position: fixed; inset: 0; z-index: 30; width: auto;
+  aspect-ratio: auto; overflow: clip; pointer-events: none;
+}
+[data-petals="flight"] i:nth-child(n) { width: 12px; inset: -6px auto auto -6px; }
+.motion-on:not(.motion-lite) .petals.departed { opacity: 0; }
+
+/* The photo opens from the amber petal. The heading and the button pick
+   up the other two. Neither link positions nor focus targets move. */
+.service-entry.motion-on:not(.motion-lite) .breadcrumbs .petals i { animation: none; }
+.service-entry.motion-on:not(.motion-lite) .service-hero h1 {
+  animation: service-title .21s var(--ease) backwards;
+}
+.service-entry.motion-on:not(.motion-lite) .service-hero .feature-photo {
+  background: #ffe4bf;
+  animation: service-photo .265s cubic-bezier(.42,0,.17,1) backwards;
+}
+.service-entry.motion-on:not(.motion-lite) .service-hero .button {
+  animation: service-action .26s ease-out backwards;
+}
+@keyframes service-title {
+  from { opacity: .35; transform: translateY(-.7rem); }
+}
+@keyframes service-photo {
+  from { clip-path: inset(13% 18% 69% 64% round 90% 0); opacity: .48; }
+  to { clip-path: inset(0 round var(--radius)); opacity: 1; }
+}
+@keyframes service-action {
+  0%, 40% { background-color: #ffe4bf; }
+}

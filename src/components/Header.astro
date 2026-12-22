@@ -44,7 +44,7 @@ const panels = [
                     <div class="menu-group" data-photo={i} style={`--delay:${i * 18}ms`}>
                       <strong><Petals mode="menu" /><span>{categories[category].title}</span></strong>
                       {services.map((service, row) => (
-                        <a href={sitePath(servicePath(service))} aria-current={current(servicePath(service))}>
+                        <a data-treatment href={sitePath(servicePath(service))} aria-current={current(servicePath(service))}>
                           <span style={`--row-delay:${row * 6}ms`}>{service.navTitle}</span>
                         </a>
                       ))}

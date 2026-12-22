@@ -89,7 +89,7 @@ const schema = [
       <h2>Related services.</h2>
       <div class="related">
         {related.map((item) => (
-          <a href={sitePath(servicePath(item))}>{item.navTitle} <Icon /></a>
+          <a data-treatment href={sitePath(servicePath(item))}>{item.navTitle} <Icon /></a>
         ))}
       </div>
     </div>

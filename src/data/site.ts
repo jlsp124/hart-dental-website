@@ -63,6 +63,11 @@ export function absoluteUrl(path = "/") {
 export function sitePath(path = "/") {
   if (!path.startsWith("/")) return path;
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  // GitHub Pages serves directory indexes. Skip its extra redirect on a
+  // treatment click without changing production or canonical paths.
+  if (base === "/hart-dental-website" && /^\/services(?:\/[\w-]+)?$/.test(path)) {
+    return `${base}${path}/`;
+  }
   return `${base}${path}` || "/";
 }
 

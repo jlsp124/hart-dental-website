@@ -43,7 +43,7 @@ const schema = {
         </div>
         <ul>
           {services.map((service) => (
-            <li><a href={sitePath(servicePath(service))}>
+            <li><a data-treatment href={sitePath(servicePath(service))}>
               <span>{service.navTitle}<small>{service.short}</small></span><Icon />
             </a></li>
           ))}

@@ -15,6 +15,7 @@ export function teamStory(track: HTMLElement) {
   const team = track.querySelector<HTMLElement>(".team-intro")!;
   const photo = track.querySelector<HTMLElement>(".panorama")!;
   const mark = track.querySelector<HTMLElement>(".story-mark")!;
+  const headline = document.querySelector<HTMLElement>(".hero-copy")!;
   const header = document.querySelector<HTMLElement>("[data-header]")!;
   const tiles = [...mark.querySelectorAll("i")].map(tile => ({
     tile, x: +tile.style.getPropertyValue("--col"), y: +tile.style.getPropertyValue("--row"),
@@ -39,6 +40,11 @@ export function teamStory(track: HTMLElement) {
     tick = 0;
     lite = lightweight;
     track.classList.toggle("playing", enabled);
+    top = header.offsetHeight;
+    const height = Math.max(1, innerHeight - top);
+    const margin = Math.min(40, innerHeight * .035);
+    const room = height - headline.offsetHeight - margin;
+    photo.style.setProperty("--photo-room", Math.max(80, Math.floor(room)) + "px");
     if (!enabled || lite) {
       mark.style.removeProperty("--warm");
       mark.style.removeProperty("--tile-radius");
@@ -46,8 +52,6 @@ export function teamStory(track: HTMLElement) {
       photo.style.removeProperty("clip-path");
       if (!enabled) return;
     }
-    top = header.offsetHeight;
-    const height = Math.max(1, innerHeight - top);
     track.style.setProperty("--stage-top", top + "px");
     track.style.setProperty("--scene-height", height + "px");
     distance = Math.max(track.offsetHeight - stage.offsetHeight, 1);

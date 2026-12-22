@@ -64,3 +64,4 @@ window.addEventListener("pagehide", () => closeNav());
 import "./appointment";
 import "./navigation";
 import "./motion";
+import "./service-petals";
