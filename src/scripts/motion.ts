@@ -1,6 +1,7 @@
 import { petalGuides } from "./petals";
 import { trackTiles } from "./tile-hover";
 import { teamStory } from "./story";
+import { wheelMomentum } from "./wheel";
 
 const root = document.documentElement;
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,6 +9,7 @@ const control = document.querySelector<HTMLButtonElement>("[data-motion]");
 const track = document.querySelector<HTMLElement>("[data-story]");
 const story = track && teamStory(track);
 const petals = petalGuides();
+const setWheelMomentum = wheelMomentum();
 const guide = document.querySelector<HTMLElement>("[data-guide]");
 const mark = document.querySelector<HTMLElement>(".kinetic-mark");
 const header = document.querySelector<HTMLElement>("[data-header]");
@@ -87,6 +89,7 @@ document.fonts.ready.then(resize);
 
 function applyMotion(enabled: boolean) {
   running = enabled;
+  setWheelMomentum(enabled && !lite);
   root.classList.toggle("motion-on", enabled);
   root.classList.toggle("motion-off", !enabled);
   if (control) control.querySelector("span")!.textContent = enabled ? "Motion off" : "Motion on";

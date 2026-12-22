@@ -21,7 +21,7 @@
 .nav-phone { gap: .65rem; min-height: 44px; }
 .nav-links > a, .nav-trigger, .nav-direct, .compact-links a { align-content: center; min-height: 44px; }
 .mobile-call, .mobile-book, .nav-toggle, .compact-links, .nav-direct, .no-js .nav-trigger { display: none; }
-.primary-nav [aria-current], .nav-trigger[aria-expanded=true], .nav-phone:hover, .menu-group a:hover { color: var(--burnt); }
+.primary-nav [aria-current], .nav-trigger[aria-expanded=true], .menu-group a:hover { color: var(--burnt); }
 .nav-panel {
   position: absolute; inset: 100% 0 auto; background: var(--paper);
   border-radius: 0 0 2.5rem 2.5rem; overflow-y: auto; overscroll-behavior: contain; max-height: var(--room); scroll-padding-block: 1rem;
@@ -141,4 +141,26 @@
 @media (min-width:545px) and (max-width:1120px) and (max-height:420px) {
   .site-header { --header: 4.25rem; }
   .primary-nav.is-open { padding-block: .4rem .6rem; }
+}
+
+/* Tint the hit areas without changing link width or shifting the header. */
+.site-header :is(.nav-toggle, .mobile-call, .nav-trigger, .nav-phone) {
+  border-radius: 99rem;
+  transition: background-color .16s ease, color .16s ease;
+}
+.site-header :is(.nav-trigger, .nav-phone) { padding-inline: .65rem; margin-inline: -.65rem; }
+.mobile-call { background: var(--soft); }
+.site-header :is(.nav-toggle, .mobile-call):is(:focus-visible, :active, [aria-expanded="true"]) {
+  background: var(--orange); color: var(--ink);
+}
+.site-header :is(.nav-trigger, .nav-phone):is(:focus-visible, :active, [aria-expanded="true"]) {
+  color: var(--burnt); background: #ffeed7;
+}
+@media (any-hover:hover) {
+  .site-header :is(.nav-toggle, .mobile-call):hover {
+    background: var(--orange); color: var(--ink);
+  }
+  .site-header :is(.nav-trigger, .nav-phone):hover {
+    color: var(--burnt); background: #ffeed7;
+  }
 }

@@ -12,6 +12,9 @@ The centered “Dentistry with Hart.” heading sits above the original Hart Den
 ## Interaction
 
 - The opening photo fits below the measured header and headline, leaving room for both lower corners and the reception desk. The panorama expands into a scene sized to the viewport below the header. Its 32 tiles form a heart, then settle into the Hart logo before the team introduction appears. With reduced motion the photo and introduction stay in normal reading order. Office hours, directions and urgent care links belong to the visit section.
+- The opening animation takes about 1.2 screen heights of scrolling. When scrolling stops, only the animated elements ease to a complete photo, heart or team introduction. The page stays where the visitor left it.
+- On devices with a fine pointer, vertical wheel input travels 75% of the requested distance and slows to a stop. A reversal cancels momentum immediately. Touch, keyboard, zoom, form fields and menus use browser scrolling. Reduced motion and the lighter display turn wheel easing off.
+- The phone and menu controls pick up the brand colours on hover, keyboard focus and press. Keep their dimensions stable across states.
 - If the team photo takes more than 280 ms to load, the Hart mark appears inside the photo frame. The header and booking links stay usable. A failed image leaves a static mark in that space.
 - Both animated marks use `src/components/HartMark.astro`. Keep its four holes and eight outer curves aligned with `src/assets/hart-dental-mark.png`.
 - Services and Our practice open from the desktop header. Tab into links, press Escape to return to the opener or click outside to dismiss. Category focus and pointer movement select the corresponding picture. Panels follow the visible viewport. On short screens they use closer spacing and can scroll internally. Hover styles preserve the width of the text.

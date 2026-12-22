@@ -8,6 +8,18 @@ function phase(t: number, a: number, b: number) {
   return smooth(clamp((t - a) / (b - a)));
 }
 
+// The stops are complete poses. Only the tiles settle here, never the page.
+const photoEnd = .055;
+const heartStart = .32;
+const heartEnd = .52;
+const heartCenter = (heartStart + heartEnd) / 2;
+const introReady = .91;
+function restingPose(progress: number) {
+  if (progress < .19) return Math.min(progress, photoEnd);
+  if (progress < .68) return Math.max(heartStart, Math.min(progress, heartEnd));
+  return Math.max(progress, introReady);
+}
+
 export function teamStory(track: HTMLElement) {
   const stage = track.querySelector<HTMLElement>(".story-stage")!;
   const scene = track.querySelector<HTMLElement>(".story-scenes")!;
@@ -29,15 +41,20 @@ export function teamStory(track: HTMLElement) {
   let size = 0;
   let step = 0;
   let gutter = 0;
-  let previous = -1;
+  let input = -1;
+  let pose = -1;
   let lastOpening = -1;
+  let pause = 0;
   let tick = 0;
-  let previousTime = 0;
+
+  function cancelSettle() {
+    clearTimeout(pause);
+    cancelAnimationFrame(tick);
+  }
 
   function layout(enabled: boolean, lightweight: boolean) {
-    previous = lastOpening = -1;
-    cancelAnimationFrame(tick);
-    tick = 0;
+    input = pose = lastOpening = -1;
+    cancelSettle();
     lite = lightweight;
     track.classList.toggle("playing", enabled);
     top = header.offsetHeight;
@@ -89,43 +106,63 @@ export function teamStory(track: HTMLElement) {
       }
       if (!lite) photo.style.clipPath = `inset(0 ${gutter * (1 - opening)}% round ${(1 - opening) * 2.2}vw)`;
     }
-    const target = clamp((top - trackBox.top) / distance);
-    // Blend small wheel steps. Anchor links and large jumps stay immediate.
-    const now = performance.now();
-    const elapsed = Math.max(0, Math.min(48, now - previousTime));
-    const delta = target - previous;
-    const p = lite || target === 0 || target === 1 || previous < 0 || Math.abs(delta) > .32 || Math.abs(delta) < .0005
-      ? target : previous + delta * (1 - Math.exp(-elapsed / 46));
-    previousTime = now;
-    if (p !== target && !tick) tick = requestAnimationFrame(() => {
-      tick = 0;
-      paint();
-    });
-    if (p === previous) return;
-    previous = p;
+    const next = clamp((top - trackBox.top) / distance);
+    if (next === input) return;
+    cancelSettle();
+
+    // After a pause, continue from the visible pose. Gradually remove its
+    // offset by the next landmark so a reversal never jumps or locks.
+    let progress = next;
+    if (input !== pose) {
+      const forward = next > input;
+      let edge = forward ? 1 : 0;
+      if (forward ? input < heartCenter : input > heartCenter) edge = heartCenter;
+      const remaining = clamp(1 - (next - input) / (edge - input));
+      progress += (pose - input) * remaining;
+    }
+    input = next;
+    render(progress);
+    const end = restingPose(next);
+    if (Math.abs(end - progress) < .0001) return;
+    pause = window.setTimeout(() => {
+      if (lite) return render(end);
+      const start = performance.now();
+      const duration = Math.min(280, 145 + Math.abs(end - progress) * 480);
+      function settle(time: number) {
+        const t = clamp((time - start) / duration);
+        render(t === 1 ? end : progress + (end - progress) * smooth(t));
+        if (t < 1) tick = requestAnimationFrame(settle);
+      }
+      tick = requestAnimationFrame(settle);
+    }, 105);
+  }
+
+  function render(p: number) {
+    if (p === pose) return;
+    pose = p;
     // Finish the last tile before introducing any type, even on stacked layouts.
-    const copy = phase(p, .79, .95);
-    const show = phase(p, .135, .285);
-    const pulse = Math.sin(Math.PI * phase(p, .33, .5)) * .085;
-    photo.style.setProperty("--photo-opacity", String(1 - phase(p, .035, .27)));
+    const copy = phase(p, .775, introReady);
+    const show = phase(p, .10, .245);
+    const pulse = Math.sin(Math.PI * phase(p, heartStart, heartEnd)) * .085;
+    photo.style.setProperty("--photo-opacity", String(1 - phase(p, photoEnd, .235)));
     team.style.setProperty("--copy-in", String(copy));
     team.classList.toggle("arrived", copy > 0);
 
     // Keep the same scroll positions when dropping to a single SVG.
     if (lite) {
-      stage.style.setProperty("--heart-show", String(show * (1 - phase(p, .49, .65))));
+      stage.style.setProperty("--heart-show", String(show * (1 - phase(p, heartEnd, .68))));
       stage.style.setProperty("--beat", String(1 + pulse));
-      mark.style.setProperty("--mark-opacity", String(phase(p, .56, .77)));
+      mark.style.setProperty("--mark-opacity", String(phase(p, .595, .765)));
       return;
     }
     mark.style.setProperty("--mark-opacity", String(show));
-    const heartPose = 1 - phase(p, .53, .77);
+    const heartPose = 1 - phase(p, .55, .765);
     mark.style.setProperty("--warm", heartPose * 100 + "%");
     mark.style.setProperty("--tile-radius", 61 * (1 - heartPose) + "%");
     tiles.forEach(({ tile, x, y, dx, dy }, i) => {
       const delay = (x + 5 - y) / 10;
-      const appear = phase(p, .115 + delay * .075, .295 + delay * .07);
-      const land = phase(p, .47 + delay * .045, .71 + delay * .08);
+      const appear = phase(p, .095 + delay * .06, heartStart - (1 - delay) * .055);
+      const land = phase(p, heartEnd + delay * .035, .71 + delay * .065);
       const wave = Math.sin(Math.PI * land);
       const tx = (dx + (heart[i].col - 3.5) * step * pulse) * (1 - land);
       const ty = (dy + (heart[i].row - 2.5) * step * pulse) * (1 - land)

@@ -42,7 +42,7 @@
 /* The sticky scene owns the visible space below the header. A tall intro
    can still scroll out in full on a short window or at large text sizes. */
 .heart-shape { display: none; }
-.team-story.playing::after { content: ""; display: block; height: clamp(24rem,90svh,68rem); }
+.team-story.playing::after { content: ""; display: block; height: clamp(30rem,120svh,92rem); }
 .team-story.playing .story-stage { position: sticky; top: var(--stage-top); }
 .playing .story-scenes { display: grid; align-items: center; min-height: var(--scene-height); }
 .playing .panorama {
