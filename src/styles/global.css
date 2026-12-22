@@ -154,9 +154,11 @@ summary:hover { color: var(--burnt); }
   .button { padding: .96rem 1.25rem; min-height: 3.25rem; gap: .85rem; }
   .button, .text-link { font-size: .96rem; }
   .actions { gap: 1rem 1.2rem; }
-  .closing-cta .shell { display: block; position: relative; padding-block: clamp(3.25rem, 7svh, 4rem); }
-  .closing-cta h2 { max-width: 62%; font-size: clamp(2.25rem, 10.6vw, 4rem); }
-  .kinetic-mark { position: absolute; width: 30%; top: 3.2rem; right: 0; }
+  .closing-cta .shell { grid-template-columns: 62% 30%; gap: 0 8%; padding-block: clamp(3.25rem, 7svh, 4rem); }
+  .closing-copy { display: contents; }
+  .closing-cta h2 { font-size: clamp(2.25rem, 10.6vw, 4rem); }
+  .kinetic-mark { grid-area: 1/2; width: 100%; }
+  .closing-cta .actions { grid-column: 1 / -1; margin-top: 1.75rem; }
   .footer-bottom { gap: .5rem 1.15rem; flex-wrap: wrap; }
   .footer-bottom p { flex-basis: 100%; }
   .back-top { margin-left: auto; }

@@ -17,6 +17,7 @@
 
 @media (min-width:1121px) {
   .contact-page .nav-actions .button { display: none; }
+  .contact-page .site-header .nav-phone { margin-inline-end: 0; }
 }
 @media (min-width:761px) and (max-width:1010px) {
   .contact-details { gap: 5%; }
