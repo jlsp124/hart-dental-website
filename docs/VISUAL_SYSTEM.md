@@ -11,13 +11,19 @@ The centered “Dentistry with Hart.” heading sits above the original Hart Den
 
 ## Interaction
 
-- Scrolling expands the panorama. Its 32 tile animation forms a heart and then resolves into the Hart logo beside the team introduction. On short screens and phones the tiles move below the photo. The photo and introduction stay in normal reading order with reduced motion.
+- The panorama expands into a scene sized to the viewport below the header. Its 32 tiles form a heart, then settle into the Hart logo before the team introduction appears. With reduced motion the photo and introduction stay in normal reading order. Office hours, directions and urgent care links belong to the visit section.
+- If the team photo takes more than 280 ms to load, the Hart mark appears inside the photo frame. The header and booking links stay usable. A failed image leaves a static mark in that space.
 - Both animated marks use `src/components/HartMark.astro`. Keep its four holes and eight outer curves aligned with `src/assets/hart-dental-mark.png`.
 - Services and Our practice open from the desktop header. Tab into links, press Escape to return to the opener or click outside to dismiss. Category focus and pointer movement select the corresponding picture. Panels follow the visible viewport. On short screens they use closer spacing and can scroll internally. Hover styles preserve the width of the text.
+- Three petals follow the scroll into each section label. On menu open they fall into the categories as the image and text appear. The same shape introduces the service directory. Menu links work on the first frame. Keep each entrance under 300 ms and let the browser navigate immediately.
 - The appointment form initially asks for a name, phone number, reason for visiting and preferred contact method. Email appears for email replies. Expand the optional note to add scheduling preferences.
 - Scrolling into the treatment guide fans the three pictures. Native disclosures connect each category to its links. Choosing a category brings its picture to the front. Reviews advance only on request.
-- The closing mark assembles as it enters the screen. A pointer or tap sends a wave through the tiles. The original logo and favicons remain unchanged.
+- The closing mark assembles as it enters the screen. Both marks lift nearby tile faces directly under the pointer or a finger. The underlying grid stays in place. The original logo and favicons remain unchanged.
 - The system motion preference is the default. The footer button overrides it for this tab. Choosing the system default again clears that override. Without JavaScript the site keeps its navigation links, service directory, disclosures and first patient quote.
+
+## Slower devices
+
+Data Saver, reduced data use, two or fewer reported hardware threads or at most 2 GB of reported memory select a lighter display. Sustained slow frames during scroll can also switch it on for the current page. This keeps the same scroll distances, replaces the moving heart tiles with a single SVG and disables decorative motion. The preference stays local to the page. The motion switch still turns off the entire sequence.
 
 ## Maintenance
 

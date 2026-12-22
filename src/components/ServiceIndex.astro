@@ -1,4 +1,5 @@
 ---
+import Petals from "./Petals.astro";
 import { Image } from "astro:assets";
 import { serviceGroups, servicePath } from "../data/services";
 import { sitePath } from "../data/site";
@@ -13,8 +14,8 @@ import Icon from "./Icon.astro";
       </div>
     ))}
   </div>
-  <div class="care-directory" data-reveal>
-    <p class="eyebrow">Dental services</p>
+  <div class="care-directory">
+    <p class="eyebrow"><Petals />Dental services</p>
     <h2>How can we help?</h2>
     {serviceGroups.map(({category, services}, i) => (
       <details class="care-group" name="services" open={i===0}>

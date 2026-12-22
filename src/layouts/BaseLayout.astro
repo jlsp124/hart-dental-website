@@ -108,6 +108,11 @@ const jsonLd = { "@context": "https://schema.org", "@graph": [...baseGraph, ...a
       try { motion = sessionStorage.getItem("hart-dental:motion"); } catch {}
       const enabled = motion === "motion-on" || (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches);
       classes.add(enabled ? "motion-on" : "motion-off");
+      // Use capability hints only on this page, without storing them.
+      if (navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2 ||
+          navigator.connection?.saveData || matchMedia("(prefers-reduced-data: reduce)").matches) {
+        classes.add("motion-lite");
+      }
     </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />

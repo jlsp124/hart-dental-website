@@ -4,6 +4,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import ServiceIndex from "../components/ServiceIndex.astro";
 import Icon from "../components/Icon.astro";
+import { heart } from "../data/heart";
+import TeamLoader from "../components/TeamLoader.astro";
+import Petals from "../components/Petals.astro";
 import HartMark from "../components/HartMark.astro";
 import { SITE, sitePath } from "../data/site";
 import photo from "../assets/hart-team-hero.webp";
@@ -39,7 +42,12 @@ const quotes = [
             <Image src={photo} alt="The Hart Dental team together at the reception desk in Prince George"
               widths={[640, 960, 1280, 1600, 1920, 2400, 3000, 3600]} sizes="122vw"
               loading="eager" fetchpriority="high" quality={89} />
+            <TeamLoader />
           </figure>
+          <Petals mode="cue" />
+          <svg class="heart-shape" viewBox="0 0 8 6" aria-hidden="true" focusable="false">
+            <path d={heart.map(({col, row}) => `M${col + .04} ${row + .04}h.92v.92h-.92Z`).join("")} />
+          </svg>
           <div class="team-intro shell">
             <HartMark scene />
             <div class="intro">
@@ -49,15 +57,6 @@ const quotes = [
             </div>
           </div>
         </div>
-        <nav class="shortcuts shell" aria-label="Patient information">
-          {shortcuts.map(({icon,label,detail,href}) => (
-            <a href={sitePath(href)}>
-              <Icon name={icon} size={29} />
-              <span>{label}<small>{detail}</small></span>
-              <Icon size={21} />
-            </a>
-          ))}
-        </nav>
       </div>
     </div>
   </section>
@@ -65,9 +64,9 @@ const quotes = [
   <section class="soft" id="services" aria-label="Dental services"><ServiceIndex /></section>
 
   <section class="patient-notes section-pad" data-notes aria-label="Patient review excerpts">
-    <div class="shell" data-reveal>
-      <p class="eyebrow">Patient reviews</p>
-      <div class="quotes" aria-live="polite">
+    <div class="shell">
+      <p class="eyebrow"><Petals />Patient reviews</p>
+      <div class="quotes" data-reveal aria-live="polite">
         {quotes.map((text, index) => (
           <blockquote hidden={index !== 0}>“{text}”</blockquote>
         ))}
@@ -80,16 +79,27 @@ const quotes = [
     </div>
   </section>
 
-  <section class="shell section-pad split first-visit">
-    <div class="picture" data-reveal>
-      <Image src={care} alt="Smiling patient in a dental chair" widths={[460, 720, 1000]} sizes="(max-width: 760px) 92vw, 45vw" loading="lazy" quality={84} />
+  <section class="visit-block soft" aria-labelledby="visit-title">
+    <div class="shell split first-visit">
+      <div class="picture" data-reveal>
+        <Image src={care} alt="Smiling patient in a dental chair" widths={[460, 720, 1000]} sizes="(max-width: 760px) 92vw, 45vw" loading="lazy" quality={84} />
+      </div>
+      <div class="intro">
+        <p class="eyebrow"><Petals />New patients</p>
+        <h2 id="visit-title">Your first visit.</h2>
+        <p>It’s okay if it’s been a while. Tell us what brings you in, what’s on your mind and what would help you feel at ease.</p>
+        <a class="text-link" href={sitePath("/become-patient")}><span data-roll>What to expect</span> <Icon name="arrow" /></a>
+      </div>
     </div>
-    <div class="intro" data-reveal>
-      <p class="eyebrow">New patients</p>
-      <h2>Your first visit.</h2>
-      <p>It’s okay if it’s been a while. Tell us what brings you in, what’s on your mind and what would help you feel at ease.</p>
-      <a class="text-link" href={sitePath("/become-patient")}><span data-roll>What to expect</span> <Icon name="arrow" /></a>
-    </div>
+    <nav class="shortcuts shell" aria-label="Patient information">
+      {shortcuts.map(({icon,label,detail,href}) => (
+        <a href={sitePath(href)}>
+          <Icon name={icon} size={29} />
+          <span>{label}<small>{detail}</small></span>
+          <Icon size={21} />
+        </a>
+      ))}
+    </nav>
   </section>
   <ClosingCta />
 </BaseLayout>

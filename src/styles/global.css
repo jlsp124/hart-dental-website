@@ -2,6 +2,7 @@
 @import "./home.css";
 @import "./pages.css";
 @import "./motion.css";
+@import "./petals.css";
 
 :root {
   --paper: #fffdf9;
@@ -49,10 +50,6 @@ p { text-wrap: pretty; }
   font-size: .91rem; line-height: 1.4; font-weight: 650; letter-spacing: -.01em;
 }
 .eyebrow { margin-bottom: 1.6rem; }
-.eyebrow::before {
-  content: ""; width: .75rem; height: .75rem; background: var(--orange);
-  border-radius: 55% 0;
-}
 .intro > p:not(.eyebrow), .lede {
   margin-top: 1.5rem; color: var(--muted); font-size: clamp(1.06rem, 1.31vw, 1.375rem);
   max-width: 42ch; line-height: 1.6;
@@ -95,8 +92,15 @@ summary:hover { color: var(--burnt); }
   display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr);
   aspect-ratio: 1; gap: 1.12%; perspective: 1000px; user-select: none;
 }
-.hart-mark i { background: #828383; }
-.hart-mark .amber { background: #f89521; }
+.hart-mark i { position: relative; transform-style: preserve-3d; }
+.hart-mark i::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: #828383;
+  pointer-events: none; transform: var(--lift,none); transition: transform .18s ease-out;
+}
+.hart-mark.tracking i::before { transition: none; }
+.hart-mark i.lifted { z-index: 1; }
+.hart-mark i.lifted::before { box-shadow: 0 8px 12px #65350d2a, inset 0 1px 0 #fff7; }
+.hart-mark .amber::before { background: #f89521; }
 .hart-mark .ne { border-top-right-radius: var(--tile-radius,61%); }
 .hart-mark .nw { border-top-left-radius: var(--tile-radius,61%); }
 .hart-mark .se { border-bottom-right-radius: var(--tile-radius,61%); }
@@ -111,11 +115,11 @@ summary:hover { color: var(--burnt); }
 .kinetic-mark {
   width: 76%; justify-self: center; transform: rotate(-10deg);
 }
-.kinetic-mark i {
+.kinetic-mark i::before {
   background: linear-gradient(125deg,#979997,#737573);
   box-shadow: inset 1px 1px 1px #fff8, 0 2px 1px #c5985f40, 0 7px 10px #85481217;
 }
-.kinetic-mark .amber { background: linear-gradient(125deg,#ffb440,#f98b18); }
+.kinetic-mark .amber::before { background: linear-gradient(125deg,#ffb440,#f98b18); }
 .site-footer { font-size: .94rem; }
 .footer-grid { display: grid; grid-template-columns: 1.15fr .8fr 1fr 1fr; gap: 5%; padding-block: clamp(3rem, 6vw, 6.5rem); }
 .footer-grid h2 { font-size: 1.08rem; letter-spacing: -.025em; font-weight: 700; margin: .6rem 0 1.45rem; }
@@ -147,7 +151,7 @@ summary:hover { color: var(--burnt); }
   .button, .text-link { font-size: .96rem; }
   .actions { gap: 1rem 1.2rem; }
   .closing-cta .shell { display: block; position: relative; padding-block: 4rem; }
-  .closing-cta h2 { max-width: 68%; font-size: clamp(2.7rem, 10vw, 4rem); }
+  .closing-cta h2 { max-width: 62%; font-size: clamp(2.25rem, 10.6vw, 4rem); }
   .kinetic-mark { position: absolute; width: 30%; top: 3.2rem; right: 0; }
   .footer-bottom { gap: .5rem 1.15rem; flex-wrap: wrap; }
   .footer-bottom p { flex-basis: 100%; }
@@ -160,7 +164,6 @@ summary:hover { color: var(--burnt); }
   .footer-grid li a { display: inline-flex; align-items: center; gap: .18rem; min-height: 34px; }
   .footer-grid li + li { margin-top: .15rem; }
   .footer-bottom { font-size: .8rem; gap: .5rem .875rem; }
-  .kinetic-mark { width: 32%; }
   .closing-cta .actions { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 365px) {

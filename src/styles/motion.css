@@ -5,12 +5,11 @@
 .motion-on .hero-copy h1 > span { animation: rise .84s var(--ease) both; }
 .motion-on .hero-copy h1 > span + span { animation-delay: .105s; }
 .motion-on .full-stop { display: inline-block; animation: dot .76s .44s var(--ease) both; }
-.motion-on .hero-copy p, .motion-on .hero-copy .actions, .motion-on .page-hero h1, .motion-on .intro-hero h1 {
+.motion-on .hero-copy p, .motion-on .hero-copy .actions {
   animation: arrive .88s var(--ease) both;
 }
 .motion-on .hero-copy p { animation-delay: .16s; }
 .motion-on .hero-copy .actions { animation-delay: .23s; }
-.motion-on .panorama { animation: arrive 1s .23s var(--ease) backwards; }
 .motion-on .panorama img { animation: settle 1.36s .16s var(--ease) backwards; }
 @keyframes rise { from { transform: translateY(.5em) rotate(2deg); opacity: 0; } }
 @keyframes arrive { from { opacity: .12; transform: translateY(1.6rem); } }
@@ -19,12 +18,13 @@
   45% { opacity: 1; transform: translateY(0); }
   68% { transform: translateY(-.12em); }
 }
-@keyframes settle { from { transform: scale(1.05); } }
+@keyframes settle { from { opacity: .15; transform: scale(1.05); } }
 .motion-on .kinetic-mark i {
   transform: translate3d(calc((var(--col) - 2.5) * var(--gather,0) * 58%),
     calc((var(--row) - 2.5) * var(--gather,0) * 58%), calc(var(--gather,0) * var(--col) * 24px))
     rotateX(calc(var(--gather,0) * 70deg)) rotateZ(calc(var(--gather,0) * -55deg));
 }
+.motion-on:not(.motion-lite) .kinetic-mark { scale: calc(1 - var(--gather,0) * .35); }
 .motion-on .care-card img { transform: var(--pose); }
 .motion-on :is(.picture, .portrait) img { transition: transform .85s var(--ease); }
 .motion-on :is(.picture, .portrait):hover img { transform: scale(1.04); }
@@ -33,12 +33,6 @@
   background: linear-gradient(105deg,transparent 35%,#fffdf9ac 46%,transparent 54%) 120% 0 / 250% 100% no-repeat;
 }
 .motion-on .wordmark:hover::after { background-position: -20% 0; transition: background-position .82s var(--ease); }
-.motion-on .nav-panel.expanded :is(.menu-group, .menu-images, .practice-menu img) { animation: arrive .48s var(--ease) var(--delay, 0s) both; }
-.motion-on .is-open .nav-links a { animation: arrive .46s var(--ease) both; }
-.motion-on .is-open .nav-item:nth-child(2) a { animation-delay: 45ms; }
-.motion-on .is-open .compact-links a { animation-delay: 85ms; }
-.motion-on .is-open .nav-links > a { animation-delay: 125ms; }
-.motion-on .is-open .nav-links > a:last-child { animation-delay: 165ms; }
 .motion-on blockquote:not([hidden]) { animation: arrive .55s var(--ease); }
 .motion-on details::details-content { overflow: clip; block-size: 0; transition: block-size .42s var(--ease), content-visibility .42s allow-discrete; interpolate-size: allow-keywords; }
 .motion-on details[open]::details-content { block-size: auto; }
@@ -49,6 +43,9 @@
 @media (hover:hover) and (pointer:fine) {
   .motion-on :is(a,button):is(:hover,:focus-visible) .roll-line {
     animation: roll .5s var(--ease);
+  }
+  .motion-on :is(.nav-trigger[aria-expanded="true"], .nav-panel.expanded, .primary-nav.is-open) .roll-line {
+    animation: none !important;
   }
   @keyframes roll {
     from { transform: translateY(0); text-shadow: 0 1.48em currentColor; }
@@ -67,4 +64,12 @@
 .motion-off *, .motion-off *::before, .motion-off *::after { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { transition: none !important; animation: none !important; }
+}
+
+.motion-lite { scroll-behavior: auto; }
+.motion-lite .menu-shade { backdrop-filter: none; }
+.motion-lite .kinetic-mark i, .motion-lite .care-card img { transform: none; }
+.motion-lite.motion-on [data-reveal].waiting:not(:focus-within, :target) { opacity: 1; transform: none; }
+.motion-lite *, .motion-lite *::before, .motion-lite *::after {
+  animation: none !important; transition: none !important;
 }

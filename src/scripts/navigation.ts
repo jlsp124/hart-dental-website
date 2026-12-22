@@ -24,9 +24,7 @@ function collapse() {
   triggers[active].setAttribute("aria-expanded", "false");
   panel.inert = true;
   panel.classList.remove("expanded");
-  // Keep the closing edge visible but take its links out of the tab order immediately.
-  const hide = () => { if (panel.inert) panel.hidden = true; };
-  Promise.allSettled(panel.getAnimations().map(animation => animation.finished)).then(hide);
+  panel.hidden = true;
   active = -1;
 }
 
@@ -42,8 +40,6 @@ triggers.forEach((button, index) => {
     panel.hidden = false;
     panel.scrollTop = 0;
     panel.inert = false;
-    // Establish the folded state in the same frame, including rapid reversals.
-    void panel.offsetWidth;
     panel.classList.add("expanded");
   });
 });

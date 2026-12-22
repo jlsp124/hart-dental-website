@@ -1,6 +1,6 @@
 ---
-interface Props { scene?: boolean }
-const { scene = false } = Astro.props;
+interface Props { scene?: boolean; loader?: boolean }
+const { scene = false, loader = false } = Astro.props;
 // The 6 by 6 mark has four open cells. The orange diagonal crosses
 // the centre, with rounded pairs at the midpoint of each outer edge.
 const rows = ["gggooo", "g.go.o", "ggoooo", "oooogg", "o.og.g", "oooggg"];
@@ -9,7 +9,7 @@ const corners: Record<number, string> = {
   18: "nw", 23: "ne", 32: "se", 33: "sw"
 };
 ---
-<div class:list={["hart-mark", scene ? "story-mark" : "kinetic-mark"]} data-mark aria-hidden="true">
+<div class:list={["hart-mark", loader ? "loader-mark" : scene ? "story-mark" : "kinetic-mark"]} data-mark={!loader} aria-hidden="true">
   {rows.flatMap((row, y) => [...row].map((cell, x) => cell !== "." &&
     <i class:list={[cell === "o" && "amber", corners[6 * y + x]]}
        style={`--col:${x};--row:${y};grid-area:${y + 1}/${x + 1}`}></i>

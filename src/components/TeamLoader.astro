@@ -1,0 +1,35 @@
+---
+import HartMark from "./HartMark.astro";
+---
+<template id="photo-loader">
+  <div class="photo-loader" aria-hidden="true">
+    <HartMark loader />
+    <span>Hart Dental</span>
+  </div>
+</template>
+<script is:inline>
+  // This only covers the photograph. A cached image never mounts a loader.
+  (() => {
+    const template = document.getElementById("photo-loader");
+    const frame = template.parentElement;
+    const image = frame.querySelector("img");
+    function show() {
+      if (!frame.querySelector(".photo-loader")) frame.append(template.content.cloneNode(true));
+    }
+    const timer = setTimeout(show, 280);
+    function finish() {
+      clearTimeout(timer);
+      if (image.naturalWidth) {
+        frame.querySelector(".photo-loader")?.remove();
+      } else {
+        show();
+        frame.classList.add("photo-missing");
+      }
+    }
+    if (image.complete) finish();
+    else {
+      image.addEventListener("load", finish, { once: true });
+      image.addEventListener("error", finish, { once: true });
+    }
+  })();
+</script>

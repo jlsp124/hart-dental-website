@@ -1,3 +1,5 @@
+import { heart } from "../data/heart";
+
 // A reversible, scroll-driven transition from the reception photo to the
 // original 32 tiles. All distances below are relative to the actual layout.
 const clamp = (t: number) => Math.max(0, Math.min(t, 1));
@@ -9,75 +11,87 @@ function phase(t: number, a: number, b: number) {
 export function teamStory(track: HTMLElement) {
   const stage = track.querySelector<HTMLElement>(".story-stage")!;
   const scene = track.querySelector<HTMLElement>(".story-scenes")!;
+  const cue = track.querySelector<HTMLElement>('[data-petals="cue"]')!;
   const team = track.querySelector<HTMLElement>(".team-intro")!;
   const photo = track.querySelector<HTMLElement>(".panorama")!;
   const mark = track.querySelector<HTMLElement>(".story-mark")!;
   const header = document.querySelector<HTMLElement>("[data-header]")!;
-  // One position for each of the 32 tiles. At the midpoint they form a
-  // heart, then the same pieces travel into the practice's original mark.
-  const heart = [".##..##.", "########", "########", ".######.", "..####..", "...##..."]
-    .flatMap((line, row) => [...line].flatMap((cell, col) => cell === "#" ? [{ col, row }] : []));
   const tiles = [...mark.querySelectorAll("i")].map(tile => ({
     tile, x: +tile.style.getPropertyValue("--col"), y: +tile.style.getPropertyValue("--row"),
     dx: 0, dy: 0
   }));
-  let pinned = false;
+  let lite = false;
+  let shift = 0;
+  let gap = 0;
   let distance = 1;
   let top = 0;
   let size = 0;
   let step = 0;
-  let previousTime = 0;
-  let tick = 0;
   let gutter = 0;
   let previous = -1;
+  let lastOpening = -1;
+  let tick = 0;
+  let previousTime = 0;
 
-  function layout(enabled: boolean) {
-    previous = -1;
+  function layout(enabled: boolean, lightweight: boolean) {
+    previous = lastOpening = -1;
     cancelAnimationFrame(tick);
     tick = 0;
-    track.classList.remove("playing");
-    mark.style.removeProperty("--warm");
-    mark.style.removeProperty("--tile-radius");
-    if (!enabled) {
-      photo.style.removeProperty("clip-path");
+    lite = lightweight;
+    track.classList.toggle("playing", enabled);
+    if (!enabled || lite) {
+      mark.style.removeProperty("--warm");
+      mark.style.removeProperty("--tile-radius");
       tiles.forEach(({ tile }) => tile.style.removeProperty("transform"));
-      return;
+      photo.style.removeProperty("clip-path");
+      if (!enabled) return;
     }
-    const bar = header.offsetHeight;
-    const available = innerHeight - bar;
-    if (innerWidth > 760) track.classList.add("playing");
-    pinned = track.classList.contains("playing") && stage.offsetHeight <= available;
-    track.classList.toggle("playing", pinned);
-    top = bar + (pinned ? (available - stage.offsetHeight) * .36 : 0);
+    top = header.offsetHeight;
+    const height = Math.max(1, innerHeight - top);
     track.style.setProperty("--stage-top", top + "px");
+    track.style.setProperty("--scene-height", height + "px");
     distance = Math.max(track.offsetHeight - stage.offsetHeight, 1);
+    shift = (height - photo.offsetHeight) / 2;
     gutter = innerWidth <= 760 ? 2 : 5.65;
     const frame = scene.getBoundingClientRect();
+    // Lead into the heart when the first screen has space below the team.
+    gap = height - photo.offsetHeight - (track.getBoundingClientRect().top + scrollY - top);
+    cue.classList.toggle("show", gap >= 108 && !lite);
+    cue.style.top = photo.offsetHeight + Math.min(124, gap * .48) + "px";
+    step = Math.min(height * .096, frame.width * .077, 110);
+    if (lite) {
+      stage.style.setProperty("--heart-width", step * 8 + "px");
+      return;
+    }
     const box = mark.getBoundingClientRect();
     size = box.width;
-    step = pinned ? Math.min(frame.height * .124, frame.width * .076) : size / 6;
     tiles.forEach((t, i) => {
       const { col, row } = heart[i];
-      t.dx = (pinned ? frame.left + frame.width / 2 : box.left + size / 2) + (col - 3.5) * step - box.left - (t.x + .5) * size / 6;
-      t.dy = (pinned ? frame.top + frame.height / 2 : box.top + size / 2) + (row - 2.5) * step - box.top - (t.y + .5) * size / 6;
+      t.dx = frame.left + frame.width / 2 + (col - 3.5) * step - box.left - (t.x + .5) * size / 6;
+      t.dy = frame.top + height / 2 + (row - 2.5) * step - box.top - (t.y + .5) * size / 6;
     });
   }
 
   function paint() {
     const trackBox = track.getBoundingClientRect();
     if (trackBox.bottom < 0 || trackBox.top > innerHeight) return;
-    const opening = phase(scrollY, 0, Math.max(160, scrollY + trackBox.top - top));
-    const inset = gutter * (1 - opening);
-    photo.style.clipPath = `inset(0 ${inset}% round ${(1 - opening) * 2.2}vw)`;
-    // Keep compact or zoomed layouts in normal reading order.
-    const target = pinned ? clamp((top - trackBox.top) / distance)
-      : phase(mark.getBoundingClientRect().top, innerHeight * .85, innerHeight * .18) * phase(scrollY, 0, 170);
+    const opening = phase(scrollY, 0, Math.max(1, scrollY + trackBox.top - top));
+    if (opening !== lastOpening) {
+      lastOpening = opening;
+      photo.style.setProperty("--photo-shift", shift * opening + "px");
+      if (!lite && gap >= 108) {
+        cue.style.opacity = String(1 - phase(opening, .06, .82));
+        cue.style.transform = `translateY(${shift * opening}px)`;
+      }
+      if (!lite) photo.style.clipPath = `inset(0 ${gutter * (1 - opening)}% round ${(1 - opening) * 2.2}vw)`;
+    }
+    const target = clamp((top - trackBox.top) / distance);
     // Blend small wheel steps. Anchor links and large jumps stay immediate.
     const now = performance.now();
     const elapsed = Math.max(0, Math.min(48, now - previousTime));
     const delta = target - previous;
-    const p = previous < 0 || Math.abs(delta) > .4 || Math.abs(delta) < .0005
-      ? target : previous + delta * (1 - Math.exp(-elapsed / 56));
+    const p = lite || target === 0 || target === 1 || previous < 0 || Math.abs(delta) > .32 || Math.abs(delta) < .0005
+      ? target : previous + delta * (1 - Math.exp(-elapsed / 46));
     previousTime = now;
     if (p !== target && !tick) tick = requestAnimationFrame(() => {
       tick = 0;
@@ -85,33 +99,29 @@ export function teamStory(track: HTMLElement) {
     });
     if (p === previous) return;
     previous = p;
-    const heartPose = pinned ? 1 - phase(p, .53, .8)
-      : phase(p, 0, .32) * (1 - phase(p, .62, 1));
-    mark.style.setProperty("--warm", heartPose * 100 + "%");
-    mark.style.setProperty("--tile-radius", 61 * (1 - heartPose) + "%");
-    if (!pinned) {
-      // Small windows show the same heartbeat in place below the photograph.
-      const pulse = Math.sin(Math.PI * phase(p, .3, .62)) * .09;
-      tiles.forEach(({ tile, x, dx, dy }, i) => {
-        const tx = dx * heartPose + (heart[i].col - 3.5) * step * pulse;
-        const ty = dy * heartPose + (heart[i].row - 2.5) * step * pulse;
-        const flip = (x - 2.5) * 16 * Math.sin(heartPose * Math.PI);
-        tile.style.transform = heartPose === 0 ? "" :
-          `translate(${tx}px,${ty}px) rotateY(${flip}deg) scale(${1 + pulse})`;
-      });
+    // Finish the last tile before introducing any type, even on stacked layouts.
+    const copy = phase(p, .79, .95);
+    const show = phase(p, .135, .285);
+    const pulse = Math.sin(Math.PI * phase(p, .33, .5)) * .085;
+    photo.style.setProperty("--photo-opacity", String(1 - phase(p, .035, .27)));
+    team.style.setProperty("--copy-in", String(copy));
+    team.classList.toggle("arrived", copy > 0);
+
+    // Keep the same scroll positions when dropping to a single SVG.
+    if (lite) {
+      stage.style.setProperty("--heart-show", String(show * (1 - phase(p, .49, .65))));
+      stage.style.setProperty("--beat", String(1 + pulse));
+      mark.style.setProperty("--mark-opacity", String(phase(p, .56, .77)));
       return;
     }
-    const copy = phase(p, .57, .87);
-    const show = phase(p, .135, .285);
-    stage.style.setProperty("--photo-opacity", String(1 - phase(p, .035, .27)));
-    stage.style.setProperty("--mark-opacity", String(show));
-    stage.style.setProperty("--copy-in", String(copy));
-    team.classList.toggle("arrived", copy > 0);
-    const pulse = Math.sin(Math.PI * phase(p, .33, .50)) * .085;
+    mark.style.setProperty("--mark-opacity", String(show));
+    const heartPose = 1 - phase(p, .53, .77);
+    mark.style.setProperty("--warm", heartPose * 100 + "%");
+    mark.style.setProperty("--tile-radius", 61 * (1 - heartPose) + "%");
     tiles.forEach(({ tile, x, y, dx, dy }, i) => {
       const delay = (x + 5 - y) / 10;
       const appear = phase(p, .115 + delay * .075, .295 + delay * .07);
-      const land = phase(p, .465 + delay * .07, .765 + delay * .13);
+      const land = phase(p, .47 + delay * .045, .71 + delay * .08);
       const wave = Math.sin(Math.PI * land);
       const tx = (dx + (heart[i].col - 3.5) * step * pulse) * (1 - land);
       const ty = (dy + (heart[i].row - 2.5) * step * pulse) * (1 - land)

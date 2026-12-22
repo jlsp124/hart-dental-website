@@ -16,7 +16,7 @@
 .primary-nav { flex: 1; justify-content: space-between; font-size: clamp(.9rem,1.1vw,1.125rem); font-weight: 620; }
 .nav-links, .nav-actions { gap: clamp(1rem,2.1vw,2.5rem); }
 .nav-trigger { gap: .4rem; }
-.nav-trigger .icon { transition: transform .4s var(--ease); }
+.nav-trigger .icon { transition: transform .24s var(--ease); }
 .nav-trigger[aria-expanded="true"] .icon { transform: rotate(135deg); }
 .nav-phone { gap: .65rem; min-height: 44px; }
 .nav-links > a, .nav-trigger, .nav-direct, .compact-links a { align-content: center; min-height: 44px; }
@@ -25,14 +25,10 @@
 .nav-panel {
   position: absolute; inset: 100% 0 auto; background: var(--paper);
   border-radius: 0 0 2.5rem 2.5rem; overflow-y: auto; overscroll-behavior: contain; max-height: var(--room); scroll-padding-block: 1rem;
-  clip-path: inset(0 0 100% 0 round 0 0 24% 24%);
-  transition: clip-path .42s var(--ease);
 }
-.nav-panel.expanded { clip-path: inset(0 0 0 0 round 0 0 0 0); }
-.nav-panel:focus-within { clip-path: none; }
 .menu-shade {
   position: fixed; inset: 0; z-index: 19; background: #211b1659; backdrop-filter: blur(6px);
-  opacity: 0; transition: opacity .4s; pointer-events: none;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
 }
 .site-header:has(.expanded) + .menu-shade { opacity: 1; pointer-events: auto; }
 .services-menu, .practice-menu { display: grid; column-gap: 3.8%; padding: 2rem 0 3.2rem; }
@@ -62,7 +58,7 @@
   .mobile-call { margin-left: auto; }
   .nav-toggle { gap: .8rem; padding-inline: 1.15rem; font-size: .9rem; font-weight: 600; border-radius: 10rem; color: white; background: var(--ink); }
   .hamburger { position: relative; width: 18px; height: 10px; }
-  .hamburger::before, .hamburger::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: currentColor; transform: translateY(-4px); transition: transform .38s var(--ease); }
+  .hamburger::before, .hamburger::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: currentColor; transform: translateY(-4px); transition: transform .22s var(--ease); }
   .hamburger::after { transform: translateY(3px); }
   [aria-expanded=true] .hamburger::before { transform: rotate(45deg); }
   [aria-expanded=true] .hamburger::after { transform: rotate(-45deg); }
@@ -71,10 +67,9 @@
     display: flex; flex-direction: column; align-items: stretch; overflow: auto; overscroll-behavior: contain;
     position: fixed; top: var(--bar-height, var(--header)); inset-inline: 0; height: var(--room);
     padding: 1.3rem var(--gutter) 2.25rem; gap: 2rem;
-    background: var(--paper); visibility: hidden; clip-path: inset(0 0 100% round 0 0 30% 30%);
-    transition: clip-path .4s var(--ease), visibility 0s .4s;
+    background: var(--paper); visibility: hidden;
   }
-  .primary-nav.is-open, .no-js .primary-nav { visibility: visible; clip-path: inset(0 round 0); transition-delay: 0s; }
+  .primary-nav.is-open, .no-js .primary-nav { visibility: visible; }
   .nav-links, .compact-links { display: block; }
   .nav-links :is(.nav-direct, .compact-links a), .nav-links > a {
     display: flex; gap: .5rem; justify-content: space-between; align-items: center; padding-block: .43em;

@@ -35,7 +35,11 @@ toggle?.addEventListener("click", () => {
   nav.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
 });
 
-nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeNav()));
+// Keep the drawer in place while the next document loads. Closing it on
+// pagehide avoids a flash of the previous page and resets it for Back.
+nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  if (link.origin !== location.origin || link.pathname === location.pathname) closeNav();
+}));
 mobileNav.addEventListener("change", () => { if (!mobileNav.matches) closeNav(); });
 document.addEventListener("keydown", (event) => {
   if (!toggle || !nav || toggle.getAttribute("aria-expanded") !== "true") return;

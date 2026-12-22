@@ -168,8 +168,7 @@ test("short windows keep the menu in view and hovering never rewraps service tex
   }
 });
 
-test("scrolling assembles the Hart mark and reversing restores the photograph", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-1440", "Check the pinned sequence in a tall desktop viewport.");
+test("the heart gets its own viewport and reversing restores the photograph", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -184,6 +183,17 @@ test("scrolling assembles the Hart mark and reversing restores the photograph", 
   await expect(page.locator(".story-mark")).toHaveCSS("opacity", "1");
   await expect(page.locator(".panorama")).toHaveCSS("opacity", "0");
   await expect(page.locator(".story-mark")).toHaveCSS("--warm", "100%");
+  await expect(page.locator(".team-intro .intro")).toBeHidden();
+  await expect(page.locator(".hero-copy")).not.toBeInViewport();
+  await expect(page.locator(".shortcuts")).not.toBeInViewport();
+  await expect(page.locator("#services")).not.toBeInViewport();
+  const center = await page.locator(".story-mark i").evaluateAll(tiles => {
+    const boxes = tiles.map(tile => tile.getBoundingClientRect());
+    const x = Math.min(...boxes.map(b => b.left)) + Math.max(...boxes.map(b => b.right));
+    const y = Math.min(...boxes.map(b => b.top)) + Math.max(...boxes.map(b => b.bottom));
+    return Math.max(Math.abs(x - innerWidth), Math.abs(y - innerHeight - document.querySelector("header")!.offsetHeight)) / 2;
+  });
+  expect(center).toBeLessThan(3);
   await seek(.98);
   await expect(page.locator(".team-intro .intro")).toHaveCSS("opacity", "1");
   await expect(page.locator(".story-mark i").first()).toHaveCSS("transform", "none");

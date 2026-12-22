@@ -1,4 +1,5 @@
 ---
+import Petals from "../components/Petals.astro";
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
@@ -24,8 +25,8 @@ import { sitePath } from "../data/site";
     <div class="picture" data-reveal>
       <Image src={brush} alt="" widths={[440,720,960]} sizes="(max-width: 760px) 90vw, 42vw" loading="lazy" />
     </div>
-    <div class="intro" data-reveal>
-      <p class="eyebrow">In the community</p>
+    <div class="intro">
+      <p class="eyebrow"><Petals />In the community</p>
       <h2>Prince George roots.</h2>
       <p>Dr. Jas Pahal grew up in Prince George. After practising in Winnipeg and Australia, he moved home with his family in 2013.</p>
       <p>We support the Prince George Humane Society. Dr. Pahal also helps fund the Hart’s summer hanging baskets and supports UNBC student athletes through Adopt-a-Timberwolf.</p>
@@ -33,7 +34,7 @@ import { sitePath } from "../data/site";
   </section>
   <section class="soft section-pad">
     <div class="shell">
-      <p class="eyebrow">At our office</p>
+      <p class="eyebrow"><Petals />At our office</p>
       <h2>During your visit.</h2>
       <div class="steps">
         <div data-reveal><h3>Ask questions</h3><p>Bring up anything that’s been bothering you. If you’ve had a difficult visit in the past, tell us what would help this time.</p></div>

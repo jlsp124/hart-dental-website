@@ -34,29 +34,47 @@
 .story-mark { flex: none; width: clamp(10rem,20vw,22.5rem); }
 .story-mark i { backface-visibility: hidden; }
 .story-stage { position: relative; }
-.first-visit { padding-top: 0; }
-/* Only pin when the fully laid-out picture, intro and shortcuts fit. */
-.team-story.playing::after { content: ""; display: block; height: clamp(32rem,89svh,67rem); }
+/* The sticky scene owns the visible space below the header. A tall intro
+   can still scroll out in full on a short window or at large text sizes. */
+.heart-shape { display: none; }
+.team-story.playing::after { content: ""; display: block; height: clamp(24rem,90svh,68rem); }
 .team-story.playing .story-stage { position: sticky; top: var(--stage-top); }
-.playing .story-scenes { display: grid; align-items: center; }
-.playing .panorama, .playing .team-intro { grid-area: 1/1; }
-.playing .team-intro { padding-block: 2.25rem; position: relative; }
+.playing .story-scenes { display: grid; align-items: center; min-height: var(--scene-height); }
+.playing .panorama {
+  position: absolute; inset: 0 0 auto; width: min(100%, 1800px, var(--scene-height) * 3.15);
+  translate: 0 var(--photo-shift,0px); opacity: var(--photo-opacity,1);
+}
+.playing .team-intro { grid-area: 1/1; padding-block: clamp(1.2rem,4svh,4rem); position: relative; }
 .playing .team-intro .intro { opacity: var(--copy-in,0); transform: translateY(calc(2.1rem * (1 - var(--copy-in,0)))); }
 .playing .team-intro:not(.arrived) .intro { visibility: hidden; }
-.playing .panorama { opacity: var(--photo-opacity,1); }
 .playing .story-mark { opacity: var(--mark-opacity,0); }
-.story-mark i:not(.amber) {
-  background: color-mix(in srgb, #f89521 var(--warm,0%), #828383);
+.story-mark i:not(.amber)::before { background: color-mix(in srgb, #f89521 var(--warm,0%), #828383); }
+.motion-lite .playing .heart-shape {
+  display: block; position: absolute; fill: #f89521; width: var(--heart-width); pointer-events: none;
+  left: 50%; top: calc(var(--scene-height) / 2); translate: -50% -50%;
+  opacity: var(--heart-show,0); scale: var(--beat,1);
 }
-.playing .team-intro:not(.arrived) .story-mark { pointer-events: none; }
-.playing .shortcuts { margin-top: clamp(1rem,2.6vw,3rem); }
+.photo-loader {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: .8rem; background: var(--soft);
+  font-size: clamp(.72rem,1vw,1rem); font-weight: 660; letter-spacing: .14em; text-transform: uppercase;
+}
+.loader-mark { width: clamp(3rem,10vw,7rem); }
+.photo-missing img { visibility: hidden; }
+.motion-on:not(.motion-lite) .panorama:not(.photo-missing) .loader-mark i {
+  animation: assemble 1.15s ease-in-out calc((var(--row) + var(--col)) * 30ms) 3;
+}
+@keyframes assemble {
+  0%, 62% { transform: none; }
+  30% { transform: translateY(-40%) rotateY(54deg); opacity: .5; }
+}
 @media (min-aspect-ratio: 17/10) {
-  .playing .shortcuts { margin-block: 1rem 0; padding-block: 1.4rem; }
   .playing .panorama { aspect-ratio: 3.24; }
 }
+.first-visit { padding-block: var(--space) clamp(2rem,5vw,5.25rem); }
 .shortcuts {
   border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr;
-  padding-block: clamp(1.8rem, 2.7vw, 3.35rem); margin-bottom: 1.3rem;
+  padding-block: clamp(1.8rem, 2.7vw, 3.35rem);
 }
 .shortcuts a {
   display: flex; align-items: center; line-height: 1.4; gap: clamp(.75rem,1.35vw,1.5rem);
@@ -114,7 +132,7 @@
   .shortcuts a:not(:last-child), .shortcuts a + a, .shortcuts a { padding: 1.15rem .2rem; border-left: 0; gap: 1.2rem; }
   .shortcuts a + a { border-top: 1px solid var(--line); }
   .shortcuts .icon:first-child { width: 24px; }
-  .care-stack { width: 69%; aspect-ratio: 1.23; }
+  .care-stack { width: min(69%,21rem); aspect-ratio: 1.23; }
   .care-group summary { padding-block: 1.1rem; }
   .care-directory > h2 { margin-bottom: 1.5rem; }
   .quotes { font-size: clamp(2rem,7.8vw,3rem); }
@@ -136,7 +154,7 @@
   .team-intro { flex-direction: column; text-align: center; gap: 1.8rem; }
   .story-mark { width: clamp(6.5rem,26vw,9.5rem); }
   .team-intro .intro p { margin-inline: auto; text-wrap: balance; }
-  .shortcuts { margin-bottom: 2rem; }
+  .visit-block .shortcuts { padding-bottom: 1.3rem; }
 }
 @media (max-width:470px) {
   .hero-copy .actions { gap: .95rem; }
@@ -146,4 +164,16 @@
 @media (max-width:360px) {
   .hero-copy .actions { gap: .65rem; }
   .hero-copy .button { padding-inline: .85rem; }
+}
+
+@media (max-height:540px) {
+  .playing .team-intro { padding-block: .75rem; gap: 1.2rem; }
+  .playing .story-mark { width: clamp(4rem,26svh,9rem); }
+  .playing .team-intro h2 { font-size: clamp(1.8rem,6.5svh,2.75rem); }
+  .playing .team-intro .intro p { font-size: 1rem; line-height: 1.45; margin-top: .65rem; }
+  .playing .team-intro .button { margin-top: .9rem; min-height: 44px; }
+}
+@media (min-width:545px) and (max-height:540px) {
+  .playing .team-intro { flex-direction: row; text-align: left; gap: 5%; }
+  .playing .team-intro .intro p { margin-inline: 0; }
 }
