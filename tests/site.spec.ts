@@ -56,9 +56,11 @@ test("responsive navigation is keyboard-operable", async ({ page }, testInfo) =>
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(nav).toBeVisible();
-  const bounds = await nav.boundingBox();
-  // A blurred ancestor previously confined the drawer to a 79px strip.
-  expect(bounds?.height).toBeGreaterThan(page.viewportSize()!.height - 100);
+  // The regular-hours strip may still be visible above the sticky header.
+  const bounds = (await nav.boundingBox())!;
+  const header = (await page.locator("header").boundingBox())!;
+  expect(Math.abs(bounds.y - (header.y + header.height))).toBeLessThanOrEqual(1);
+  expect(Math.abs(bounds.y + bounds.height - page.viewportSize()!.height)).toBeLessThanOrEqual(1);
   await expect(nav.getByRole("link", { name: "Services", exact: true })).toBeFocused();
   await expect(page.locator("main")).toHaveAttribute("inert", "");
   await page.keyboard.press("Shift+Tab");

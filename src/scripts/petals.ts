@@ -3,6 +3,7 @@
 export function petalGuides() {
   const guides = [...document.querySelectorAll<HTMLElement>('[data-petals="guide"]')].map(target => ({
     target,
+    belowPhoto: !!target.closest(".split"),
     divider: target.parentElement?.classList.contains("directory"),
     pieces: [...target.querySelectorAll("i")],
     previous: -1
@@ -15,6 +16,7 @@ export function petalGuides() {
     guides.forEach((guide, i) => {
       const { top, right } = positions[i];
       const rise = guide.divider ? Math.min(64, width * .04 + 10)
+        : guide.belowPhoto && width <= 760 ? Math.min(26, height * .027)
         : Math.min(width <= 760 ? 51 : 140, width * .079 + 18, height * .19);
       const span = Math.min(420, width * .38, width - right - 28);
       const progress = Math.min(1, Math.max(0, (height + rise - top) / (height * .43 + rise)));

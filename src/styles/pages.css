@@ -4,19 +4,22 @@
 .breadcrumbs a:hover, .contact-details a:hover, .sitemap-grid a:hover, .service-aside a:hover { color: var(--burnt); }
 .page-hero, .intro-hero {
   display: grid; grid-template-columns: 55% 39%; justify-content: space-between; align-items: center;
-  padding-block: clamp(3rem, 5vw, 6rem) clamp(4rem, 6.2vw, 7rem);
+  padding-block: clamp(1.5rem, min(5vw,4svh), 5rem) clamp(1.8rem, min(6.2vw,5svh), 6rem);
 }
 .page-hero p { color: var(--muted); font-size: clamp(1.05rem, 1.29vw, 1.35rem); max-width: 43ch; }
 .page-hero .text-link, .page-hero .actions { margin-top: 1rem; }
 .page-hero .actions .text-link { margin-top: 0; }
 .intro-hero { grid-template-columns: 42% 52%; }
 .intro-hero .feature-photo { grid-column: 1; grid-row: 1; }
+.intro-hero .feature-photo img { max-height: 60svh; }
 .intro-hero .intro .actions { gap: .65rem 1.65rem; }
+.service-hero .short-label { display: none; }
 .service-hero h1 { font-size: clamp(2.85rem, 4.8vw, 5.3rem); line-height: 1.11; }
 .service-hero h1 .locality { display: block; font-size: .83em; line-height: 1.13; margin: .14em 0 0; }
 .service-hero .intro > p { font-size: clamp(1rem, 1.225vw, 1.32rem); max-width: 54ch; }
 .service-hero .intro .emergency { font-size: 1rem; color: #812f11; }
-.wide-photo { position: relative; aspect-ratio: 3; overflow: hidden; border-radius: var(--radius); }
+.page-hero:has(+ .wide-photo) h1 { font-size: clamp(2.65rem,min(6.35vw,9.3svh),7rem); }
+.wide-photo { position: relative; aspect-ratio: 3; max-height: 41svh; max-width: 159svh; overflow: hidden; border-radius: var(--radius); }
 .steps, .related { display: grid; grid-template-columns: repeat(3,1fr); gap: 4%; margin-top: clamp(2rem, 4vw, 5rem); }
 .steps > div, .related > a { border-top: 1px solid #cec9bd; padding-top: 1.5rem; }
 .steps span { display: block; margin-bottom: 1rem; color: var(--burnt); }
@@ -24,7 +27,7 @@
 .questions { display: grid; grid-template-columns: 38% 1fr; gap: 8%; }
 .questions .text-link, .service-content .source { margin-top: 1.25rem; }
 .faq-list details { border-bottom: 1px solid var(--line); }
-.faq-list summary { padding-block: 1.5rem; font-size: clamp(1.1rem, 1.45vw, 1.65rem); letter-spacing: -.03em; }
+.faq-list summary { padding-block: clamp(.85rem,2svh,1.5rem); font-size: clamp(1.1rem, 1.45vw, 1.65rem); letter-spacing: -.03em; }
 .faq-list details p, .dentists details p { padding-bottom: 1.5rem; color: var(--muted); max-width: 60ch; font-size: clamp(1.05rem,1.22vw,1.375rem); }
 .reviews { padding-bottom: var(--space); }
 .reviews blockquote {
@@ -54,7 +57,7 @@
 /* Directory and service pages */
 .directory, .service-body {
   display: grid; grid-template-columns: 33% 1fr; gap: 9%; border-top: 1px solid var(--line);
-  padding-block: clamp(2.8rem,5vw,6rem); align-items: start;
+  padding-block: clamp(1.7rem,min(5vw,4.25svh),6rem); align-items: start;
 }
 .directory h2 { font-size: clamp(2rem, 2.95vw, 3.25rem); margin-bottom: 2rem; }
 .directory .picture img { aspect-ratio: 1.17; }
@@ -63,9 +66,9 @@
   font-size: clamp(1.25rem,1.75vw,2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.28;
   transition: color .2s;
 }
-.directory a { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
+.directory a { padding-block: clamp(.62rem,1.6svh,1.35rem); border-bottom: 1px solid var(--line); }
 .directory a:hover, .related a:hover { color: var(--burnt); }
-.directory small { display: block; font-size: clamp(.95rem,1.125vw,1.22rem); letter-spacing: -.01em; color: var(--muted); font-weight: 500; margin-top: .45rem; line-height: 1.5; }
+.directory small { display: block; font-size: clamp(.95rem,1.1vw,1.22rem); letter-spacing: -.01em; color: var(--muted); font-weight: 500; margin-top: .35rem; line-height: 1.45; }
 .service-body { grid-template-columns: 28% 1fr; padding-bottom: var(--space); }
 .service-aside h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.035em; margin-bottom: 1rem; }
 .service-aside li a { display: block; padding-block: .6rem; border-bottom: 1px solid var(--line); color: var(--muted); }
@@ -86,14 +89,14 @@
 /* Appointment requests */
 .contact-grid { display: grid; grid-template-columns: 32% 1fr; gap: 9%; align-items: start; padding-bottom: var(--space); }
 .contact-grid h2 { font-size: clamp(1.85rem, 2.72vw, 3rem); letter-spacing: -.05em; }
-.contact-details { padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.contact-details { padding-top: clamp(1.25rem, 3.5svh, 2.5rem); border-top: 1px solid var(--line); }
 .contact-list { margin-top: 1.25rem; font-size: clamp(1.15rem,1.55vw,1.6rem); }
 .contact-list li { margin-top: .3rem; }
 .contact-list li a { display: inline-flex; gap: .75rem; align-items: center; min-height: 44px; }
 .contact-list li:first-child a { font-weight: 620; }
 .contact-list address { margin-top: 1.1rem; font-size: .87em; }
-.contact-details #hours { margin-top: 2.8rem; }
-.contact-details .hours-list { margin: 1.6rem 0; gap: .65rem; }
+.contact-details #hours { margin-top: clamp(1.25rem,3.5svh,2.8rem); }
+.contact-details .hours-list { margin: clamp(.75rem,2svh,1.6rem) 0; gap: clamp(.3rem,.85svh,.65rem); }
 .contact-details > .text-link { display: none; }
 .appointment-panel { background: var(--soft); padding: clamp(1.7rem,3.15vw,3.7rem); border-radius: var(--radius); }
 .appointment-panel > p { color: var(--muted); margin-top: 1rem; max-width: 54ch; }
@@ -133,44 +136,118 @@
   .sitemap-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .contact-grid { grid-template-columns: 34% 1fr; gap: 5%; }
   .contact-details .hours-list { font-size: .93rem; }
-  .team-grid { grid-template-columns: repeat(3, 1fr); }
+  .team-grid small { font-size: .85rem; line-height: 1.4; }
   .service-hero h1 { font-size: 4.85vw; }
+}
+@media (min-width:761px) and (max-height:820px) {
+  .intro-hero { padding-block: 3svh; }
+  .intro-hero .intro > p:not(.eyebrow), .intro-hero .intro .actions { margin-top: 1rem; }
+  .contact-details { padding-top: 1rem; }
+  .contact-list, .contact-list address { margin-top: .65rem; }
+  .contact-details .hours-list { row-gap: .3rem; margin-block: .8rem; }
+  .contact-details #hours { margin-top: 1rem; }
+  .directory a { padding-block: .75rem; }
+}
+@media (min-width:761px) and (max-width:960px) and (max-height:720px) {
+  .directory, .service-body { gap: 5%; }
+  .directory a { padding-block: .5rem; }
+  .intro-hero .intro .actions { gap: .3rem 1rem; }
+  .intro-hero .intro > p:not(.eyebrow) { line-height: 1.45; }
 }
 @media (max-width:760px) {
   .page-hero, .intro-hero, .steps, .questions, .directory, .service-body, .contact-grid, .related {
     grid-template-columns: minmax(0,1fr); gap: 1.65rem;
   }
-  .page-hero, .intro-hero { padding-block: 2rem 2.6rem; }
-  .intro-hero { gap: 2.65rem; }
+  .page-hero, .intro-hero { padding-block: clamp(1rem,3svh,2rem) clamp(1.25rem,4svh,2.6rem); gap: clamp(1rem,2.75svh,2rem); }
+  .intro-hero .feature-photo img { max-height: clamp(8rem,28svh,18rem); object-position: center 41%; }
+  .service-hero .feature-photo img { max-height: clamp(8rem, 100svh - 37.25rem, 28svh); }
+  .intro-hero .intro .actions { gap: .4rem 1rem; }
+  .intro-hero .intro .actions :is(.button,.text-link) { font-size: .885rem; gap: .4rem; }
+  .intro-hero .intro .button { padding-inline: 1rem; }
   .intro-hero .feature-photo { grid-row: auto; }
   .breadcrumbs { padding-top: .95rem; font-size: .79rem; }
   .page-hero p { max-width: 48ch; }
   .wide-photo { aspect-ratio: 2.06; }
   .reviews blockquote { display: block; padding: 2rem 0; }
   .reviews blockquote span { display: block; height: 3.25rem; font-size: 3.7em; }
-  .steps p { max-width: none; }
-  .dentists { gap: 2rem; grid-template-columns: 1fr 1fr; }
-  .dentists article:first-child { grid-column: 1/-1; max-width: 21rem; justify-self: center; }
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
-  .team-grid small { line-height: 1.4; }
-  .service-hero h1 { font-size: clamp(2.25rem,9.4vw,4rem); }
-  .service-hero .actions { gap: 1rem; }
+  .steps { margin-top: clamp(1rem, 2.75svh, 2rem); gap: clamp(1rem, 2.5svh, 1.65rem); }
+  .steps > div { display: grid; grid-template-columns: auto 1fr; align-items: baseline; padding-top: clamp(.85rem,2svh,1.3rem); }
+  .steps span { margin: 0 .8rem 0 0; font-weight: 660; }
+  .steps h3:first-child, .steps p { grid-column: 1 / -1; }
+  .steps p { max-width: none; margin-top: .6rem; line-height: 1.48; }
+  .questions { gap: .6rem; }
+  .questions .text-link { margin-top: .6rem; }
+  .dentists { gap: 1rem; grid-template-columns: 1fr; }
+  .dentists article {
+    display: grid; align-items: center; grid-template-columns: clamp(5rem,26vw,8rem) 1fr;
+    column-gap: clamp(1rem,4.6vw,2rem); border-top: 1px solid var(--line); padding-top: 1rem;
+  }
+  .dentists article > div { grid-area: 1/1/3/2; width: 100%; }
+  .dentists .monogram { font-size: clamp(2rem,9vw,3rem); }
+  .dentists h2 { margin: 0; align-self: end; }
+  .dentists article > p { align-self: start; }
+  .dentists details { grid-column: 1/-1; }
+  .dentists summary { padding: .85rem 0 .15rem; min-height: 44px; }
+  .dentists details p { padding: .6rem 0; }
+  .team-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem .85rem; margin-top: 1.4rem; }
+  .team-grid figcaption { font-size: 1rem; margin-top: .5rem; }
+  .team-grid small { line-height: 1.35; }
+  .team-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .service-hero h1 { font-size: clamp(2.25rem,min(9.4vw,6.5svh),4rem); }
   .service-aside { display: none; }
-  .directory { padding-block: 2.3rem; gap: .5rem; }
-  .directory .picture img { aspect-ratio: 1.85; object-position: center 43%; }
+  .directory { gap: .5rem; padding-block: clamp(1.45rem, 3.5svh, 2.5rem); }
+  .directory > div { display: grid; grid-template-columns: 1fr clamp(4.75rem,22vw,7rem); gap: 1rem; align-items: center; }
+  .directory h2 { margin: 0; font-size: clamp(1.6rem,7.25vw,2.25rem); }
+  .directory .picture img { aspect-ratio: 1.12; object-position: center 43%; }
+  .directory a { font-size: 1.15rem; padding-block: clamp(.5rem,1.3svh,1.15rem); gap: .5rem; }
+  .directory small { font-size: .925rem; margin-top: .28rem; line-height: 1.4; }
   .related > a { padding-top: 1rem; }
-  .faq-list summary { padding-block: 1.25rem; }
+  .faq-list summary { padding-block: clamp(.78rem, 1.85svh, 1.2rem); min-height: 48px; }
   .contact-grid { gap: 2.6rem; }
   .contact-details > .text-link { display: inline-flex; }
   .contact-details .hours-list { font-size: 1rem; }
   .appointment-panel { padding: 1.55rem; }
   .appointment-panel .button { width: 100%; }
-  .form-grid { gap: 1rem; }
+  .appointment-form { margin-top: .85rem; }
+  .form-notice, .note-field { margin-bottom: .85rem; }
+  .form-grid { gap: .85rem; }
+  .form-grid :is(input,select) { min-height: 44px; padding: .55rem .75rem; }
 }
 @media (max-width:560px) {
-  .sitemap-grid, .form-grid, .dentists { grid-template-columns: 1fr; }
+  .sitemap-grid, .form-grid { grid-template-columns: 1fr; }
+  .team-grid .portrait img { aspect-ratio: 1 / 1.07; object-position: center top; }
   .appointment-panel { margin-inline: -.65rem; padding-inline: 1.25rem; }
-  .dentists article { width: 90%; margin-inline: auto; }
+}
+@media (max-width:465px) {
+  .team-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width:389px) {
+  .service-hero .full-label { display: none; }
+  .service-hero .short-label { display: inline; }
+}
+@media (max-width:760px) and (max-height:760px) {
+  .intro-hero { padding-block: .75rem; gap: .75rem; }
+  .service-hero .feature-photo img { max-height: clamp(6rem, 100svh - 34.5rem, 25svh); object-position: center 32%; }
+  .service-hero .intro > p, .service-hero .intro .actions { margin-top: .65rem; }
+  .service-hero .intro > p { line-height: 1.42; }
+  .service-hero .intro .button { min-height: 46px; padding-block: .7rem; }
+  .directory { padding-block: 1.125rem; gap: .25rem; }
+  .directory > div { grid-template-columns: 1fr 4rem; }
+  .directory a { padding-block: .38rem; }
+  .directory small { font-size: .9rem; margin-top: .2rem; line-height: 1.33; }
+  .questions .faq-list summary { padding-block: .62rem; }
+  .contact-list { margin-top: .65rem; }
+  .contact-list address { margin-top: .55rem; }
+  .contact-details .hours-list { row-gap: .2rem; margin-block: .65rem; }
+  .contact-details #hours { margin-top: 1rem; }
+  .appointment-panel { padding-block: 1rem; }
+  .form-notice, .note-field { margin-bottom: .5rem; }
+  .appointment-form { margin-top: .5rem; }
+  .form-grid { row-gap: .55rem; }
+  .form-grid label > span { margin-bottom: .18rem; }
+  .steps { gap: .9rem; margin-top: 1rem; }
+  .steps > div { padding-top: .75rem; }
+  .steps p { margin-top: .45rem; line-height: 1.42; }
 }
 @media (max-width:375px) {
   .contact-details .hours-list { font-size: .94rem; }

@@ -140,6 +140,8 @@ test("a treatment continues the departing petals without blocking the new page",
   await link.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".service-hero")).toBeVisible();
+  // The static heading can paint before the DOMContentLoaded capture above.
+  await page.waitForFunction(() => sessionStorage.getItem("first-poses") !== null);
   const data = await page.evaluate(() => ({
     before: JSON.parse(sessionStorage.getItem("last-poses")!) as string[],
     after: JSON.parse(sessionStorage.getItem("first-poses")!) as [string, number][],

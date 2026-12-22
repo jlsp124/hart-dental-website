@@ -36,15 +36,17 @@ const quotes = [
       </div>
     </div>
     <div class="team-story" data-story>
+      <div class="story-frame">
+        <figure class="panorama">
+          <Image src={photo} alt="The Hart Dental team together at the reception desk in Prince George"
+            widths={[640, 960, 1280, 1600, 1920, 2400, 3000, 3600]} sizes="122vw"
+            loading="eager" fetchpriority="high" quality={89} />
+          <TeamLoader />
+        </figure>
+        <Petals mode="cue" />
+      </div>
       <div class="story-stage">
         <div class="story-scenes">
-          <figure class="panorama">
-            <Image src={photo} alt="The Hart Dental team together at the reception desk in Prince George"
-              widths={[640, 960, 1280, 1600, 1920, 2400, 3000, 3600]} sizes="122vw"
-              loading="eager" fetchpriority="high" quality={89} />
-            <TeamLoader />
-          </figure>
-          <Petals mode="cue" />
           <svg class="heart-shape" viewBox="0 0 8 6" aria-hidden="true" focusable="false">
             <path d={heart.map(({col, row}) => `M${col + .04} ${row + .04}h.92v.92h-.92Z`).join("")} />
           </svg>

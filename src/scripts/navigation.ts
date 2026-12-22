@@ -1,11 +1,11 @@
 // Size both menu types from the rendered header and the visible viewport,
 // including when the browser toolbar or on-screen keyboard takes up space.
 const header = document.querySelector<HTMLElement>("[data-header]")!;
-function fitMenu() {
+export function fitMenu() {
   const viewport = window.visualViewport;
   const height = Math.min(innerHeight, viewport?.height ?? innerHeight);
   header.style.setProperty("--visible-height", Math.floor(height) + "px");
-  header.style.setProperty("--bar-height", Math.ceil(header.getBoundingClientRect().height) + "px");
+  header.style.setProperty("--bar-height", Math.ceil(header.getBoundingClientRect().bottom) + "px");
   const focused = header.querySelector<HTMLElement>(".nav-panel.expanded a:focus, .primary-nav.is-open a:focus");
   if (focused) focused.scrollIntoView({ block: "nearest", behavior: "instant" });
 }

@@ -43,8 +43,8 @@ function draw() {
         const index = Number(card.dataset.position);
         const side = index === 1 ? 1 : index === 2 ? -1 : 0;
         const x = side * ((1 - progress) + (stacked ? 7 : 3) * spread);
-        const y = (1 - ease(progress)) * (stacked ? -index * 4 : 9 + index * 2);
-        const angle = side * 5 * spread - (1 - progress) * 5;
+        const y = stacked ? 0 : (1 - ease(progress)) * (9 + index * 2);
+        const angle = side * (stacked ? 3 : 5) * spread - (1 - progress) * (stacked ? 0 : 5);
         card.style.setProperty("--pose", `translate(${x}%,${y}%) rotate(${angle}deg)`);
       });
     }

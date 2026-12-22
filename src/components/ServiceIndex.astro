@@ -6,11 +6,11 @@ import { sitePath } from "../data/site";
 import { categories } from "../data/practice";
 import Icon from "./Icon.astro";
 ---
-<div class="care-guide shell section-pad" data-guide>
+<div class="care-guide shell" data-guide>
   <div class="care-stack" aria-hidden="true">
     {serviceGroups.map(({category}, i) => (
       <div class="care-card" data-position={i}>
-        <Image src={categories[category].image} alt="" widths={[440, 720, 960]} sizes="(max-width: 760px) 70vw, 32vw" loading="lazy" quality={83}/>
+        <Image src={categories[category].image} alt="" widths={[180, 320, 440, 720, 960]} sizes="(max-width: 760px) 23vw, 32vw" loading="lazy" quality={83}/>
       </div>
     ))}
   </div>

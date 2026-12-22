@@ -1,0 +1,43 @@
+---
+import { sitePath } from "../data/site";
+import Icon from "./Icon.astro";
+---
+<aside class="office-strip" aria-label="Office information">
+  <a href={sitePath("/contact-us#hours")} data-hours>
+    <Icon name="clock" size={16} />
+    <span class="regular-hours">Regular hours</span>
+    <span class="day-hours">Office hours</span>
+  </a>
+  <a href={sitePath("/services/dental-emergencies-prince-george")}>
+    Dental emergencies <Icon size={15} />
+  </a>
+</aside>
+
+<script>
+  import { HOURS } from "../data/site";
+
+  // The weekday belongs to the office, even for visitors in other time zones.
+  const weekday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Vancouver", weekday: "long" });
+  const link = document.querySelector<HTMLAnchorElement>("[data-hours]")!;
+  const label = link.querySelector(".day-hours")!;
+  function showHours() {
+    const day = weekday.format(new Date());
+    const today = HOURS.find(item => item.day === day);
+    if (!today || link.dataset.hours === day) return;
+    link.dataset.hours = day;
+    const time = today.display.replaceAll(":00", "").replaceAll(".", "");
+    label.textContent = `${today.shortDay} · ${time}`;
+    link.setAttribute("aria-label", `Regular ${day} hours, ${today.display}. View all office hours`);
+  }
+  showHours();
+  window.addEventListener("pageshow", showHours);
+  document.addEventListener("visibilitychange", showHours);
+  // Refresh at the next hour boundary for tabs left open overnight.
+  function refreshOnHour() {
+    window.setTimeout(() => {
+      if (!document.hidden) showHours();
+      refreshOnHour();
+    }, 3_600_000 - Date.now() % 3_600_000);
+  }
+  refreshOnHour();
+</script>

@@ -54,7 +54,7 @@ const schema = [
         {urgent
           ? <a class="button button-orange" href={SITE.phoneHref}><Icon name="phone" />Call {SITE.phoneDisplay}</a>
           : <a class="button button-orange" href={sitePath("/contact-us#request")}><span data-roll>Request a visit</span><Icon /></a>}
-        <a class="text-link" href="#questions">Common questions <Icon name="down" size={17} /></a>
+        <a class="text-link" href="#questions"><span class="full-label">Common questions</span><span class="short-label">FAQs</span> <Icon name="down" size={17} /></a>
       </div>
       {urgent && <p class="emergency">For trouble breathing or swallowing, uncontrolled bleeding or a life-threatening injury, call 911.</p>}
     </div>

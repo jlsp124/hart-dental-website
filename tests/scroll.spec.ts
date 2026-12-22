@@ -71,6 +71,7 @@ test("wheel scrolling slows down, reverses and yields to navigation and zoom", a
   expect(native).toEqual([true, true, true]);
   await page.keyboard.press("Escape");
   await page.emulateMedia({reducedMotion: "reduce"});
+  await expect(page.locator("html")).toHaveClass(/motion-off/);
   expect(await page.evaluate(() => window.dispatchEvent(new WheelEvent("wheel", {deltaY: 120, cancelable:true})))).toBe(true);
 });
 

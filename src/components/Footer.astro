@@ -2,6 +2,14 @@
 import { HOURS, PRIMARY_NAV, SITE, sitePath } from "../data/site";
 import Icon from "./Icon.astro";
 import Wordmark from "./Wordmark.astro";
+
+// Group consecutive days with the same hours. Contact still shows each day.
+const schedule: { first: string; last: string; time: string }[] = [];
+for (const { shortDay, display } of HOURS) {
+  const previous = schedule.at(-1);
+  if (previous?.time === display) previous.last = shortDay;
+  else schedule.push({ first: shortDay, last: shortDay, time: display });
+}
 ---
 <footer class="site-footer">
   <div class="footer-grid shell">
@@ -27,7 +35,9 @@ import Wordmark from "./Wordmark.astro";
     <section>
       <h2>Office hours</h2>
       <dl class="hours-list">
-        {HOURS.map((item) => <><dt>{item.shortDay}</dt><dd>{item.display}</dd></>)}
+        {schedule.map(({ first, last, time }) => (
+          <><dt>{first === last ? first : `${first}–${last}`}</dt><dd>{time}</dd></>
+        ))}
       </dl>
     </section>
   </div>

@@ -14,8 +14,8 @@
   --burnt: #a84708;
   --ease: cubic-bezier(.2,.76,.18,1);
   --gutter: clamp(1.25rem, 5.65vw, 7rem);
-  --space: clamp(4.5rem, 8.6vw, 10rem);
-  --header: clamp(5.5rem, 7.2vw, 7.5rem);
+  --space: clamp(2.5rem, min(8.6vw, 7.4svh), 10rem);
+  --header: clamp(5.5rem, min(7.2vw, 12svh), 7.5rem);
   --radius: clamp(1.25rem, 2vw, 2.25rem);
   color: var(--ink);
   font: 500 100%/1.6 "Manrope Variable", Arial, sans-serif;
@@ -72,10 +72,11 @@ p { text-wrap: pretty; }
 .button:active { transform: scale(.97); }
 .text-link { transition: color .24s; }
 .text-link:hover { color: var(--burnt); }
-.split, .care-guide { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 8%; }
+.split { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 8%; }
 .split .intro { max-width: 32rem; }
 .picture { overflow: hidden; border-radius: var(--radius) var(--radius) 22% var(--radius); }
 .picture img { aspect-ratio: 1.22; width: 100%; object-fit: cover; }
+.split .picture img { max-height: 48svh; }
 summary {
   cursor: pointer; list-style: none; display: flex; align-items: center;
   justify-content: space-between; gap: 1em; font-weight: 600; line-height: 1.35;
@@ -138,36 +139,65 @@ summary:hover { color: var(--burnt); }
 .motion-off .icon-play { display: inline; }
 @media (max-width: 1060px) {
   :root { --gutter: 4vw; --header: 5rem; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 8%; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem 8%; padding-block: clamp(2rem,4svh,3rem); }
+  .footer-grid h2 { margin: 0 0 .85rem; }
 }
 @media (max-width: 760px) {
-  :root { --gutter: max(1.2rem, 5.4vw); --header: 4.5rem; --space: 4rem; }
+  :root { --gutter: max(1.2rem, 5.4vw); --header: 4.5rem; --space: clamp(1.5rem, 5svh, 4rem); }
   h1 { font-size: clamp(2.65rem, 11.5vw, 4.5rem); }
   h2 { font-size: clamp(2.3rem, 9.8vw, 3.25rem); }
-  .eyebrow { margin-bottom: 1.2rem; }
-  .split, .care-guide { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
-  .intro > p:not(.eyebrow) { margin-top: 1.125rem; }
+  .eyebrow { margin-bottom: clamp(.65rem, 1.5svh, 1.2rem); }
+  .split .picture img { max-height: clamp(8rem, 25svh, 17rem); object-position: center 42%; }
+  .split { grid-template-columns: minmax(0,1fr); gap: clamp(1.5rem, 3.8svh, 2.5rem); }
+  .intro > p:not(.eyebrow) { margin-top: .9rem; line-height: 1.5; font-size: 1rem; }
+  .intro > :is(.button,.text-link), .actions { margin-top: 1rem; }
   .button { padding: .96rem 1.25rem; min-height: 3.25rem; gap: .85rem; }
   .button, .text-link { font-size: .96rem; }
   .actions { gap: 1rem 1.2rem; }
-  .closing-cta .shell { display: block; position: relative; padding-block: 4rem; }
+  .closing-cta .shell { display: block; position: relative; padding-block: clamp(3.25rem, 7svh, 4rem); }
   .closing-cta h2 { max-width: 62%; font-size: clamp(2.25rem, 10.6vw, 4rem); }
   .kinetic-mark { position: absolute; width: 30%; top: 3.2rem; right: 0; }
   .footer-bottom { gap: .5rem 1.15rem; flex-wrap: wrap; }
   .footer-bottom p { flex-basis: 100%; }
   .back-top { margin-left: auto; }
 }
+@media (max-width: 760px) and (max-height: 760px) {
+  :root { --space: clamp(1.25rem, 3.8svh, 2rem); }
+  main .questions[id], main .appointment-panel[id] { scroll-margin-top: var(--header); }
+}
 @media (max-width: 540px) {
-  .footer-grid { display: grid; grid-template-columns: auto 1fr; gap: 2rem .8rem; font-size: .86rem; }
-  .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; font-size: 1rem; }
-  .footer-grid h2 { margin-bottom: 1rem; }
+  .footer-grid { grid-template-columns: 1fr 1.25fr; gap: 1.25rem .8rem; font-size: .885rem; padding-block: 1.5rem; }
+  .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; font-size: .94rem; }
+  .footer-grid > :first-child { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 0 .8rem; }
+  .footer-grid .wordmark { width: min(100%,9rem); grid-row: span 2; }
+  .footer-grid address { margin: 0; font-size: .86rem; }
+  .footer-grid .text-link { font-size: .875rem; justify-self: start; }
+  .footer-grid .hours-list { row-gap: .14rem; }
+  .footer-grid h2 { margin-bottom: .5rem; }
   .footer-grid li a { display: inline-flex; align-items: center; gap: .18rem; min-height: 34px; }
   .footer-grid li + li { margin-top: .15rem; }
-  .footer-bottom { font-size: .8rem; gap: .5rem .875rem; }
+  .footer-bottom { font-size: .8rem; gap: .5rem .875rem; padding-block: 1rem; }
   .closing-cta .actions { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 365px) {
-  .footer-grid { grid-template-columns: 1fr; }
+@media (max-width: 540px) and (max-height:760px) {
+  .footer-grid { padding-block: 1rem; row-gap: .9rem; }
+  .footer-grid li + li { margin-top: 0; }
+  .footer-grid h2 { margin-bottom: .25rem; }
+  .footer-bottom { padding-block: .65rem; }
   .footer-bottom p { flex-basis: auto; }
+}
+@media (max-width: 365px) {
+  .footer-grid { column-gap: .65rem; font-size: .825rem; }
   .footer-bottom { justify-content: space-between; }
+}
+
+/* Anchored sections and the header must agree on the height of the sticky row. */
+@media (min-width:1121px) and (max-height:700px) {
+  :root { --header: 4.75rem; }
+}
+@media (min-width:545px) and (max-width:1120px) and (max-height:420px) {
+  :root { --header: 4.25rem; }
+}
+@media (min-width:460px) and (max-height:365px) {
+  :root { --header: 3.5rem; }
 }

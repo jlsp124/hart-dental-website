@@ -11,6 +11,12 @@
 .motion-on .hero-copy p { animation-delay: .16s; }
 .motion-on .hero-copy .actions { animation-delay: .23s; }
 .motion-on .panorama img { animation: settle 1.36s .16s var(--ease) backwards; }
+@media (max-width:760px) {
+  .motion-on .panorama img { animation: photo-in .62s .12s ease-out backwards; }
+  .motion-on [data-reveal] { transition-duration: .42s; }
+  .motion-on [data-reveal].waiting:not(:focus-within, :target) { transform: translateY(.65rem); }
+}
+@keyframes photo-in { from { opacity: .2; } }
 @keyframes rise { from { transform: translateY(.5em) rotate(2deg); opacity: 0; } }
 @keyframes arrive { from { opacity: .12; transform: translateY(1.6rem); } }
 @keyframes dot {
@@ -27,7 +33,9 @@
 .motion-on:not(.motion-lite) .kinetic-mark { scale: calc(1 - var(--gather,0) * .35); }
 .motion-on .care-card img { transform: var(--pose); }
 .motion-on :is(.picture, .portrait) img { transition: transform .85s var(--ease); }
-.motion-on :is(.picture, .portrait):hover img { transform: scale(1.04); }
+@media (hover:hover) and (pointer:fine) {
+  .motion-on :is(.picture, .portrait):hover img { transform: scale(1.04); }
+}
 .motion-on .wordmark::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(105deg,transparent 35%,#fffdf9ac 46%,transparent 54%) 120% 0 / 250% 100% no-repeat;
